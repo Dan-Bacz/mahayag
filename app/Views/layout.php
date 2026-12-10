@@ -52,7 +52,10 @@
     <main class="main">
         <header class="topbar">
             <button class="btn icon-btn" id="sidebarToggle">☰</button>
-            <div class="topbar-search">⌕ <input placeholder="Search beneficiaries, cases, programs..."></div>
+            <div class="office-identity" aria-label="Municipal Social Welfare and Development Office">
+                <span>Municipal Social Welfare And Development</span>
+                <small>Mahayag Zamboanga Del Sur</small>
+            </div>
             <div class="topbar-user"><div class="avatar"><?=e(strtoupper(substr($user['full_name'],0,1)))?></div><div><strong><?=e($user['full_name'])?></strong><small><?=e($user['role_name'])?></small></div><a href="?route=logout" class="ms-3 text-muted">↪</a></div>
         </header>
         <div class="content">
