@@ -1,0 +1,6 @@
+.env
+/vendor/
+/storage/documents/*
+/storage/backups/*
+/storage/logs/*
+!.gitkeep
