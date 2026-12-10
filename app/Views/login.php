@@ -1,7 +1,7 @@
 <div class="login-shell">
     <section class="login-panel">
         <div class="brand brand-dark login-brand">
-            <div class="brand-mark">M</div>
+            <div class="brand-mark logo-mark"><img src="assets/images/logo.png" alt="MSWD Mahayag logo"></div>
             <div><strong>MSWD</strong><small>MAHAYAG</small></div>
         </div>
 
