@@ -32,6 +32,7 @@
             <a class="nav-link" href="?route=assistance">♡ Assistance Records</a>
             <span class="nav-label">REPORTS &amp; ADMIN</span>
             <?php if(has_role('Administrator')): ?><a class="nav-link" href="?route=officer-requests">Officer Registration Requests</a><?php endif; ?>
+            <?php if(has_role('Administrator')): ?><a class="nav-link" href="?route=category-assignments">Category Assignments</a><?php endif; ?>
             <a class="nav-link" href="?route=reports">▥ Reports &amp; Analytics</a>
             <?php if(has_role('Administrator')): ?><a class="nav-link" href="?route=activity-logs">◈ Activity Logs</a><a class="nav-link" href="?route=settings">⚙ System Settings</a><?php endif; ?>
         </nav>
