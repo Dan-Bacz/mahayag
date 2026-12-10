@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 # MSWD Mahayag
 
 Beneficiary Information and Case Management System for the Municipal Social Welfare and Development Office of Mahayag.
@@ -32,3 +33,6 @@ Create a MySQL database and user in cPanel, assign all required privileges, impo
 ## Verification status
 
 See `TESTING.md`. Automated PHP syntax checks are included in the development workflow; database and browser tests require configured MySQL credentials and an Apache/PHP runtime.
+=======
+# mahayag
+>>>>>>> 38a1eeace19dcafea45ed2678f26097c77e4e639
