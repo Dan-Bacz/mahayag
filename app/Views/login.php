@@ -1,47 +1,12 @@
-<div class="login-shell">
-    <section class="login-panel">
-        <div class="brand brand-dark login-brand">
-            <div class="brand-mark logo-mark"><img src="<?=e(asset_url('assets/images/logo.png'))?>" alt="MSWD Mahayag logo"></div>
-            <div><strong>MSWD</strong><small>MAHAYAG</small></div>
-        </div>
-
-        <div class="login-copy">
-            <div class="eyebrow">SECURE STAFF ACCESS</div>
-            <h1>Welcome Back!</h1>
-            <p>Sign in to your MSWD Mahayag Staff Portal</p>
-        </div>
-
-        <form method="post" class="login-form">
-            <?=csrf_field()?>
-            <div class="login-field">
-                <label for="username">Email address</label>
-                <div class="login-input-wrap">
-                    <span class="login-input-icon" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="M4 6.5h16v11H4z"></path><path d="m4 7 8 6 8-6"></path></svg></span>
-                    <input id="username" class="form-control form-control-lg" name="username" type="email" autocomplete="username" placeholder="Email address" required>
-                </div>
-            </div>
-            <div class="login-field">
-                <label for="password">Password</label>
-                <div class="login-input-wrap">
-                    <span class="login-input-icon" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><rect x="5" y="10" width="14" height="10" rx="2"></rect><path d="M8 10V7a4 4 0 0 1 8 0v3"></path></svg></span>
-                    <input id="password" class="form-control form-control-lg" name="password" type="password" autocomplete="current-password" placeholder="Password" required>
-                    <button class="login-password-toggle" type="button" aria-label="Show password" aria-pressed="false"><svg class="eye-open" viewBox="0 0 24 24" focusable="false"><path d="M2.5 12s3.5-6 9.5-6 9.5 6 9.5 6-3.5 6-9.5 6-9.5-6-9.5-6Z"></path><circle cx="12" cy="12" r="2.5"></circle></svg><svg class="eye-closed" viewBox="0 0 24 24" focusable="false"><path d="m4 4 16 16"></path><path d="M9.6 5.9A10.5 10.5 0 0 1 12 5.6c6 0 9.5 6.4 9.5 6.4a17 17 0 0 1-3.2 3.7M6.7 6.8C4 8.5 2.5 12 2.5 12s3.5 6.4 9.5 6.4c1.2 0 2.3-.2 3.3-.6"></path></svg></button>
-                </div>
-            </div>
-            <div class="login-options"><label class="remember-option"><input type="checkbox" name="remember"><span></span>Remember me</label><span class="forgot-link" aria-disabled="true">Forgot password?</span></div>
-            <button class="btn login-submit" type="submit"><span>Sign In Securely</span><svg class="login-arrow" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 12h15"></path><path d="m13 6 6 6-6 6"></path></svg></button>
-            <div class="login-meta"><span class="meta-item"><svg class="meta-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 3 5 6v5c0 4.5 3 8 7 10 4-2 7-5.5 7-10V6z"></path><path d="m9 12 2 2 4-4"></path></svg>Authorized Personnel Only</span><span class="meta-divider"></span><span class="meta-item"><svg class="meta-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="5" y="10" width="14" height="10" rx="2"></rect><path d="M8 10V7a4 4 0 0 1 8 0v3"></path></svg>Secure Access</span></div>
-        </form>
+<div class="login-page">
+    <section class="login-branding" aria-label="MSWD Mahayag branding" style="background-image:linear-gradient(180deg,rgba(8,43,101,.48),rgba(8,43,101,.06) 45%,rgba(8,43,101,.43)),url('<?=e(asset_url('assets/images/mahayag.jpg'))?>')">
+        <div class="login-branding-wash"></div>
+        <svg class="login-ribbon login-ribbon-top" viewBox="0 0 620 180" aria-hidden="true"><path d="M620 0H420c78 34 123 76 200 180V0Z" fill="#082B65" opacity=".9"/><path d="M620 0H490c55 35 86 78 130 142V0Z" fill="#D90429"/><path d="M620 0H560c22 31 42 62 60 101V0Z" fill="#E9B949"/></svg>
+        <svg class="login-ribbon login-ribbon-bottom" viewBox="0 0 900 230" preserveAspectRatio="none" aria-hidden="true"><path d="M0 185C215 133 414 139 690 198c84 18 150 26 210 20v12H0Z" fill="#082B65" opacity=".94"/><path d="M0 170c230-61 430-39 690 23 83 20 151 27 210 23v13c-84 9-153-1-232-21C411 149 222 143 0 188Z" fill="#0754B8"/><path d="M0 163c220-46 414-27 680 35 82 19 151 26 220 18v7c-85 12-154 1-224-15C411 147 224 132 0 174Z" fill="#F21B2D"/><path d="M0 156c219-40 420-20 686 40 75 17 147 22 214 13v6c-77 14-148 7-218-8C419 147 221 124 0 166Z" fill="#fff" opacity=".92"/><path d="M0 150c217-35 421-13 690 45 75 16 143 18 210 7v5c-75 15-146 8-217-5C414 143 216 118 0 160Z" fill="#E9B949"/></svg>
+        <div class="login-brand-content"><div class="login-brand-lockup"><img src="<?=e(asset_url('assets/images/logo.png'))?>" alt="MSWD Mahayag official seal"><div><strong>MSWD</strong><strong>MAHAYAG</strong><span>Municipal Social Welfare &amp;<br>Development Office</span></div></div><p class="login-slogan"><span>Service with Compassion</span><span>for a Stronger Mahayag</span></p></div>
+        <div class="login-services" aria-label="Staff portal services"><div class="login-service"><svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="12" cy="10" r="4"/><circle cx="22" cy="11" r="3"/><path d="M4 25c.8-4.7 3.5-7 8-7s7.2 2.3 8 7M20 18c4 0 6.3 2.2 7 6"/></svg><span>Beneficiary<br>Management</span></div><div class="login-service"><svg class="is-red" viewBox="0 0 32 32" aria-hidden="true"><rect x="8" y="5" width="16" height="23" rx="2"/><path d="M12 5V3h8v2M12 12h8M12 17h6M12 22h4"/></svg><span>Case<br>Monitoring</span></div><div class="login-service"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 27S6 21.2 6 13a5 5 0 0 1 10-1 5 5 0 0 1 10 1c0 8.2-10 14-10 14Z"/><path d="M10 16h4l2-4 2 7 2-3h3"/></svg><span>Program &amp;<br>Assistance</span></div></div>
     </section>
-
-    <aside class="login-art" style="background-image:linear-gradient(90deg,rgba(255,255,255,.04),rgba(5,38,80,.18)),url('<?=e(asset_url('assets/images/mahayag.jpg'))?>')">
-        <div class="art-overlay"></div>
-        <div class="art-content">
-            <div class="art-brand"><img src="<?=e(asset_url('assets/images/logo.png'))?>" alt=""><div><strong>MSWD</strong><strong>MAHAYAG</strong><small>Municipal Social Welfare &amp;<br>Development Office</small></div></div>
-            <div class="art-kicker">Service with Compassion</div>
-            <h2>for a Stronger Mahayag</h2>
-        </div>
-        <div class="art-stat-row"><div><svg class="feature-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="9" cy="8" r="3"></circle><circle cx="17" cy="9" r="2.5"></circle><path d="M3 19c.7-3 2.7-4.5 6-4.5s5.3 1.5 6 4.5M15 14.8c2.9-.1 4.8 1.3 5.5 4.2"></path></svg><small>Beneficiary<br>Management</small></div><div><svg class="feature-icon feature-icon-red" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="6" y="4" width="12" height="17" rx="2"></rect><path d="M9 4.5V3h6v1.5M9 10h6M9 14h4M9 18h3"></path></svg><small>Case<br>Monitoring</small></div><div><svg class="feature-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 20s-7-4.2-7-9.5A3.5 3.5 0 0 1 12 8a3.5 3.5 0 0 1 7 2.5C19 15.8 12 20 12 20Z"></path><path d="M8 12h2l1-2 2 4 1-2h2"></path></svg><small>Program &amp;<br>Assistance</small></div></div>
-        <div class="art-footer"><span>Municipal Social Welfare &amp; Development Office</span></div>
-    </aside>
+    <section class="login-auth" aria-label="Staff portal sign in"><div class="login-pattern login-pattern-one"></div><div class="login-pattern login-pattern-two"></div><svg class="login-auth-wave" viewBox="0 0 800 300" preserveAspectRatio="none" aria-hidden="true"><path d="M800 300H0C225 220 403 193 800 232Z" fill="#0754B8" opacity=".08"/><path d="M800 300H180c180-67 364-82 620-54Z" fill="#082B65" opacity=".06"/></svg><div class="login-card"><svg class="login-card-ribbon" viewBox="0 0 190 120" aria-hidden="true"><path d="M190 0H74c46 23 83 64 116 120Z" fill="#082B65"/><path d="M190 0h-75c30 27 54 62 75 105Z" fill="#D90429"/><path d="M190 0h-32c12 26 22 53 32 84Z" fill="#E9B949"/></svg><img class="login-card-logo" src="<?=e(asset_url('assets/images/logo.png'))?>" alt="MSWD Mahayag official seal"><div class="login-heading"><h1><span>Welcome</span> <em>Back!</em></h1><p>Sign in to your MSWD Mahayag Staff Portal</p></div>
+        <form method="post" class="login-form"><?=csrf_field()?><div class="login-field"><label for="username">Email address</label><div class="login-input-wrap"><span class="login-input-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 6.5h16v11H4z"/><path d="m4 7 8 6 8-6"/></svg></span><input id="username" class="form-control form-control-lg" name="username" type="email" autocomplete="username" placeholder="Email address" required></div></div><div class="login-field"><label for="password">Password</label><div class="login-input-wrap"><span class="login-input-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="5" y="10" width="14" height="10" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg></span><input id="password" class="form-control form-control-lg" name="password" type="password" autocomplete="current-password" placeholder="Password" required><button class="login-password-toggle" type="button" aria-label="Show password" aria-pressed="false"><svg class="eye-open" viewBox="0 0 24 24"><path d="M2.5 12s3.5-6 9.5-6 9.5 6 9.5 6-3.5 6-9.5 6-9.5-6-9.5-6Z"/><circle cx="12" cy="12" r="2.5"/></svg><svg class="eye-closed" viewBox="0 0 24 24"><path d="m4 4 16 16"/><path d="M9.6 5.9A10.5 10.5 0 0 1 12 5.6c6 0 9.5 6.4 9.5 6.4a17 17 0 0 1-3.2 3.7M6.7 6.8C4 8.5 2.5 12 2.5 12s3.5 6.4 9.5 6.4c1.2 0 2.3-.2 3.3-.6"/></svg></button></div></div><div class="login-options"><label class="remember-option"><input type="checkbox" name="remember"><span></span>Remember me</label><span class="forgot-link" aria-disabled="true">Forgot password?</span></div><button class="btn login-submit" type="submit"><span>Sign In Securely</span><svg class="login-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15"/><path d="m13 6 6 6-6 6"/></svg></button><div class="login-meta"><span class="meta-item"><svg class="meta-icon" viewBox="0 0 24 24"><path d="M12 3 5 6v5c0 4.5 3 8 7 10 4-2 7-5.5 7-10V6z"/><path d="m9 12 2 2 4-4"/></svg>Authorized Personnel Only</span><span class="meta-divider"></span><span class="meta-item"><svg class="meta-icon" viewBox="0 0 24 24"><rect x="5" y="10" width="14" height="10" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg>Secure Access</span></div></form>
+    </div></section>
 </div>
