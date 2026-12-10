@@ -1,4 +1,4 @@
-<?php $user=auth_user(); $route=$_GET['route']??'dashboard'; $isLogin=$route==='login'; ?>
+<?php $user=auth_user(); $route=$_GET['route']??'dashboard'; $isLogin=in_array($route,['login','register'],true); ?>
 <!doctype html>
 <html lang="en">
 <head>
@@ -31,6 +31,7 @@
             <a class="nav-link" href="?route=programs">◫ Programs</a>
             <a class="nav-link" href="?route=assistance">♡ Assistance Records</a>
             <span class="nav-label">REPORTS &amp; ADMIN</span>
+            <?php if(has_role('Administrator')): ?><a class="nav-link" href="?route=officer-requests">Officer Registration Requests</a><?php endif; ?>
             <a class="nav-link" href="?route=reports">▥ Reports &amp; Analytics</a>
             <?php if(has_role('Administrator')): ?><a class="nav-link" href="?route=activity-logs">◈ Activity Logs</a><a class="nav-link" href="?route=settings">⚙ System Settings</a><?php endif; ?>
         </nav>
@@ -46,3 +47,4 @@
             <div class="d-flex justify-content-between align-items-center mb-4"><div><div class="eyebrow">MUNICIPAL SOCIAL WELFARE &amp; DEVELOPMENT OFFICE</div><h1><?=e($title??'Dashboard')?></h1></div><?php if(!empty($action)): ?><a class="btn btn-primary" href="<?=$action['href']?>">＋ <?=$action['label']?></a><?php endif; ?></div>
             <?php foreach(flashes() as [$type,$message]): ?><div class="alert alert-<?=$type?> alert-dismissible fade show"><?=e($message)?><button class="btn-close" data-bs-dismiss="alert"></button></div><?php endforeach; ?>
 <?php endif; ?>
+<?php if(!$user): foreach(flashes() as [$type,$message]): ?><div class="login-flash alert alert-<?=$type?>"><?=e($message)?></div><?php endforeach; endif; ?>

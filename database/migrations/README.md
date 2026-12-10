@@ -1,0 +1,17 @@
+# Database migrations
+
+Migrations in this directory are additive and must be reviewed on a copy of the production database before execution. They are not executed by Git deployment.
+
+## 001 category and approval foundation
+
+`001_category_approval_foundation.sql` seeds the eight official categories and adds officer profiles, account approval requests, category assignments, category service types, beneficiary registration requests, assistance applications, approval histories, and assistance releases.
+
+Before production execution:
+
+1. Create a verified database backup outside `public_html`.
+2. Test the migration against a staging database using the same MySQL/MariaDB version.
+3. Confirm existing foreign-key and collation compatibility.
+4. Execute it once through phpMyAdmin or cPanel Terminal.
+5. Verify row counts and foreign keys before enabling application routes.
+
+The migration does not drop tables, delete records, or modify the existing production database automatically. Rollback should be performed only from the verified backup after reviewing dependent records; do not blindly drop the new tables in production.
