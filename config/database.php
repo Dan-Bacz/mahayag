@@ -3,9 +3,9 @@ declare(strict_types=1);
 $db=[
     'host'=>$_ENV['DB_HOST'] ?? 'localhost',
     'port'=>$_ENV['DB_PORT'] ?? '3306',
-    'name'=>$_ENV['DB_DATABASE'] ?? $_ENV['DB_NAME'] ?? 'mswd_mahayag',
-    'user'=>$_ENV['DB_USERNAME'] ?? $_ENV['DB_USER'] ?? '',
-    'pass'=>$_ENV['DB_PASSWORD'] ?? $_ENV['DB_PASS'] ?? '',
+    'name'=>$_ENV['DB_DATABASE'] ?? $_ENV['DB_NAME'] ?? 'mublcnhw_mahayag',
+    'user'=>$_ENV['DB_USERNAME'] ?? $_ENV['DB_USER'] ?? 'mublcnhw_mswd',
+    'pass'=>$_ENV['DB_PASSWORD'] ?? $_ENV['DB_PASS'] ?? 'Danny@2003',
     'charset'=>$_ENV['DB_CHARSET'] ?? 'utf8mb4',
 ];
 try {
