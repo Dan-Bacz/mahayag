@@ -1,7 +1,7 @@
 <div class="login-shell">
     <section class="login-panel">
         <div class="brand brand-dark login-brand">
-            <div class="brand-mark logo-mark"><img src="assets/images/logo.png" alt="MSWD Mahayag logo"></div>
+            <div class="brand-mark logo-mark"><img src="<?=e(asset_url('assets/images/logo.png'))?>" alt="MSWD Mahayag logo"></div>
             <div><strong>MSWD</strong><small>MAHAYAG</small></div>
         </div>
 
@@ -34,10 +34,10 @@
         </form>
     </section>
 
-    <aside class="login-art">
+    <aside class="login-art" style="--mahayag-image:url('<?=e(asset_url('assets/images/mahayag.jpg'))?>')">
         <div class="art-overlay"></div>
         <div class="art-content">
-            <div class="art-brand"><img src="assets/images/logo.png" alt=""><div><strong>MSWD</strong><strong>MAHAYAG</strong><small>Municipal Social Welfare &amp;<br>Development Office</small></div></div>
+            <div class="art-brand"><img src="<?=e(asset_url('assets/images/logo.png'))?>" alt=""><div><strong>MSWD</strong><strong>MAHAYAG</strong><small>Municipal Social Welfare &amp;<br>Development Office</small></div></div>
             <div class="art-kicker">Service with Compassion</div>
             <h2>for a Stronger Mahayag</h2>
         </div>

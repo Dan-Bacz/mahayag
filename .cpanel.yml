@@ -1,8 +1,11 @@
 ---
 deployment:
   tasks:
+    # Dependencies stay in the private repository and are never copied to public_html.
     - if command -v composer >/dev/null 2>&1; then composer install --no-dev --prefer-dist --optimize-autoloader --working-dir=/home/mublcnhw/repositories/mahayag; fi
     - if [ -x /opt/cpanel/composer/bin/composer ]; then /opt/cpanel/composer/bin/composer install --no-dev --prefer-dist --optimize-autoloader --working-dir=/home/mublcnhw/repositories/mahayag; fi
-    - export DEPLOYPATH=/home/mublcnhw/public_html/
-    - /bin/mkdir -p $DEPLOYPATH
-    - /bin/cp -a public/. $DEPLOYPATH
+    # Deploy only the public tree. The dot suffix includes hidden files such as .htaccess.
+    - test -f /home/mublcnhw/repositories/mahayag/public/index.php
+    - test ! -e /home/mublcnhw/repositories/mahayag/public/.env
+    - /bin/mkdir -p /home/mublcnhw/public_html/
+    - /bin/cp -a /home/mublcnhw/repositories/mahayag/public/. /home/mublcnhw/public_html/
