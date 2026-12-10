@@ -47,7 +47,6 @@
             <a class="nav-link" href="?route=reports">▥ Reports &amp; Analytics</a>
             <?php if(has_role('Administrator')): ?><a class="nav-link" href="?route=activity-logs">◈ Activity Logs</a><a class="nav-link" href="?route=settings">⚙ System Settings</a><?php endif; ?>
         </nav>
-        <div class="sidebar-footer">🔒 Protected workspace<br><small>Data access is audited</small></div>
         <a class="sidebar-logout" href="?route=logout"><span aria-hidden="true">↪</span><span>Logout</span></a>
     </aside>
     <main class="main">
