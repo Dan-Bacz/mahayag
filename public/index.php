@@ -1,7 +1,35 @@
 <?php
 declare(strict_types=1);
+
+/*
+ * The repository is normally /home/<cpanel-user>/repositories/mahayag while
+ * this file is deployed to /home/<cpanel-user>/public_html. Keep the private
+ * application tree outside the document root and discover it from known,
+ * non-public candidates. A future server can override this with the
+ * MSWD_PRIVATE_ROOT Apache/PHP environment variable.
+ */
+$publicRoot = __DIR__;
+$privateRoot = getenv('MSWD_PRIVATE_ROOT') ?: null;
+$rootCandidates = array_filter([
+    $privateRoot,
+    dirname($publicRoot) . '/repositories/mahayag',
+    dirname($publicRoot) . '/mahayag',
+    dirname($publicRoot),
+]);
+$projectRoot = null;
+foreach ($rootCandidates as $candidate) {
+    $candidate = rtrim($candidate, '/\\');
+    if (is_file($candidate . '/config/app.php') && realpath($candidate) !== realpath($publicRoot)) {
+        $projectRoot = $candidate;
+        break;
+    }
+}
+if ($projectRoot === null) {
+    http_response_code(503);
+    exit('Application configuration is unavailable.');
+}
 session_set_cookie_params(['lifetime'=>0,'path'=>'/','secure'=>!empty($_SERVER['HTTPS']),'httponly'=>true,'samesite'=>'Lax']); session_start();
-require dirname(__DIR__).'/app/Helpers/security.php'; $app=$GLOBALS['app']=require dirname(__DIR__).'/config/app.php'; $pdo=require dirname(__DIR__).'/config/database.php';
+require $projectRoot.'/app/Helpers/security.php'; $app=$GLOBALS['app']=require $projectRoot.'/config/app.php'; $pdo=require $projectRoot.'/config/database.php';
 header('X-Frame-Options: SAMEORIGIN'); header('X-Content-Type-Options: nosniff'); header('Referrer-Policy: strict-origin-when-cross-origin');
 $route=$_GET['route'] ?? (auth_user()?'dashboard':'login');
 if($route==='login' && $_SERVER['REQUEST_METHOD']==='POST'){verify_csrf();$attempts=$_SESSION['_login_attempts']??['count'=>0,'at'=>time()];if(time()-$attempts['at']>900)$attempts=['count'=>0,'at'=>time()];if($attempts['count']>=5){flash('danger','Too many failed attempts. Please wait 15 minutes.');redirect('?route=login');}$s=$pdo->prepare('SELECT u.*,r.name role_name FROM users u JOIN roles r ON r.id=u.role_id WHERE u.username=? AND u.status="active" LIMIT 1');$s->execute([trim($_POST['username']??'')]);$row=$s->fetch();if($row&&password_verify($_POST['password']??'',$row['password_hash'])){unset($_SESSION['_login_attempts']);session_regenerate_id(true);$_SESSION['user']=['id'=>(int)$row['id'],'full_name'=>$row['full_name'],'role_name'=>$row['role_name']];audit($pdo,'login',$row['username']);redirect('?route=dashboard');}$attempts['count']++;$attempts['at']=time();$_SESSION['_login_attempts']=$attempts;audit($pdo,'failed_login',trim($_POST['username']??''));flash('danger','Invalid username or password.');redirect('?route=login');}
@@ -13,4 +41,4 @@ if($route==='beneficiaries'){$title='All Beneficiaries';$q=trim($_GET['q']??'');
 if($route==='cases'){$title='Case Management';$data['rows']=$pdo->query('SELECT c.*,CONCAT(b.first_name," ",b.last_name) beneficiary_name,p.name program_name FROM cases c JOIN beneficiaries b ON b.id=c.beneficiary_id LEFT JOIN programs p ON p.id=c.program_id ORDER BY c.id DESC LIMIT 100')->fetchAll();$action=['label'=>'Create case','href'=>'?route=case-create'];}
 if($route==='programs'){$title='Programs and Services';$data['rows']=$pdo->query('SELECT * FROM programs ORDER BY status DESC,name')->fetchAll();$action=['label'=>'Add program','href'=>'?route=program-create'];}
 if($route==='assistance'){$title='Assistance Records';$data['rows']=$pdo->query('SELECT a.*,CONCAT(b.first_name," ",b.last_name) beneficiary_name,p.name program_name FROM assistance_records a JOIN beneficiaries b ON b.id=a.beneficiary_id LEFT JOIN programs p ON p.id=a.program_id ORDER BY a.id DESC LIMIT 100')->fetchAll();}
-include dirname(__DIR__).'/app/Views/layout.php';if($route==='login')include dirname(__DIR__).'/app/Views/login.php';elseif($route==='dashboard')include dirname(__DIR__).'/app/Views/dashboard.php';elseif($route==='beneficiaries')include dirname(__DIR__).'/app/Views/beneficiaries.php';elseif($route==='beneficiary-create')include dirname(__DIR__).'/app/Views/beneficiary-form.php';elseif($route==='cases')include dirname(__DIR__).'/app/Views/cases.php';elseif($route==='programs')include dirname(__DIR__).'/app/Views/programs.php';elseif($route==='assistance')include dirname(__DIR__).'/app/Views/assistance.php';else echo '<div class="empty-state"><h2>Module ready for configuration</h2><p>This protected module is included in the system architecture and will be enabled after its data requirements are configured.</p></div>';include dirname(__DIR__).'/app/Views/end.php';
+include $projectRoot.'/app/Views/layout.php';if($route==='login')include $projectRoot.'/app/Views/login.php';elseif($route==='dashboard')include $projectRoot.'/app/Views/dashboard.php';elseif($route==='beneficiaries')include $projectRoot.'/app/Views/beneficiaries.php';elseif($route==='beneficiary-create')include $projectRoot.'/app/Views/beneficiary-form.php';elseif($route==='cases')include $projectRoot.'/app/Views/cases.php';elseif($route==='programs')include $projectRoot.'/app/Views/programs.php';elseif($route==='assistance')include $projectRoot.'/app/Views/assistance.php';else echo '<div class="empty-state"><h2>Module ready for configuration</h2><p>This protected module is included in the system architecture and will be enabled after its data requirements are configured.</p></div>';include $projectRoot.'/app/Views/end.php';

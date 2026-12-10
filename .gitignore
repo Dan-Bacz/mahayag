@@ -3,4 +3,6 @@
 /storage/documents/*
 /storage/backups/*
 /storage/logs/*
-!.gitkeep
+!/storage/documents/.gitkeep
+!/storage/backups/.gitkeep
+!/storage/logs/.gitkeep

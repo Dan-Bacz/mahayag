@@ -1,0 +1,8 @@
+---
+deployment:
+  tasks:
+    - if command -v composer >/dev/null 2>&1; then composer install --no-dev --prefer-dist --optimize-autoloader --working-dir=/home/mublcnhw/repositories/mahayag; fi
+    - if [ -x /opt/cpanel/composer/bin/composer ]; then /opt/cpanel/composer/bin/composer install --no-dev --prefer-dist --optimize-autoloader --working-dir=/home/mublcnhw/repositories/mahayag; fi
+    - export DEPLOYPATH=/home/mublcnhw/public_html/
+    - /bin/mkdir -p $DEPLOYPATH
+    - /bin/cp -a public/. $DEPLOYPATH
