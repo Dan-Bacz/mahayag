@@ -9,3 +9,11 @@ deployment:
     - test ! -e /home/mublcnhw/repositories/mahayag/public/.env
     - /bin/mkdir -p /home/mublcnhw/public_html/
     - /bin/cp -a /home/mublcnhw/repositories/mahayag/public/. /home/mublcnhw/public_html/
+    # Explicit asset copies make the deployment fail visibly if a required asset tree is missing.
+    - /bin/mkdir -p /home/mublcnhw/public_html/assets/css /home/mublcnhw/public_html/assets/js /home/mublcnhw/public_html/assets/images
+    - /bin/cp -f /home/mublcnhw/repositories/mahayag/public/index.php /home/mublcnhw/public_html/index.php
+    - /bin/cp -f /home/mublcnhw/repositories/mahayag/public/.htaccess /home/mublcnhw/public_html/.htaccess
+    - /bin/cp -f /home/mublcnhw/repositories/mahayag/public/assets/css/* /home/mublcnhw/public_html/assets/css/
+    - /bin/cp -f /home/mublcnhw/repositories/mahayag/public/assets/js/* /home/mublcnhw/public_html/assets/js/
+    - /bin/cp -f /home/mublcnhw/repositories/mahayag/public/assets/images/* /home/mublcnhw/public_html/assets/images/
+    - if [ -d /home/mublcnhw/repositories/mahayag/public/assets/fonts ]; then /bin/mkdir -p /home/mublcnhw/public_html/assets/fonts && /bin/cp -a /home/mublcnhw/repositories/mahayag/public/assets/fonts/. /home/mublcnhw/public_html/assets/fonts/; fi
