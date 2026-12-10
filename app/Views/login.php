@@ -34,7 +34,7 @@
         </form>
     </section>
 
-    <aside class="login-art" style="--mahayag-image:url('<?=e(asset_url('assets/images/mahayag.jpg'))?>')">
+    <aside class="login-art" style="background-image:linear-gradient(90deg,rgba(255,255,255,.04),rgba(5,38,80,.18)),url('<?=e(asset_url('assets/images/mahayag.jpg'))?>')">
         <div class="art-overlay"></div>
         <div class="art-content">
             <div class="art-brand"><img src="<?=e(asset_url('assets/images/logo.png'))?>" alt=""><div><strong>MSWD</strong><strong>MAHAYAG</strong><small>Municipal Social Welfare &amp;<br>Development Office</small></div></div>
