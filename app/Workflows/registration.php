@@ -1,6 +1,8 @@
 <?php
 declare(strict_types=1);
 
+require_once $projectRoot . '/app/Services/EmailService.php';
+
 if ($route === 'register') {
     if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         verify_csrf();
@@ -44,6 +46,7 @@ if ($route === 'register') {
             $notice = $pdo->prepare('INSERT INTO notifications(user_id,title,message) VALUES(?,?,?)');
             foreach ($admins as $adminId) $notice->execute([(int)$adminId, 'New officer registration', 'A new officer registration is awaiting review.']);
             $pdo->commit();
+            mswd_notify_admin_of_registration(['full_name'=>$fullName,'email'=>$email,'registration_date'=>date('Y-m-d H:i:s')]);
             $_SESSION['registration_success'] = 'Your registration has been submitted successfully. Please wait for the MSWD Administrator to verify and approve your account before signing in.';
             redirect('?route=register');
         } catch (Throwable $e) {
@@ -68,6 +71,11 @@ if ($route === 'officer-requests') {
         $reason = trim((string)($_POST['reason'] ?? ''));
         if (!in_array($decision, ['Approved','Rejected','Suspended','Deactivated'], true) || ($decision === 'Rejected' && $reason === '')) { flash('danger','A valid decision and rejection reason are required.'); redirect('?route=officer-requests'); }
         $pdo->beginTransaction();
+        $officerLookup = $pdo->prepare('SELECT u.username,u.full_name,a.status FROM users u JOIN account_approval_requests a ON a.user_id=u.id WHERE u.id=? LIMIT 1');
+        $officerLookup->execute([$userId]);
+        $officer = $officerLookup->fetch();
+        if (!$officer) { $pdo->rollBack(); flash('danger','Officer registration request was not found.'); redirect('?route=officer-requests'); }
+        $wasApproved = ($officer['status'] ?? '') === 'Approved';
         $s = $pdo->prepare('UPDATE account_approval_requests SET status=?,reviewed_by=?,reviewed_at=NOW(),decision_reason=? WHERE user_id=?');
         $s->execute([$decision,auth_user()['id'],$reason ?: null,$userId]);
         $userStatus = $decision === 'Approved' ? 'active' : 'suspended';
@@ -75,6 +83,7 @@ if ($route === 'officer-requests') {
         $pdo->prepare('INSERT INTO notifications(user_id,title,message) VALUES(?,?,?)')->execute([$userId,'Registration decision','Your officer registration status is now '.$decision.'.']);
         audit($pdo,'officer_registration_'.$decision,(string)$userId,['reason'=>$reason]);
         $pdo->commit();
+        if ($decision === 'Approved' && !$wasApproved) mswd_notify_officer_approved(['email'=>$officer['username'],'full_name'=>$officer['full_name']]);
         flash('success','Registration request updated.');
         redirect('?route=officer-requests');
     }

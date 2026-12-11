@@ -30,6 +30,7 @@ if ($projectRoot === null) {
 }
 session_set_cookie_params(['lifetime'=>0,'path'=>'/','secure'=>!empty($_SERVER['HTTPS']),'httponly'=>true,'samesite'=>'Lax']); session_start();
 require $projectRoot.'/app/Helpers/security.php'; $app=$GLOBALS['app']=require $projectRoot.'/config/app.php';
+$autoload = $projectRoot . '/vendor/autoload.php'; if (is_file($autoload)) require_once $autoload;
 header('X-Frame-Options: SAMEORIGIN'); header('X-Content-Type-Options: nosniff'); header('Referrer-Policy: strict-origin-when-cross-origin');
 $route=$_GET['route'] ?? (auth_user()?'dashboard':'login');
 if(!isset($_GET['route']) && !auth_user()){header('Location: ?route=login',true,302);exit;}
