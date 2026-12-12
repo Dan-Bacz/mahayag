@@ -2,53 +2,35 @@
 declare(strict_types=1);
 
 if (!has_role('Administrator')) redirect('?route=dashboard');
+$isManage = $route === 'program-manage';
 
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
-    verify_csrf();
-    $action = $_POST['program_action'] ?? '';
+    verify_csrf(); $action=$_POST['program_action']??''; $categoryId=(int)($_POST['category_id']??0); $return=$categoryId>0?'?route=program-manage&category_id='.$categoryId:'?route=programs';
     try {
         if ($action === 'add_service') {
-            $categoryId = (int)($_POST['category_id'] ?? 0);
-            $name = trim((string)($_POST['name'] ?? ''));
-            $kind = $_POST['service_kind'] ?? 'nonmonetary';
-            if ($categoryId < 1 || $name === '' || !in_array($kind, ['monetary','nonmonetary'], true)) throw new RuntimeException('Enter a valid service name and service kind.');
-            $check = $pdo->prepare("SELECT 1 FROM beneficiary_categories WHERE id=? AND status='active'"); $check->execute([$categoryId]);
-            if (!$check->fetchColumn()) throw new RuntimeException('Select an active official MSWD category.');
-            $pdo->prepare('INSERT INTO category_service_types(category_id,name,service_kind,status,created_by) VALUES(?,?,?,\'active\',?)')->execute([$categoryId,$name,$kind,auth_user()['id']]);
-            audit($pdo,'category_service_created',$name,['category_id'=>$categoryId]); flash('success','Service type added to the category.');
+            $name=trim((string)($_POST['name']??'')); $kind=$_POST['service_kind']??'nonmonetary';
+            if ($categoryId<1 || $name==='' || !in_array($kind,['monetary','nonmonetary'],true)) throw new RuntimeException('Enter a valid service name and service kind.');
+            $check=$pdo->prepare("SELECT 1 FROM beneficiary_categories WHERE id=? AND status='active'"); $check->execute([$categoryId]); if(!$check->fetchColumn()) throw new RuntimeException('Select an active official MSWD category.');
+            $pdo->prepare('INSERT INTO category_service_types(category_id,name,service_kind,status,created_by) VALUES(?,?,?,\'active\',?)')->execute([$categoryId,$name,$kind,auth_user()['id']]); audit($pdo,'category_service_created',$name,['category_id'=>$categoryId]); flash('success','Service type added.');
         } elseif ($action === 'toggle_service') {
-            $serviceId = (int)($_POST['service_type_id'] ?? 0);
-            $pdo->prepare("UPDATE category_service_types SET status=CASE WHEN status='active' THEN 'inactive' ELSE 'active' END WHERE id=?")->execute([$serviceId]);
-            audit($pdo,'category_service_status_changed',(string)$serviceId); flash('success','Service status updated.');
+            $serviceId=(int)($_POST['service_type_id']??0); $pdo->prepare("UPDATE category_service_types SET status=CASE WHEN status='active' THEN 'inactive' ELSE 'active' END WHERE id=? AND category_id=?")->execute([$serviceId,$categoryId]); audit($pdo,'category_service_status_changed',(string)$serviceId); flash('success','Service status updated.');
         } elseif ($action === 'add_requirement') {
-            $serviceId = (int)($_POST['service_type_id'] ?? 0);
-            $name = trim((string)($_POST['requirement_name'] ?? ''));
-            if ($serviceId < 1 || $name === '') throw new RuntimeException('Enter a documentary requirement.');
-            $pdo->prepare('INSERT INTO category_service_requirements(service_type_id,name,is_required,status,created_by) VALUES(?,?,1,\'active\',?)')->execute([$serviceId,$name,auth_user()['id']]);
-            audit($pdo,'service_requirement_created',$name,['service_type_id'=>$serviceId]); flash('success','Documentary requirement added.');
+            $serviceId=(int)($_POST['service_type_id']??0); $name=trim((string)($_POST['requirement_name']??'')); if($serviceId<1||$categoryId<1||$name==='') throw new RuntimeException('Enter a documentary requirement.');
+            $check=$pdo->prepare('SELECT 1 FROM category_service_types WHERE id=? AND category_id=?'); $check->execute([$serviceId,$categoryId]); if(!$check->fetchColumn()) throw new RuntimeException('The selected service does not belong to this category.');
+            $pdo->prepare('INSERT INTO category_service_requirements(service_type_id,name,is_required,status,created_by) VALUES(?,?,1,\'active\',?)')->execute([$serviceId,$name,auth_user()['id']]); audit($pdo,'service_requirement_created',$name,['service_type_id'=>$serviceId]); flash('success','Documentary requirement added.');
         } elseif ($action === 'toggle_requirement') {
-            $requirementId = (int)($_POST['requirement_id'] ?? 0);
-            $pdo->prepare("UPDATE category_service_requirements SET status=CASE WHEN status='active' THEN 'inactive' ELSE 'active' END WHERE id=?")->execute([$requirementId]);
-            audit($pdo,'service_requirement_status_changed',(string)$requirementId); flash('success','Requirement status updated.');
+            $requirementId=(int)($_POST['requirement_id']??0); $pdo->prepare("UPDATE category_service_requirements r JOIN category_service_types s ON s.id=r.service_type_id SET r.status=CASE WHEN r.status='active' THEN 'inactive' ELSE 'active' END WHERE r.id=? AND s.category_id=?")->execute([$requirementId,$categoryId]); audit($pdo,'service_requirement_status_changed',(string)$requirementId); flash('success','Requirement status updated.');
         }
-    } catch (Throwable $e) {
-        flash('danger', $e instanceof RuntimeException ? $e->getMessage() : 'The program configuration could not be saved.');
-    }
-    redirect('?route=programs');
+    } catch (Throwable $e) { flash('danger',$e instanceof RuntimeException?$e->getMessage():'The program configuration could not be saved.'); }
+    redirect($return);
 }
 
-$categories = $pdo->query("SELECT id,name FROM beneficiary_categories WHERE status='active' ORDER BY name")->fetchAll();
-$services = $pdo->query("SELECT s.id,s.category_id,s.name,s.service_kind,s.status,c.name category_name FROM category_service_types s JOIN beneficiary_categories c ON c.id=s.category_id WHERE c.status='active' ORDER BY c.name,s.name")->fetchAll();
-$requirements = $pdo->query("SELECT r.id,r.service_type_id,r.name,r.is_required,r.status FROM category_service_requirements r ORDER BY r.name")->fetchAll();
-$requirementsByService = [];
-foreach ($requirements as $requirement) $requirementsByService[(int)$requirement['service_type_id']][] = $requirement;
-$servicesByCategory = [];
-foreach ($services as $service) $servicesByCategory[(int)$service['category_id']][] = $service;
-$title = 'Programs and Services';
-$data['program_categories'] = $categories;
-$data['program_services'] = $servicesByCategory;
-$data['program_requirements'] = $requirementsByService;
-include $projectRoot.'/app/Views/layout.php';
-include $projectRoot.'/app/Views/programs.php';
-include $projectRoot.'/app/Views/end.php';
-exit;
+if ($isManage) {
+    $categoryId=(int)($_GET['category_id']??0); $s=$pdo->prepare("SELECT id,name FROM beneficiary_categories WHERE id=? AND status='active'"); $s->execute([$categoryId]); $category=$s->fetch(); if(!$category) redirect('?route=programs');
+    $s=$pdo->prepare('SELECT id,name,service_kind,status FROM category_service_types WHERE category_id=? ORDER BY status DESC,name'); $s->execute([$categoryId]); $services=$s->fetchAll();
+    $req=$pdo->query('SELECT id,service_type_id,name,is_required,status FROM category_service_requirements ORDER BY name')->fetchAll(); $requirements=[]; foreach($req as $row)$requirements[(int)$row['service_type_id']][]=$row;
+    $title=$category['name'].' Services'; $data['managed_category']=$category; $data['managed_services']=$services; $data['managed_requirements']=$requirements; include $projectRoot.'/app/Views/layout.php'; include $projectRoot.'/app/Views/program-manage.php'; include $projectRoot.'/app/Views/end.php'; exit;
+}
+
+$categories=$pdo->query("SELECT c.id,c.name,COUNT(s.id) service_count,SUM(CASE WHEN s.status='active' THEN 1 ELSE 0 END) active_service_count FROM beneficiary_categories c LEFT JOIN category_service_types s ON s.category_id=c.id WHERE c.status='active' GROUP BY c.id,c.name ORDER BY c.name")->fetchAll();
+$title='Programs and Services'; $data['program_categories']=$categories; include $projectRoot.'/app/Views/layout.php'; include $projectRoot.'/app/Views/programs.php'; include $projectRoot.'/app/Views/end.php'; exit;
