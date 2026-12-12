@@ -3,6 +3,7 @@ declare(strict_types=1);
 
 if (!has_role('Administrator')) redirect('?route=dashboard');
 $isManage = $route === 'program-manage';
+$isCategoryRecords = in_array($route,['category-beneficiaries','category-cases','category-assistance'],true);
 
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     verify_csrf(); $action=$_POST['program_action']??''; $categoryId=(int)($_POST['category_id']??0); $return=$categoryId>0?'?route=program-manage&category_id='.$categoryId:'?route=programs';
@@ -25,7 +26,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     redirect($return);
 }
 
-if ($isManage) {
+if ($isManage || $isCategoryRecords) {
     $categoryId=(int)($_GET['category_id']??0); $s=$pdo->prepare("SELECT id,name FROM beneficiary_categories WHERE id=? AND status='active'"); $s->execute([$categoryId]); $category=$s->fetch(); if(!$category) redirect('?route=programs');
     $s=$pdo->prepare('SELECT id,name,service_kind,status FROM category_service_types WHERE category_id=? ORDER BY status DESC,name'); $s->execute([$categoryId]); $services=$s->fetchAll();
     $req=$pdo->query('SELECT id,service_type_id,name,is_required,status FROM category_service_requirements ORDER BY name')->fetchAll(); $requirements=[]; foreach($req as $row)$requirements[(int)$row['service_type_id']][]=$row;
@@ -34,7 +35,11 @@ if ($isManage) {
     $assistance=$pdo->prepare("SELECT a.reference_no,CONCAT(b.first_name,' ',b.last_name) beneficiary_name,a.assistance_type,a.amount,a.date_provided,a.status FROM assistance_records a JOIN beneficiaries b ON b.id=a.beneficiary_id WHERE b.category_id=? ORDER BY a.id DESC LIMIT 10"); $assistance->execute([$categoryId]);
     $beneficiaryCount = $pdo->prepare("SELECT COUNT(*) FROM beneficiaries WHERE category_id=? AND status='active'"); $beneficiaryCount->execute([$categoryId]);
     $stats=['Beneficiaries'=>(int)$beneficiaryCount->fetchColumn()]; $stats['Ongoing cases']=(int)$pdo->query("SELECT COUNT(*) FROM cases c JOIN beneficiaries b ON b.id=c.beneficiary_id WHERE b.category_id=".(int)$categoryId." AND c.status IN ('Ongoing','For Follow-up')")->fetchColumn(); $stats['Assistance records']=(int)$pdo->query("SELECT COUNT(*) FROM assistance_records a JOIN beneficiaries b ON b.id=a.beneficiary_id WHERE b.category_id=".(int)$categoryId)->fetchColumn();
-    $title=$category['name'].' Management'; $data['managed_category']=$category; $data['managed_services']=$services; $data['managed_requirements']=$requirements; $data['managed_beneficiaries']=$beneficiaries->fetchAll(); $data['managed_cases']=$cases->fetchAll(); $data['managed_assistance']=$assistance->fetchAll(); $data['managed_stats']=$stats; include $projectRoot.'/app/Views/layout.php'; include $projectRoot.'/app/Views/program-manage.php'; include $projectRoot.'/app/Views/end.php'; exit;
+    $data['managed_category']=$category; $data['managed_services']=$services; $data['managed_requirements']=$requirements; $data['managed_beneficiaries']=$beneficiaries->fetchAll(); $data['managed_cases']=$cases->fetchAll(); $data['managed_assistance']=$assistance->fetchAll(); $data['managed_stats']=$stats;
+    if ($isCategoryRecords) {
+        $title=$category['name'].' · '.ucwords(str_replace('category-','',$route)); $data['category_record_type']=str_replace('category-','',$route); include $projectRoot.'/app/Views/layout.php'; include $projectRoot.'/app/Views/category-records.php'; include $projectRoot.'/app/Views/end.php'; exit;
+    }
+    $title=$category['name'].' Management'; include $projectRoot.'/app/Views/layout.php'; include $projectRoot.'/app/Views/program-manage.php'; include $projectRoot.'/app/Views/end.php'; exit;
 }
 
 $categories=$pdo->query("SELECT c.id,c.name,COUNT(s.id) service_count,SUM(CASE WHEN s.status='active' THEN 1 ELSE 0 END) active_service_count FROM beneficiary_categories c LEFT JOIN category_service_types s ON s.category_id=c.id WHERE c.status='active' GROUP BY c.id,c.name ORDER BY c.name")->fetchAll();
