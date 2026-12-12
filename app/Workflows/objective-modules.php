@@ -1,0 +1,104 @@
+<?php
+declare(strict_types=1);
+
+$objectiveRoutes = ['households','documents','staff','backups','activity-logs','settings','reports','accomplishment-reports','select-category','profile'];
+if (!in_array($route, $objectiveRoutes, true)) return;
+
+$adminOnly = ['documents','staff','backups','activity-logs','settings'];
+if (in_array($route, $adminOnly, true) && !has_role('Administrator')) redirect('?route=dashboard');
+
+$titleMap = [
+    'households'=>'Household Records', 'documents'=>'Document Management', 'staff'=>'Staff Assignments',
+    'backups'=>'Backup & Recovery', 'activity-logs'=>'Activity Logs', 'settings'=>'System Settings',
+    'reports'=>'General Reports', 'accomplishment-reports'=>'Accomplishment Reports',
+    'select-category'=>'My Assigned Categories', 'profile'=>'My Profile',
+];
+$module = ['title'=>$titleMap[$route], 'subtitle'=>'Operational data connected to the MSWD Mahayag objectives.', 'metrics'=>[], 'columns'=>[], 'rows'=>[], 'links'=>[]];
+
+try {
+    if ($route === 'households') {
+        $module['subtitle'] = 'Centralized household information and beneficiary membership records.';
+        $module['metrics'] = ['Active households'=>(int)$pdo->query("SELECT COUNT(*) FROM households WHERE status='active'")->fetchColumn(), 'Household members'=>(int)$pdo->query('SELECT COUNT(*) FROM household_members')->fetchColumn()];
+        $module['columns'] = ['Reference'=>'reference_no','Head'=>'head_name','Members'=>'member_count','Barangay'=>'barangay','Status'=>'status'];
+        $module['rows'] = $pdo->query("SELECT h.reference_no,h.member_count,h.status,COALESCE(CONCAT(b.first_name,' ',b.last_name),'Not assigned') head_name,COALESCE(b.barangay,'—') barangay FROM households h LEFT JOIN beneficiaries b ON b.id=h.household_head_id ORDER BY h.id DESC LIMIT 100")->fetchAll();
+    } elseif ($route === 'documents') {
+        $module['subtitle'] = 'Inventory of supporting documents linked to beneficiaries and cases. Files remain private.';
+        $module['metrics'] = ['Stored documents'=>(int)$pdo->query('SELECT COUNT(*) FROM documents')->fetchColumn(), 'Documents this month'=>(int)$pdo->query("SELECT COUNT(*) FROM documents WHERE created_at >= DATE_FORMAT(CURRENT_DATE(),'%Y-%m-01')")->fetchColumn()];
+        $module['columns'] = ['File'=>'original_name','Category'=>'category','Type'=>'mime_type','Size'=>'file_size','Uploaded'=>'created_at'];
+        $module['rows'] = $pdo->query('SELECT original_name,category,mime_type,file_size,created_at FROM documents ORDER BY id DESC LIMIT 100')->fetchAll();
+    } elseif ($route === 'staff') {
+        $module['subtitle'] = 'Staff accounts, case responsibility, and operational assignment overview.';
+        $module['metrics'] = ['Active staff'=>(int)$pdo->query("SELECT COUNT(*) FROM staff WHERE employment_status='active'")->fetchColumn(), 'Active users'=>(int)$pdo->query("SELECT COUNT(*) FROM users WHERE status='active'")->fetchColumn()];
+        $module['columns'] = ['Staff no.'=>'staff_no','Name'=>'full_name','Position'=>'position','Unit'=>'unit','Status'=>'employment_status'];
+        $module['rows'] = $pdo->query('SELECT staff_no,full_name,position,unit,employment_status FROM staff ORDER BY full_name LIMIT 100')->fetchAll();
+    } elseif ($route === 'backups') {
+        $module['subtitle'] = 'Review backup history and confirm scheduled recovery coverage.';
+        $module['metrics'] = ['Recorded backups'=>(int)$pdo->query('SELECT COUNT(*) FROM backup_history')->fetchColumn()];
+        $module['columns'] = ['Filename'=>'filename','Type'=>'backup_type','Size'=>'size_bytes','Checksum'=>'checksum','Created'=>'created_at'];
+        $module['rows'] = $pdo->query('SELECT filename,backup_type,size_bytes,checksum,created_at FROM backup_history ORDER BY id DESC LIMIT 100')->fetchAll();
+    } elseif ($route === 'activity-logs') {
+        $module['subtitle'] = 'Auditable record of protected system operations.';
+        $module['metrics'] = ['Logged activities'=>(int)$pdo->query('SELECT COUNT(*) FROM activity_logs')->fetchColumn()];
+        $module['columns'] = ['Action'=>'action','Reference'=>'record_reference','User'=>'user_name','Created'=>'created_at'];
+        $module['rows'] = $pdo->query("SELECT l.action,l.record_reference,COALESCE(u.full_name,'System') user_name,l.created_at FROM activity_logs l LEFT JOIN users u ON u.id=l.user_id ORDER BY l.id DESC LIMIT 100")->fetchAll();
+    } elseif ($route === 'settings') {
+        $module['subtitle'] = 'Current system configuration values. Credentials are never displayed here.';
+        $module['columns'] = ['Setting'=>'setting_key','Updated'=>'updated_at','Updated by'=>'updated_by_name'];
+        $module['rows'] = $pdo->query("SELECT s.setting_key,s.updated_at,COALESCE(u.full_name,'Not recorded') updated_by_name FROM system_settings s LEFT JOIN users u ON u.id=s.updated_by ORDER BY s.setting_key")->fetchAll();
+    } elseif (in_array($route, ['reports','accomplishment-reports'], true)) {
+        $module['subtitle'] = 'Summaries calculated from registered beneficiaries, cases, assistance, and interventions.';
+        $module['metrics'] = ['Beneficiaries served'=>(int)$pdo->query("SELECT COUNT(*) FROM beneficiaries WHERE status='active'")->fetchColumn(), 'Ongoing cases'=>(int)$pdo->query("SELECT COUNT(*) FROM cases WHERE status IN ('Ongoing','For Follow-up')")->fetchColumn(), 'Completed cases'=>(int)$pdo->query("SELECT COUNT(*) FROM cases WHERE status IN ('Completed','Closed')")->fetchColumn(), 'Assistance released'=>(float)$pdo->query("SELECT COALESCE(SUM(amount),0) FROM assistance_records WHERE status='recorded'")->fetchColumn()];
+        $module['columns'] = ['Category'=>'category_name','Beneficiaries'=>'beneficiary_count','Cases'=>'case_count','Assistance'=>'assistance_total'];
+        $module['rows'] = $pdo->query("SELECT c.name category_name,(SELECT COUNT(*) FROM beneficiaries b WHERE b.category_id=c.id AND b.status='active') beneficiary_count,(SELECT COUNT(*) FROM cases cs JOIN beneficiaries b2 ON b2.id=cs.beneficiary_id WHERE b2.category_id=c.id) case_count,(SELECT COALESCE(SUM(ar.amount),0) FROM assistance_records ar JOIN beneficiaries b3 ON b3.id=ar.beneficiary_id WHERE b3.category_id=c.id AND ar.status='recorded') assistance_total FROM beneficiary_categories c ORDER BY c.name")->fetchAll();
+        $module['links'] = [['label'=>'Export PDF','href'=>'?route='.$route.'&export=pdf'],['label'=>'Export Excel','href'=>'?route='.$route.'&export=xlsx'],['label'=>'View beneficiaries','href'=>'?route=beneficiaries'],['label'=>'View assistance records','href'=>'?route=assistance'],['label'=>'View cases','href'=>'?route=cases']];
+        $export = $_GET['export'] ?? '';
+        if (in_array($export, ['pdf','xlsx'], true)) {
+            $headers = array_keys($module['columns']);
+            $keys = array_values($module['columns']);
+            if ($export === 'xlsx' && class_exists(\PhpOffice\PhpSpreadsheet\Spreadsheet::class)) {
+                $spreadsheet = new \PhpOffice\PhpSpreadsheet\Spreadsheet();
+                $sheet = $spreadsheet->getActiveSheet();
+                $sheet->fromArray([$headers], null, 'A1');
+                $sheet->fromArray(array_map(fn(array $row): array => array_map(fn(string $key): mixed => $row[$key] ?? '', $keys), $module['rows']), null, 'A2');
+                header('Content-Type: application/vnd.openxmlformats-officedocument.spreadsheetml.sheet');
+                header('Content-Disposition: attachment; filename="mswd-'.$route.'-'.date('Y-m-d').'.xlsx"');
+                (new \PhpOffice\PhpSpreadsheet\Writer\Xlsx($spreadsheet))->save('php://output');
+                exit;
+            }
+            if ($export === 'pdf' && class_exists(\Dompdf\Dompdf::class)) {
+                $table = '<table border="1" cellpadding="6" cellspacing="0" width="100%"><tr>';
+                foreach ($headers as $header) $table .= '<th>'.e($header).'</th>';
+                $table .= '</tr>';
+                foreach ($module['rows'] as $row) { $table .= '<tr>'; foreach ($keys as $key) $table .= '<td>'.e($row[$key] ?? '').'</td>'; $table .= '</tr>'; }
+                $table .= '</table>';
+                $dompdf = new \Dompdf\Dompdf();
+                $dompdf->loadHtml('<h1>MSWD Mahayag - '.e($module['title']).'</h1><p>Generated '.e(date('F d, Y')).'</p>'.$table);
+                $dompdf->setPaper('A4', 'landscape');
+                $dompdf->render();
+                $dompdf->stream('mswd-'.$route.'-'.date('Y-m-d').'.pdf', ['Attachment'=>true]);
+                exit;
+            }
+        }
+    } elseif ($route === 'select-category') {
+        $module['subtitle'] = 'Categories currently assigned to your officer account.';
+        $module['columns'] = ['Category'=>'category_name','Primary officer'=>'is_primary','Assigned'=>'assigned_at'];
+        $query = $pdo->prepare("SELECT c.name category_name,CASE WHEN a.is_primary=1 THEN 'Yes' ELSE 'No' END is_primary,a.assigned_at FROM officer_category_assignments a JOIN beneficiary_categories c ON c.id=a.category_id WHERE a.user_id=? AND a.unassigned_at IS NULL ORDER BY c.name");
+        $query->execute([auth_user()['id']]);
+        $module['rows'] = $query->fetchAll();
+    } elseif ($route === 'profile') {
+        $module['subtitle'] = 'Your account and role information.';
+        $query = $pdo->prepare('SELECT u.full_name,u.username,u.status,r.name role_name,u.created_at,u.last_login_at FROM users u JOIN roles r ON r.id=u.role_id WHERE u.id=?');
+        $query->execute([auth_user()['id']]);
+        $module['columns'] = ['Name'=>'full_name','Email / username'=>'username','Role'=>'role_name','Status'=>'status','Created'=>'created_at','Last login'=>'last_login_at'];
+        $module['rows'] = $query->fetchAll();
+    }
+} catch (Throwable $e) {
+    $module['error'] = 'This module could not load its records. Verify that the corresponding migration and table are available.';
+}
+
+$title = $module['title'];
+$data['objective_module'] = $module;
+include $projectRoot.'/app/Views/layout.php';
+include $projectRoot.'/app/Views/objective-module.php';
+include $projectRoot.'/app/Views/end.php';
+exit;

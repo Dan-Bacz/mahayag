@@ -18,25 +18,40 @@
     <aside class="sidebar">
         <div class="brand"><div class="brand-mark">M</div><div><strong>MSWD</strong><small>MAHAYAG</small></div><?php if(has_role('Administrator')): ?><button class="sidebar-collapse" id="sidebarCollapse" type="button" aria-label="Collapse sidebar">◧</button><?php endif; ?></div>
         <?php if(has_role('Administrator')): ?><nav class="admin-nav" aria-label="Administrator navigation">
+            <span class="nav-section-label">OVERVIEW</span>
             <a class="nav-link <?= $route==='dashboard'?'active':'' ?>" href="?route=dashboard"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19V5M4 19h16M8 16v-4M12 16V8M16 16v-6"/></svg><span>Dashboard</span></a>
+            <span class="nav-section-label">BENEFICIARY SERVICES</span>
             <a class="nav-link <?= $route==='programs'?'active':'' ?>" href="?route=programs"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h6v6H5zM13 14h6v6h-6zM13 4h6v6h-6zM5 14h6v6H5z"/></svg><span>Programs &amp; Services</span></a>
             <a class="nav-link <?= $route==='reports'?'active':'' ?>" href="?route=reports"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h9l3 3v15H6zM14 3v4h4M9 12h6M9 16h6"/></svg><span>General Reports</span></a>
             <a class="nav-link <?= str_starts_with($route,'beneficiaries')?'active':'' ?>" href="?route=beneficiaries"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3"/><path d="M3 19c.6-3.4 2.6-5 6-5s5.4 1.6 6 5M17 11c2.3.2 3.6 1.5 4 3"/></svg><span>Beneficiaries</span></a>
             <a class="nav-link <?= $route==='beneficiary-create'?'active':'' ?>" href="?route=beneficiary-create"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="3" width="12" height="18" rx="2"/><path d="M9 3v3h6V3M9 11h6M9 15h4"/></svg><span>Membership Form</span></a>
+            <a class="nav-link <?= $route==='households'?'active':'' ?>" href="?route=households"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11 12 4l9 7v8a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1z"/><path d="M9 20v-6h6v6"/></svg><span>Households</span></a>
+            <span class="nav-section-label">CASE &amp; ASSISTANCE</span>
+            <a class="nav-link <?= str_starts_with($route,'cases')?'active':'' ?>" href="?route=cases"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h14v16H5zM8 8h8M8 12h5M8 16h8"/></svg><span>Case Management</span></a>
             <a class="nav-link <?= $route==='assistance'?'active':'' ?>" href="?route=assistance"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20s-7-4.2-7-9a4 4 0 0 1 7-2.5A4 4 0 0 1 19 11c0 4.8-7 9-7 9Z"/><path d="M8 12h3l1-2 2 4 1-2h2"/></svg><span>Assistance</span></a>
+            <a class="nav-link <?= $route==='documents'?'active':'' ?>" href="?route=documents"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h9l3 3v15H6zM14 3v4h4M9 12h6M9 16h6"/></svg><span>Documents</span></a>
             <a class="nav-link <?= str_starts_with($route,'officer')||$route==='category-assignments'?'active':'' ?>" href="?route=officer-requests"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 5 6v5c0 4.5 3 8 7 10 4-2 7-5.5 7-10V6z"/><path d="m9 12 2 2 4-4"/></svg><span>Officers</span></a>
             <a class="nav-link <?= $route==='notifications'?'active':'' ?>" href="?route=notifications"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 9a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9M10 21h4"/></svg><span>Notifications</span></a>
+            <span class="nav-section-label">STAFF &amp; REPORTS</span>
+            <a class="nav-link <?= $route==='staff'?'active':'' ?>" href="?route=staff"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3"/><path d="M3 19c.6-3.4 2.6-5 6-5s5.4 1.6 6 5M16 5h4M18 3v4"/></svg><span>Staff Assignments</span></a>
+            <a class="nav-link <?= $route==='accomplishment-reports'?'active':'' ?>" href="?route=accomplishment-reports"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h14v16H5zM8 8h8M8 12h8M8 16h5"/></svg><span>Accomplishment Reports</span></a>
+            <a class="nav-link <?= $route==='backups'?'active':'' ?>" href="?route=backups"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5h14v14H5zM8 9h8M8 13h8M8 17h5"/></svg><span>Backup &amp; Recovery</span></a>
+            <span class="nav-section-label">SYSTEM ADMINISTRATION</span>
             <a class="nav-link <?= $route==='settings'?'active':'' ?>" href="?route=settings"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.9l.1.1-1.8 1.8-.1-.1a1.7 1.7 0 0 0-1.9-.3 1.7 1.7 0 0 0-1 1.6v.2h-2.6V20a1.7 1.7 0 0 0-1-1.6 1.7 1.7 0 0 0-1.9.3l-.1.1-1.8-1.8.1-.1a1.7 1.7 0 0 0 .3-1.9 1.7 1.7 0 0 0-1.6-1H6v-2.6h.2a1.7 1.7 0 0 0 1.6-1 1.7 1.7 0 0 0-.3-1.9l-.1-.1 1.8-1.8.1.1a1.7 1.7 0 0 0 1.9.3 1.7 1.7 0 0 0 1-1.6V6h2.6v.2a1.7 1.7 0 0 0 1 1.6 1.7 1.7 0 0 0 1.9-.3l.1-.1 1.8 1.8-.1.1a1.7 1.7 0 0 0-.3 1.9 1.7 1.7 0 0 0 1.6 1h.2v2.6h-.2a1.7 1.7 0 0 0-1.6 1Z"/></svg><span>Settings</span></a>
         </nav><?php endif; ?>
         <?php if(!has_role('Administrator')): ?><nav class="officer-nav" aria-label="Officer navigation">
+            <span class="nav-section-label">OVERVIEW</span>
             <a class="nav-link <?= $route==='dashboard'?'active':'' ?>" href="?route=dashboard"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19V5M4 19h16M8 16v-4M12 16V8M16 16v-6"/></svg><span>Dashboard</span></a>
             <a class="nav-link <?= $route==='select-category'?'active':'' ?>" href="?route=select-category"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h6v6H5zM13 14h6v6h-6zM13 4h6v6h-6zM5 14h6v6H5z"/></svg><span>My Assigned Categories</span></a>
+            <span class="nav-section-label">BENEFICIARY SERVICES</span>
             <a class="nav-link <?= str_starts_with($route,'beneficiaries')?'active':'' ?>" href="?route=beneficiaries"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3"/><path d="M3 19c.6-3.4 2.6-5 6-5s5.4 1.6 6 5M17 11c2.3.2 3.6 1.5 4 3"/></svg><span>Beneficiaries</span></a>
             <a class="nav-link <?= $route==='beneficiary-create'?'active':'' ?>" href="?route=beneficiary-create"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="3" width="12" height="18" rx="2"/><path d="M9 3v3h6V3M9 11h6M9 15h4"/></svg><span>Membership Form</span></a>
             <a class="nav-link <?= $route==='assistance'?'active':'' ?>" href="?route=assistance"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20s-7-4.2-7-9a4 4 0 0 1 7-2.5A4 4 0 0 1 19 11c0 4.8-7 9-7 9Z"/><path d="M8 12h3l1-2 2 4 1-2h2"/></svg><span>Assistance</span></a>
+            <span class="nav-section-label">REPORTS</span>
             <a class="nav-link <?= $route==='reports'?'active':'' ?>" href="?route=reports"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h9l3 3v15H6zM14 3v4h4M9 12h6M9 16h6"/></svg><span>General Reports</span></a>
             <a class="nav-link <?= $route==='accomplishment-reports'?'active':'' ?>" href="?route=accomplishment-reports"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h14v16H5zM8 8h8M8 12h8M8 16h5"/></svg><span>Accomplishment Reports</span></a>
             <a class="nav-link <?= $route==='notifications'?'active':'' ?>" href="?route=notifications"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 9a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9M10 21h4"/></svg><span>Notifications</span></a>
+            <span class="nav-section-label">ACCOUNT</span>
             <a class="nav-link <?= $route==='profile'?'active':'' ?>" href="?route=profile"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="3"/><path d="M5 20c.7-4 2.9-6 7-6s6.3 2 7 6"/></svg><span>My Profile</span></a>
         </nav><?php endif; ?>
         <nav>
