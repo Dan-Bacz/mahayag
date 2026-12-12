@@ -1,4 +1,4 @@
-<div class="card-panel form-panel"><form method="post"><?=csrf_field()?>
+<div class="card-panel form-panel"><form method="post" enctype="multipart/form-data"><?=csrf_field()?>
     <div class="section-title"><span>01</span><div><h3>Personal information</h3><p>Collect only information needed for legitimate MSWD operations.</p></div></div>
     <div class="row g-3">
         <div class="col-md-3"><label>First name *<input class="form-control" name="first_name" required></label></div>
@@ -10,6 +10,7 @@
         <div class="col-md-3"><label>Civil status<select class="form-select" name="civil_status"><option value="">Select</option><option>Single</option><option>Married</option><option>Widowed</option><option>Separated</option></select></label></div>
         <div class="col-md-3"><label>Contact number<input class="form-control" name="contact_no"></label></div>
         <div class="col-md-6"><label>MSWD category *<select class="form-select" name="category_id" required><option value="">Select official category</option><?php foreach($data['categories'] as $category): ?><option value="<?=e($category['id'])?>"><?=e($category['name'])?></option><?php endforeach; ?></select></label></div>
+        <div class="col-md-6"><label>Supporting document<input class="form-control" type="file" name="supporting_document" accept="application/pdf,image/jpeg,image/png"><small class="text-muted">Optional PDF, JPG, or PNG; maximum 5 MB.</small></label></div>
     </div>
     <div class="section-title mt-5"><span>02</span><div><h3>Address and background</h3><p>Use the current official barangay name and complete address.</p></div></div>
     <div class="row g-3">

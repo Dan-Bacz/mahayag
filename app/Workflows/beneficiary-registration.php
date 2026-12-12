@@ -1,0 +1,74 @@
+<?php
+declare(strict_types=1);
+
+function store_beneficiary_document(array $file, string $projectRoot, PDO $pdo, int $beneficiaryId, int $userId): void
+{
+    if (($file['error'] ?? UPLOAD_ERR_NO_FILE) === UPLOAD_ERR_NO_FILE) return;
+    if (($file['error'] ?? UPLOAD_ERR_OK) !== UPLOAD_ERR_OK || ($file['size'] ?? 0) > 5 * 1024 * 1024) throw new RuntimeException('Supporting document must be smaller than 5 MB.');
+    $allowed = ['application/pdf'=>'pdf','image/jpeg'=>'jpg','image/png'=>'png'];
+    $finfo = finfo_open(FILEINFO_MIME_TYPE);
+    $mime = $finfo ? finfo_file($finfo, $file['tmp_name']) : '';
+    if ($finfo) finfo_close($finfo);
+    if (!isset($allowed[$mime]) || !is_uploaded_file($file['tmp_name'])) throw new RuntimeException('Only PDF, JPG, and PNG supporting documents are allowed.');
+    $directory = $projectRoot . '/storage/documents';
+    if (!is_dir($directory) && !mkdir($directory, 0700, true) && !is_dir($directory)) throw new RuntimeException('Private document storage is unavailable.');
+    $stored = bin2hex(random_bytes(20)) . '.' . $allowed[$mime];
+    if (!move_uploaded_file($file['tmp_name'], $directory . '/' . $stored)) throw new RuntimeException('Supporting document could not be stored securely.');
+    $pdo->prepare('INSERT INTO documents(beneficiary_id,category,original_name,stored_name,mime_type,file_size,uploaded_by) VALUES(?,?,?,?,?,?,?)')->execute([$beneficiaryId,'Beneficiary registration',basename((string)$file['name']),$stored,$mime,(int)$file['size'],$userId]);
+}
+
+if ($route === 'beneficiary-status') {
+    $s=$pdo->prepare("SELECT r.status,r.submitted_at,r.reviewed_at,r.remarks,b.reference_no,CONCAT(b.first_name,' ',b.last_name) beneficiary_name,c.name category_name FROM beneficiary_registration_requests r JOIN beneficiaries b ON b.id=r.beneficiary_id JOIN beneficiary_categories c ON c.id=r.category_id WHERE r.submitted_by=? ORDER BY r.submitted_at DESC"); $s->execute([auth_user()['id']]); $data['beneficiary_status']=$s->fetchAll(); $title='Beneficiary Registration Status'; include $projectRoot.'/app/Views/layout.php'; include $projectRoot.'/app/Views/beneficiary-status.php'; include $projectRoot.'/app/Views/end.php'; exit;
+}
+
+if ($route === 'document-view') {
+    $documentId = (int)($_GET['id'] ?? 0);
+    $s = $pdo->prepare('SELECT d.*,b.category_id FROM documents d LEFT JOIN beneficiaries b ON b.id=d.beneficiary_id WHERE d.id=? LIMIT 1'); $s->execute([$documentId]); $document=$s->fetch();
+    if (!$document) { http_response_code(404); exit('Document not found.'); }
+    if (!has_role('Administrator')) { $auth=$pdo->prepare('SELECT 1 FROM officer_category_assignments WHERE user_id=? AND category_id=? AND unassigned_at IS NULL'); $auth->execute([auth_user()['id'],(int)$document['category_id']]); if (!$auth->fetchColumn()) { http_response_code(403); exit('Not authorized.'); } }
+    $privatePath=realpath($projectRoot.'/storage/documents/'.basename($document['stored_name'])); $privateRoot=realpath($projectRoot.'/storage/documents');
+    if (!$privatePath || !$privateRoot || !str_starts_with($privatePath,$privateRoot.DIRECTORY_SEPARATOR) || !is_file($privatePath)) { http_response_code(404); exit('Stored document not found.'); }
+    header('Content-Type: '.$document['mime_type']); header('Content-Disposition: inline; filename="'.str_replace(['"',"\r","\n"],'_',basename($document['original_name'])).'"'); header('X-Content-Type-Options: nosniff'); readfile($privatePath); exit;
+}
+
+if ($route === 'beneficiary-create') {
+    if (has_role('Administrator')) redirect('?route=beneficiary-approvals');
+    if ($_SERVER['REQUEST_METHOD'] === 'POST') {
+        verify_csrf();
+        $first = trim((string)($_POST['first_name'] ?? '')); $last = trim((string)($_POST['last_name'] ?? '')); $categoryId = (int)($_POST['category_id'] ?? 0);
+        if ($first === '' || $last === '' || $categoryId < 1) { flash('danger','First name, last name, and an assigned MSWD category are required.'); redirect('?route=beneficiary-create'); }
+        $assigned = $pdo->prepare('SELECT 1 FROM officer_category_assignments WHERE user_id=? AND category_id=? AND unassigned_at IS NULL'); $assigned->execute([auth_user()['id'],$categoryId]);
+        if (!$assigned->fetchColumn()) { flash('danger','You may submit beneficiaries only under categories assigned to your account.'); redirect('?route=beneficiary-create'); }
+        try {
+            $pdo->beginTransaction();
+            $ref = 'BEN-'.date('Y').'-'.strtoupper(bin2hex(random_bytes(3)));
+            $pdo->prepare('INSERT INTO beneficiaries(reference_no,first_name,middle_name,last_name,suffix,date_of_birth,sex,civil_status,contact_no,barangay,purok,address,occupation,educational_attainment,category_id,registration_date,status,created_by) VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,? ,"archived",?)')->execute([$ref,$first,$_POST['middle_name']??null,$last,$_POST['suffix']??null,$_POST['date_of_birth']?:null,$_POST['sex']??null,$_POST['civil_status']??null,$_POST['contact_no']??null,$_POST['barangay']??null,$_POST['purok']??null,$_POST['address']??null,$_POST['occupation']??null,$_POST['educational_attainment']??null,$categoryId,date('Y-m-d'),auth_user()['id']]);
+            $beneficiaryId = (int)$pdo->lastInsertId();
+            $pdo->prepare("INSERT INTO beneficiary_registration_requests(beneficiary_id,category_id,submitted_by,status) VALUES(?,?,?,'Pending Approval')")->execute([$beneficiaryId,$categoryId,auth_user()['id']]);
+            store_beneficiary_document($_FILES['supporting_document'] ?? [], $projectRoot, $pdo, $beneficiaryId, (int)auth_user()['id']);
+            $admins = $pdo->query("SELECT id FROM users WHERE role_id=(SELECT id FROM roles WHERE name='Administrator' LIMIT 1) AND status='active'")->fetchAll(PDO::FETCH_COLUMN);
+            $notice = $pdo->prepare('INSERT INTO notifications(user_id,title,message) VALUES(?,?,?)'); foreach ($admins as $adminId) $notice->execute([(int)$adminId,'Beneficiary approval required','A beneficiary registration is awaiting review.']);
+            $pdo->commit(); audit($pdo,'beneficiary_registration_submitted',$ref); flash('success','Beneficiary registration submitted for Administrator approval.');
+        } catch (Throwable $e) { if ($pdo->inTransaction()) $pdo->rollBack(); flash('danger',$e instanceof RuntimeException ? $e->getMessage() : 'Beneficiary registration could not be submitted.'); }
+        redirect('?route=beneficiaries');
+    }
+    $categories = $pdo->prepare("SELECT c.id,c.name FROM beneficiary_categories c JOIN officer_category_assignments oa ON oa.category_id=c.id WHERE c.status='active' AND oa.user_id=? AND oa.unassigned_at IS NULL ORDER BY c.name"); $categories->execute([auth_user()['id']]);
+    $data['categories'] = $categories->fetchAll(); $title='Register Beneficiary'; include $projectRoot.'/app/Views/layout.php'; include $projectRoot.'/app/Views/beneficiary-form.php'; include $projectRoot.'/app/Views/end.php'; exit;
+}
+
+if ($route === 'beneficiary-approvals') {
+    if (!has_role('Administrator')) redirect('?route=dashboard');
+    if ($_SERVER['REQUEST_METHOD'] === 'POST') {
+        verify_csrf(); $requestId=(int)($_POST['request_id']??0); $decision=$_POST['decision']??''; $remarks=trim((string)($_POST['remarks']??''));
+        if (!in_array($decision,['Approved','Rejected','For Revision'],true) || ($decision!=='Approved' && $remarks==='')) { flash('danger','Select a valid decision and provide remarks for non-approved registrations.'); redirect('?route=beneficiary-approvals'); }
+        $pdo->beginTransaction(); $s=$pdo->prepare('SELECT r.*,b.reference_no,b.status beneficiary_status FROM beneficiary_registration_requests r JOIN beneficiaries b ON b.id=r.beneficiary_id WHERE r.id=? FOR UPDATE'); $s->execute([$requestId]); $request=$s->fetch();
+        if (!$request || !in_array($request['status'],['Pending Approval','For Revision'],true)) { $pdo->rollBack(); flash('danger','This registration is no longer awaiting review.'); redirect('?route=beneficiary-approvals'); }
+        $pdo->prepare('UPDATE beneficiary_registration_requests SET status=?,reviewed_by=?,reviewed_at=NOW(),remarks=? WHERE id=?')->execute([$decision,auth_user()['id'],$remarks?:null,$requestId]);
+        if ($decision==='Approved') $pdo->prepare("UPDATE beneficiaries SET status='active' WHERE id=?")->execute([(int)$request['beneficiary_id']]);
+        $pdo->prepare('INSERT INTO beneficiary_request_history(request_id,old_status,new_status,changed_by,remarks) VALUES(?,?,?,?,?)')->execute([$requestId,$request['status'],$decision,auth_user()['id'],$remarks?:null]);
+        $pdo->prepare('INSERT INTO notifications(user_id,title,message) VALUES(?,?,?)')->execute([(int)$request['submitted_by'],'Beneficiary registration decision','Your beneficiary registration is now '.$decision.'.']);
+        audit($pdo,'beneficiary_registration_'.$decision,$request['reference_no'],['remarks'=>$remarks]); $pdo->commit(); flash('success','Beneficiary registration reviewed.'); redirect('?route=beneficiary-approvals');
+    }
+    $data['beneficiary_requests']=$pdo->query("SELECT r.id,r.status,r.submitted_at,r.remarks,b.reference_no,b.id beneficiary_id,CONCAT(b.first_name,' ',b.last_name) beneficiary_name,c.name category_name,u.full_name submitted_by,(SELECT COUNT(*) FROM documents d WHERE d.beneficiary_id=b.id) document_count,(SELECT MIN(d.id) FROM documents d WHERE d.beneficiary_id=b.id) document_id FROM beneficiary_registration_requests r JOIN beneficiaries b ON b.id=r.beneficiary_id JOIN beneficiary_categories c ON c.id=r.category_id JOIN users u ON u.id=r.submitted_by WHERE r.status IN ('Pending Approval','For Revision') ORDER BY r.submitted_at DESC")->fetchAll();
+    $title='Beneficiary Approvals'; include $projectRoot.'/app/Views/layout.php'; include $projectRoot.'/app/Views/beneficiary-approvals.php'; include $projectRoot.'/app/Views/end.php'; exit;
+}
