@@ -4,9 +4,10 @@ declare(strict_types=1);
 if (!has_role('Administrator')) redirect('?route=dashboard');
 $isManage = $route === 'program-manage';
 $isCategoryRecords = in_array($route,['category-beneficiaries','category-cases','category-assistance'],true);
+$isServiceConfig = $route === 'category-services';
 
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
-    verify_csrf(); $action=$_POST['program_action']??''; $categoryId=(int)($_POST['category_id']??0); $return=$categoryId>0?'?route=program-manage&category_id='.$categoryId:'?route=programs';
+    verify_csrf(); $action=$_POST['program_action']??''; $categoryId=(int)($_POST['category_id']??0); $return=$categoryId>0?'?route='.($isServiceConfig?'category-services':'program-manage').'&category_id='.$categoryId:'?route=programs';
     try {
         if ($action === 'add_service') {
             $name=trim((string)($_POST['name']??'')); $kind=$_POST['service_kind']??'nonmonetary';
@@ -26,7 +27,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     redirect($return);
 }
 
-if ($isManage || $isCategoryRecords) {
+if ($isManage || $isCategoryRecords || $isServiceConfig) {
     $categoryId=(int)($_GET['category_id']??0); $s=$pdo->prepare("SELECT id,name FROM beneficiary_categories WHERE id=? AND status='active'"); $s->execute([$categoryId]); $category=$s->fetch(); if(!$category) redirect('?route=programs');
     $s=$pdo->prepare('SELECT id,name,service_kind,status FROM category_service_types WHERE category_id=? ORDER BY status DESC,name'); $s->execute([$categoryId]); $services=$s->fetchAll();
     $req=$pdo->query('SELECT id,service_type_id,name,is_required,status FROM category_service_requirements ORDER BY name')->fetchAll(); $requirements=[]; foreach($req as $row)$requirements[(int)$row['service_type_id']][]=$row;
@@ -41,6 +42,9 @@ if ($isManage || $isCategoryRecords) {
     $data['managed_category']=$category; $data['managed_services']=$services; $data['managed_requirements']=$requirements; $data['managed_beneficiaries']=$managedBeneficiaries; $data['managed_cases']=$managedCases; $data['managed_assistance']=$managedAssistance; $data['managed_stats']=$stats;
     if ($isCategoryRecords) {
         $title=$category['name'].' · '.ucwords(str_replace('category-','',$route)); $data['category_record_type']=str_replace('category-','',$route); include $projectRoot.'/app/Views/layout.php'; include $projectRoot.'/app/Views/category-records.php'; include $projectRoot.'/app/Views/end.php'; exit;
+    }
+    if ($isServiceConfig) {
+        $title=$category['name'].' · Service Configuration'; include $projectRoot.'/app/Views/layout.php'; include $projectRoot.'/app/Views/category-services.php'; include $projectRoot.'/app/Views/end.php'; exit;
     }
     $title=$category['name'].' Management'; include $projectRoot.'/app/Views/layout.php'; include $projectRoot.'/app/Views/program-manage.php'; include $projectRoot.'/app/Views/end.php'; exit;
 }
