@@ -44,6 +44,28 @@ if ($route === 'document-view') {
     header('Content-Type: '.$document['mime_type']); header('Content-Disposition: inline; filename="'.str_replace(['"',"\r","\n"],'_',basename($document['original_name'])).'"'); header('X-Content-Type-Options: nosniff'); readfile($privatePath); exit;
 }
 
+if ($route === 'beneficiary-view') {
+    $beneficiaryId = (int)($_GET['id'] ?? 0);
+    $s = $pdo->prepare("SELECT b.*, c.name category_name FROM beneficiaries b LEFT JOIN beneficiary_categories c ON c.id=b.category_id WHERE b.id=? AND b.status='active' LIMIT 1");
+    $s->execute([$beneficiaryId]);
+    $profile = $s->fetch();
+    if (!$profile) { http_response_code(404); exit('Beneficiary profile not found.'); }
+    if (!has_role('Administrator')) {
+        $auth = $pdo->prepare('SELECT 1 FROM officer_category_assignments WHERE user_id=? AND category_id=? AND unassigned_at IS NULL');
+        $auth->execute([auth_user()['id'], (int)$profile['category_id']]);
+        if (!$auth->fetchColumn()) { http_response_code(403); exit('Not authorized.'); }
+    }
+    $s = $pdo->prepare('SELECT reference_no,case_category,status,date_received,priority,description FROM cases WHERE beneficiary_id=? ORDER BY id DESC'); $s->execute([$beneficiaryId]);
+    $cases = $s->fetchAll();
+    $s = $pdo->prepare('SELECT reference_no,assistance_type,amount,quantity,date_provided,status,description FROM assistance_records WHERE beneficiary_id=? ORDER BY id DESC'); $s->execute([$beneficiaryId]);
+    $assistance = $s->fetchAll();
+    $s = $pdo->prepare('SELECT id,original_name,category,mime_type,file_size,created_at FROM documents WHERE beneficiary_id=? ORDER BY id DESC'); $s->execute([$beneficiaryId]);
+    $documents = $s->fetchAll();
+    $title = 'Beneficiary Profile';
+    $data['beneficiary_profile'] = $profile; $data['beneficiary_cases'] = $cases; $data['beneficiary_assistance'] = $assistance; $data['beneficiary_documents'] = $documents;
+    include $projectRoot.'/app/Views/layout.php'; include $projectRoot.'/app/Views/beneficiary-view.php'; include $projectRoot.'/app/Views/end.php'; exit;
+}
+
 if ($route === 'beneficiary-create') {
     if (has_role('Administrator')) redirect('?route=beneficiary-approvals');
     if ($_SERVER['REQUEST_METHOD'] === 'POST') {
