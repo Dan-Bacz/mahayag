@@ -17,6 +17,19 @@ function store_beneficiary_document(array $file, string $projectRoot, PDO $pdo, 
     $pdo->prepare('INSERT INTO documents(beneficiary_id,category,original_name,stored_name,mime_type,file_size,uploaded_by) VALUES(?,?,?,?,?,?,?)')->execute([$beneficiaryId,'Beneficiary registration',basename((string)$file['name']),$stored,$mime,(int)$file['size'],$userId]);
 }
 
+if ($route === 'beneficiaries' && $_SERVER['REQUEST_METHOD'] === 'POST') {
+    if (!has_role('Administrator')) { http_response_code(403); exit('Not authorized.'); }
+    verify_csrf(); $requestId=(int)($_POST['request_id']??0); $decision=$_POST['decision']??''; $remarks=trim((string)($_POST['remarks']??''));
+    if (!in_array($decision,['Approved','Rejected','For Revision'],true) || ($decision!=='Approved' && $remarks==='')) { flash('danger','Select a valid decision and provide remarks for non-approved registrations.'); redirect('?route=beneficiaries'); }
+    $pdo->beginTransaction(); $s=$pdo->prepare('SELECT r.*,b.reference_no FROM beneficiary_registration_requests r JOIN beneficiaries b ON b.id=r.beneficiary_id WHERE r.id=? FOR UPDATE'); $s->execute([$requestId]); $request=$s->fetch();
+    if (!$request || !in_array($request['status'],['Pending Approval','For Revision'],true)) { $pdo->rollBack(); flash('danger','This registration is no longer awaiting review.'); redirect('?route=beneficiaries'); }
+    $pdo->prepare('UPDATE beneficiary_registration_requests SET status=?,reviewed_by=?,reviewed_at=NOW(),remarks=? WHERE id=?')->execute([$decision,auth_user()['id'],$remarks?:null,$requestId]);
+    if ($decision==='Approved') $pdo->prepare("UPDATE beneficiaries SET status='active' WHERE id=?")->execute([(int)$request['beneficiary_id']]);
+    $pdo->prepare('INSERT INTO beneficiary_request_history(request_id,old_status,new_status,changed_by,remarks) VALUES(?,?,?,?,?)')->execute([$requestId,$request['status'],$decision,auth_user()['id'],$remarks?:null]);
+    $pdo->prepare('INSERT INTO notifications(user_id,title,message) VALUES(?,?,?)')->execute([(int)$request['submitted_by'],'Beneficiary registration decision','Your beneficiary registration is now '.$decision.'.']);
+    audit($pdo,'beneficiary_registration_'.$decision,$request['reference_no'],['remarks'=>$remarks]); $pdo->commit(); flash('success','Beneficiary registration reviewed.'); redirect('?route=beneficiaries');
+}
+
 if ($route === 'beneficiary-status') {
     $s=$pdo->prepare("SELECT r.status,r.submitted_at,r.reviewed_at,r.remarks,b.reference_no,CONCAT(b.first_name,' ',b.last_name) beneficiary_name,c.name category_name FROM beneficiary_registration_requests r JOIN beneficiaries b ON b.id=r.beneficiary_id JOIN beneficiary_categories c ON c.id=r.category_id WHERE r.submitted_by=? ORDER BY r.submitted_at DESC"); $s->execute([auth_user()['id']]); $data['beneficiary_status']=$s->fetchAll(); $title='Beneficiary Registration Status'; include $projectRoot.'/app/Views/layout.php'; include $projectRoot.'/app/Views/beneficiary-status.php'; include $projectRoot.'/app/Views/end.php'; exit;
 }
