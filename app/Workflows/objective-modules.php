@@ -4,7 +4,7 @@ declare(strict_types=1);
 $objectiveRoutes = ['households','documents','staff','backups','activity-logs','settings','reports','accomplishment-reports','select-category','profile'];
 if (!in_array($route, $objectiveRoutes, true)) return;
 
-$adminOnly = ['documents','staff','backups','activity-logs','settings'];
+$adminOnly = ['staff','backups','activity-logs','settings'];
 if (in_array($route, $adminOnly, true) && !has_role('Administrator')) redirect('?route=dashboard');
 
 $titleMap = [
@@ -23,9 +23,16 @@ try {
         $module['rows'] = $pdo->query("SELECT h.reference_no,h.member_count,h.status,COALESCE(CONCAT(b.first_name,' ',b.last_name),'Not assigned') head_name,COALESCE(b.barangay,'—') barangay FROM households h LEFT JOIN beneficiaries b ON b.id=h.household_head_id ORDER BY h.id DESC LIMIT 100")->fetchAll();
     } elseif ($route === 'documents') {
         $module['subtitle'] = 'Inventory of supporting documents linked to beneficiaries and cases. Files remain private.';
-        $module['metrics'] = ['Stored documents'=>(int)$pdo->query('SELECT COUNT(*) FROM documents')->fetchColumn(), 'Documents this month'=>(int)$pdo->query("SELECT COUNT(*) FROM documents WHERE created_at >= DATE_FORMAT(CURRENT_DATE(),'%Y-%m-01')")->fetchColumn()];
+        if (has_role('Administrator')) {
+            $module['metrics'] = ['Stored documents'=>(int)$pdo->query('SELECT COUNT(*) FROM documents')->fetchColumn(), 'Documents this month'=>(int)$pdo->query("SELECT COUNT(*) FROM documents WHERE created_at >= DATE_FORMAT(CURRENT_DATE(),'%Y-%m-01')")->fetchColumn()];
+        } else {
+            $docCount = $pdo->prepare('SELECT COUNT(*) FROM documents d JOIN beneficiaries b ON b.id=d.beneficiary_id JOIN officer_category_assignments oa ON oa.category_id=b.category_id WHERE oa.user_id=? AND oa.unassigned_at IS NULL');
+            $docCount->execute([auth_user()['id']]);
+            $module['metrics'] = ['Assigned documents'=>(int)$docCount->fetchColumn()];
+        }
         $module['columns'] = ['File'=>'original_name','Category'=>'category','Type'=>'mime_type','Size'=>'file_size','Uploaded'=>'created_at'];
-        $module['rows'] = $pdo->query('SELECT original_name,category,mime_type,file_size,created_at FROM documents ORDER BY id DESC LIMIT 100')->fetchAll();
+        if (has_role('Administrator')) $module['rows'] = $pdo->query('SELECT original_name,category,mime_type,file_size,created_at FROM documents ORDER BY id DESC LIMIT 100')->fetchAll();
+        else { $docs = $pdo->prepare('SELECT d.original_name,d.category,d.mime_type,d.file_size,d.created_at FROM documents d JOIN beneficiaries b ON b.id=d.beneficiary_id JOIN officer_category_assignments oa ON oa.category_id=b.category_id WHERE oa.user_id=? AND oa.unassigned_at IS NULL ORDER BY d.id DESC LIMIT 100'); $docs->execute([auth_user()['id']]); $module['rows'] = $docs->fetchAll(); }
     } elseif ($route === 'staff') {
         $module['subtitle'] = 'Staff accounts, case responsibility, and operational assignment overview.';
         $module['metrics'] = ['Active staff'=>(int)$pdo->query("SELECT COUNT(*) FROM staff WHERE employment_status='active'")->fetchColumn(), 'Active users'=>(int)$pdo->query("SELECT COUNT(*) FROM users WHERE status='active'")->fetchColumn()];
