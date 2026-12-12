@@ -46,7 +46,7 @@ if ($isManage || $isCategoryRecords || $isServiceConfig) {
     if ($isServiceConfig) {
         $title=$category['name'].' · Service Configuration'; include $projectRoot.'/app/Views/layout.php'; include $projectRoot.'/app/Views/category-services.php'; include $projectRoot.'/app/Views/end.php'; exit;
     }
-    $title=$category['name'].' Management'; include $projectRoot.'/app/Views/layout.php'; include $projectRoot.'/app/Views/program-manage.php'; include $projectRoot.'/app/Views/end.php'; exit;
+    $title='Category Management'; include $projectRoot.'/app/Views/layout.php'; include $projectRoot.'/app/Views/program-manage.php'; include $projectRoot.'/app/Views/end.php'; exit;
 }
 
 $categories=$pdo->query("SELECT c.id,c.name,COUNT(s.id) service_count,SUM(CASE WHEN s.status='active' THEN 1 ELSE 0 END) active_service_count FROM beneficiary_categories c LEFT JOIN category_service_types s ON s.category_id=c.id WHERE c.status='active' GROUP BY c.id,c.name ORDER BY c.name")->fetchAll();
