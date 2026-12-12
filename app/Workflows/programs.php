@@ -49,5 +49,9 @@ if ($isManage || $isCategoryRecords || $isServiceConfig) {
     $title='Category Management'; include $projectRoot.'/app/Views/layout.php'; include $projectRoot.'/app/Views/program-manage.php'; include $projectRoot.'/app/Views/end.php'; exit;
 }
 
-$categories=$pdo->query("SELECT c.id,c.name,COUNT(s.id) service_count,SUM(CASE WHEN s.status='active' THEN 1 ELSE 0 END) active_service_count FROM beneficiary_categories c LEFT JOIN category_service_types s ON s.category_id=c.id WHERE c.status='active' GROUP BY c.id,c.name ORDER BY c.name")->fetchAll();
-$title='Programs and Services'; $data['program_categories']=$categories; include $projectRoot.'/app/Views/layout.php'; include $projectRoot.'/app/Views/programs.php'; include $projectRoot.'/app/Views/end.php'; exit;
+$search = trim((string)($_GET['q'] ?? ''));
+$categorySql = "SELECT c.id,c.name,COUNT(s.id) service_count,SUM(CASE WHEN s.status='active' THEN 1 ELSE 0 END) active_service_count FROM beneficiary_categories c LEFT JOIN category_service_types s ON s.category_id=c.id WHERE c.status='active'";
+$params=[];
+if ($search !== '') { $categorySql .= " AND (c.name LIKE ? OR EXISTS (SELECT 1 FROM category_service_types sx WHERE sx.category_id=c.id AND sx.name LIKE ?))"; $term='%'.$search.'%'; $params=[$term,$term]; }
+$categorySql .= ' GROUP BY c.id,c.name ORDER BY c.name'; $categories=$pdo->prepare($categorySql); $categories->execute($params);
+$title='Programs and Services'; $data['program_categories']=$categories->fetchAll(); $data['program_search']=$search; include $projectRoot.'/app/Views/layout.php'; include $projectRoot.'/app/Views/programs.php'; include $projectRoot.'/app/Views/end.php'; exit;
