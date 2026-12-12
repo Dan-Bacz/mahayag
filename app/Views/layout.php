@@ -87,7 +87,7 @@
             </div>
             <div class="topbar-user"><div class="avatar"><?=e(strtoupper(substr($user['full_name'],0,1)))?></div><div><strong><?=e($user['full_name'])?></strong><small><?=e($user['role_name'])?></small></div><a href="?route=logout" class="ms-3 text-muted">↪</a></div>
         </header>
-        <div class="content">
+        <div class="content <?=e($route)?>">
             <div class="d-flex justify-content-between align-items-center mb-4"><div><div class="eyebrow">MUNICIPAL SOCIAL WELFARE &amp; DEVELOPMENT OFFICE</div><h1><?=e($title??'Dashboard')?></h1></div><?php if(!empty($action)): ?><a class="btn btn-primary" href="<?=$action['href']?>">＋ <?=$action['label']?></a><?php endif; ?></div>
             <?php foreach(flashes() as [$type,$message]): ?><div class="alert alert-<?=$type?> alert-dismissible fade show"><?=e($message)?><button class="btn-close" data-bs-dismiss="alert"></button></div><?php endforeach; ?>
 <?php endif; ?>
