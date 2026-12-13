@@ -51,7 +51,7 @@ if (!has_role('Administrator') && in_array($route, ['beneficiaries','cases','ass
     $categoryFilter = (int)($_GET['category_id'] ?? 0);
     if ($route === 'beneficiaries') {
         $title = 'My Beneficiaries'; $q = trim($_GET['q'] ?? ''); $like = "%$q%";
-        $sql = "SELECT b.*,c.name category_name FROM beneficiaries b $scope LEFT JOIN beneficiary_categories c ON c.id=b.category_id WHERE b.status<>'archived' AND (b.reference_no LIKE ? OR b.first_name LIKE ? OR b.last_name LIKE ? OR b.barangay LIKE ?)";
+        $sql = "SELECT b.*,c.name category_name,creator.full_name created_by_name FROM beneficiaries b $scope LEFT JOIN beneficiary_categories c ON c.id=b.category_id LEFT JOIN users creator ON creator.id=b.created_by WHERE b.status<>'archived' AND (b.reference_no LIKE ? OR b.first_name LIKE ? OR b.last_name LIKE ? OR b.barangay LIKE ?)";
         $queryParams = array_merge($params, [$like,$like,$like,$like]); if ($categoryFilter > 0) { $sql .= ' AND b.category_id=?'; $queryParams[] = $categoryFilter; }
         $s = $pdo->prepare($sql.' ORDER BY b.id DESC LIMIT 100'); $s->execute($queryParams); $data['rows'] = $s->fetchAll(); $action=['label'=>'Register beneficiary','href'=>'?route=beneficiary-create'.($categoryFilter>0?'&category_id='.$categoryFilter:'')];
     } elseif ($route === 'cases') {

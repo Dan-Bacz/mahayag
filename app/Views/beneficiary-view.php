@@ -5,7 +5,7 @@
         <div>
             <span class="eyebrow">BENEFICIARY PROFILE</span>
             <h2><?=e(trim($profile['first_name'].' '.($profile['middle_name'] ?? '').' '.$profile['last_name'].' '.($profile['suffix'] ?? '')))?></h2>
-            <p><span class="ref-code"><?=e($profile['reference_no'])?></span> · <?=e($profile['category_name'] ?? 'Uncategorized')?> · Approved profile</p>
+            <p><span class="ref-code"><?=e($profile['reference_no'])?></span> · <?=e($profile['category_name'] ?? 'Uncategorized')?> · Approved profile · Managed by <?=e($profile['created_by_name'] ?? 'Unknown officer')?></p>
         </div>
         <span class="badge-soft success">Active</span>
     </section>

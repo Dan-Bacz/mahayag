@@ -54,7 +54,7 @@ if ($route === 'beneficiary-review') {
 
 if ($route === 'beneficiary-view') {
     $beneficiaryId = (int)($_GET['id'] ?? 0);
-    $s = $pdo->prepare("SELECT b.*, c.name category_name FROM beneficiaries b LEFT JOIN beneficiary_categories c ON c.id=b.category_id WHERE b.id=? AND b.status='active' LIMIT 1");
+    $s = $pdo->prepare("SELECT b.*, c.name category_name, creator.full_name created_by_name FROM beneficiaries b LEFT JOIN beneficiary_categories c ON c.id=b.category_id LEFT JOIN users creator ON creator.id=b.created_by WHERE b.id=? AND b.status='active' LIMIT 1");
     $s->execute([$beneficiaryId]);
     $profile = $s->fetch();
     if (!$profile) { http_response_code(404); exit('Beneficiary profile not found.'); }

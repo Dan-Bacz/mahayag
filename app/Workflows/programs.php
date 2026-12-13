@@ -28,7 +28,8 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             $check=$pdo->prepare('SELECT 1 FROM officer_category_assignments WHERE category_id=? AND user_id=? AND unassigned_at IS NULL'); $check->execute([$categoryId,$userId]); if($check->fetchColumn()) throw new RuntimeException('That officer is already assigned to this category.');
             $pdo->prepare('INSERT INTO officer_category_assignments(user_id,category_id,is_primary,assigned_by) VALUES(?,?,?,?)')->execute([$userId,$categoryId,!empty($_POST['is_primary'])?1:0,auth_user()['id']]); audit($pdo,'category_assignment_created',$userId.':'.$categoryId); flash('success','Officer assigned to this category.');
         } elseif ($action === 'remove_officer') {
-            $userId=(int)($_POST['user_id']??0); $pdo->prepare('UPDATE officer_category_assignments SET unassigned_at=NOW() WHERE category_id=? AND user_id=? AND unassigned_at IS NULL')->execute([$categoryId,$userId]); audit($pdo,'category_assignment_removed',$userId.':'.$categoryId); flash('success','Officer assignment removed.');
+            $userId=(int)($_POST['user_id']??0); $reason=trim((string)($_POST['unassignment_reason']??'')); if($userId<1||$reason==='') throw new RuntimeException('A reason is required when removing an officer assignment.');
+            $s=$pdo->prepare('UPDATE officer_category_assignments SET unassigned_at=NOW(),unassignment_reason=? WHERE category_id=? AND user_id=? AND unassigned_at IS NULL'); $s->execute([$reason,$categoryId,$userId]); audit($pdo,'category_assignment_removed',$userId.':'.$categoryId,['reason'=>$reason]); flash('success','Officer assignment removed. Historical records remain linked to the original officer.');
         }
     } catch (Throwable $e) { flash('danger',$e instanceof RuntimeException?$e->getMessage():'The program configuration could not be saved.'); }
     redirect($return);
