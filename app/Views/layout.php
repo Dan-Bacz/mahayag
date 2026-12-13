@@ -16,7 +16,7 @@
 <body>
 <?php if($user): ?>
     <aside class="sidebar">
-        <div class="brand"><div class="brand-mark">M</div><div><strong>MSWD</strong><small>MAHAYAG</small></div><?php if(has_role('Administrator')): ?><button class="sidebar-collapse" id="sidebarCollapse" type="button" aria-label="Collapse sidebar">◧</button><?php endif; ?></div>
+        <div class="brand"><div class="brand-mark <?=has_role('Administrator')?'':'officer-brand-mark'?>"><?php if(!has_role('Administrator')): ?><img src="<?=e(asset_url('assets/images/logo.png'))?>" alt="MSWD Mahayag logo"><?php else: ?>M<?php endif; ?></div><div><strong>MSWD</strong><small>MAHAYAG</small></div><?php if(has_role('Administrator')): ?><button class="sidebar-collapse" id="sidebarCollapse" type="button" aria-label="Collapse sidebar">◧</button><?php endif; ?></div>
         <?php if(has_role('Administrator')): ?><nav class="admin-nav" aria-label="Administrator navigation">
             <span class="nav-section-label">OVERVIEW</span>
             <a class="nav-link <?= $route==='dashboard'?'active':'' ?>" href="?route=dashboard"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19V5M4 19h16M8 16v-4M12 16V8M16 16v-6"/></svg><span>Dashboard</span></a>
