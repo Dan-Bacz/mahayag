@@ -1,4 +1,5 @@
 <div class="mswd-login-page login-page" style="--login-background:url('<?=e(asset_url('assets/images/background.png'))?>')">
+    <script>document.addEventListener('DOMContentLoaded',()=>{const form=document.querySelector('.login-form');if(form)form.action='/?route=login';const register=[...document.querySelectorAll('.login-register-link a')].find(link=>link.textContent.includes('Register here'));if(register)register.href='/?route=register';});</script>
     <a class="login-back-home" href="/" aria-label="Back to MSWD Mahayag home">← <span>Back to website</span></a>
     <section class="login-branding" aria-label="MSWD Mahayag branding">
         <div class="login-brand-content"><div class="login-brand-lockup"><img src="<?=e(asset_url('assets/images/logo.png'))?>" alt="MSWD Mahayag official seal"><div><small class="login-municipality">MUNICIPALITY OF MAHAYAG</small><strong>MSWD</strong><strong>MAHAYAG</strong><span>Municipal Social Welfare &amp;<br>Development Office</span><i class="login-brand-accent"></i></div></div><p class="login-slogan"><span>Service with Compassion</span><span>for a Stronger Mahayag</span></p><i class="login-slogan-accent"></i></div>
