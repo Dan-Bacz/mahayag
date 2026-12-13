@@ -1,29 +1,80 @@
 <?php $step=$data['wizard_step'];$draft=$data['registration_draft'];$value=static fn(string $key): string=>e($draft[$key]??'');$selected=static fn(string $key,string $option): string=>(($draft[$key]??'')===$option?'selected':''); ?>
 <div class="card-panel wizard-card" style="max-width:1000px;margin:auto">
-<div class="panel-heading"><div><span class="eyebrow">BENEFICIARY MEMBERSHIP</span><h3>Application step <?=$step?> of 3</h3><p>Complete your information first. Your beneficiary account will be created only after the final step.</p></div><a href="?route=beneficiary-login" class="btn btn-outline-secondary">Already registered?</a></div>
-<div class="row g-2 mb-4"><div class="col"><div class="p-2 rounded <?= $step>=1?'bg-primary text-white':'bg-light' ?>"><strong>1</strong> Personal information</div></div><div class="col"><div class="p-2 rounded <?= $step>=2?'bg-primary text-white':'bg-light' ?>"><strong>2</strong> Membership details</div></div><div class="col"><div class="p-2 rounded <?= $step>=3?'bg-primary text-white':'bg-light' ?>"><strong>3</strong> Create account</div></div></div>
+    <div class="panel-heading">
+        <div><span class="eyebrow">BENEFICIARY MEMBERSHIP</span><h3>Application step <?=$step?> of 3</h3><p>Complete each section carefully. Your account is created after the final step.</p></div>
+        <a href="?route=beneficiary-login" class="btn btn-outline-secondary">Already registered?</a>
+    </div>
+    <div class="row g-2 mb-4">
+        <div class="col"><div class="p-2 rounded <?=$step>=1?'bg-primary text-white':'bg-light'?>"><strong>1</strong> Personal information</div></div>
+        <div class="col"><div class="p-2 rounded <?=$step>=2?'bg-primary text-white':'bg-light'?>"><strong>2</strong> Membership details</div></div>
+        <div class="col"><div class="p-2 rounded <?=$step>=3?'bg-primary text-white':'bg-light'?>"><strong>3</strong> Create account</div></div>
+    </div>
+
 <?php if($step===1): ?>
-<form method="post"><?=csrf_field()?><input type="hidden" name="wizard_step" value="1"><h4>Personal information</h4><p class="text-muted">Fields marked * are required. Provide names as they appear on your valid government or civil documents.</p>
-<div class="row g-3">
-    <div class="col-md-3"><label>First name *<input class="form-control" name="first_name" value="<?=$value('first_name')?>" required></label></div>
-    <div class="col-md-3"><label>Middle name<input class="form-control" name="middle_name" value="<?=$value('middle_name')?>"></label></div>
-    <div class="col-md-3"><label>Last name *<input class="form-control" name="last_name" value="<?=$value('last_name')?>" required></label></div>
-    <div class="col-md-3"><label>Suffix<input class="form-control" name="suffix" value="<?=$value('suffix')?>" placeholder="Jr., III"></label></div>
-    <div class="col-md-4"><label>Father's name *<input class="form-control" name="father_name" value="<?=$value('father_name')?>" required></label></div>
-    <div class="col-md-4"><label>Mother's maiden name *<input class="form-control" name="mother_name" value="<?=$value('mother_name')?>" required></label></div>
-    <div class="col-md-4"><label>Spouse's name <span class="text-muted">(if married)</span><input class="form-control" name="spouse_name" value="<?=$value('spouse_name')?>" placeholder="Leave blank if not married"></label></div>
-    <div class="col-md-3"><label>Date of birth *<input type="date" class="form-control" name="date_of_birth" value="<?=$value('date_of_birth')?>" required></label></div>
-    <div class="col-md-3"><label>Sex *<select class="form-select" name="sex" required><option value="">Select</option><?php foreach(['Female','Male','Prefer not to say'] as $option): ?><option <?=$selected('sex',$option)?>><?=$option?></option><?php endforeach; ?></select></label></div>
-    <div class="col-md-3"><label>Civil status *<select class="form-select" name="civil_status" required><option value="">Select</option><?php foreach(['Single','Married','Widowed','Separated'] as $option): ?><option <?=$selected('civil_status',$option)?>><?=$option?></option><?php endforeach; ?></select></label></div>
-    <div class="col-md-3"><label>Contact number *<input class="form-control" name="contact_no" value="<?=$value('contact_no')?>" required></label></div>
-    <div class="col-md-5"><label>Barangay *<select class="form-select" name="barangay" required><option value="">Select barangay</option><?php foreach(($data['barangays']??[]) as $barangay): ?><option value="<?=e($barangay)?>" <?=($draft['barangay']??'')===$barangay?'selected':''?>><?=e($barangay)?></option><?php endforeach; ?></select></label><small class="text-muted">Select from Mahayag’s 29 current barangays.</small></div>
-    <div class="col-md-3"><label>Purok / Sitio<input class="form-control" name="purok" value="<?=$value('purok')?>"></label></div>
-    <div class="col-md-4"><label>Occupation<input class="form-control" name="occupation" value="<?=$value('occupation')?>"></label></div>
-    <div class="col-md-6"><label>Complete address *<textarea class="form-control" name="address" rows="3" required><?=$value('address')?></textarea></label></div>
-    <div class="col-md-6"><label>Educational attainment<input class="form-control" name="educational_attainment" value="<?=$value('educational_attainment')?>"></label></div>
-</div>
-<div class="mt-3 p-3 rounded border bg-light-subtle"><strong>Address reference</strong><p class="mb-2 small text-muted">Barangay names are based on the current Mahayag municipal profile. Use the map to verify your location.</p><a href="https://www.mahayag.gov.ph/geographic-profile/" target="_blank" rel="noopener noreferrer" class="small me-3">Official Mahayag geographic profile ↗</a><a href="https://www.google.com/maps/search/?api=1&amp;query=Mahayag%2C%20Zamboanga%20del%20Sur" target="_blank" rel="noopener noreferrer" class="small">Open current map ↗</a></div>
-<div class="form-actions"><a class="btn btn-light" href="?route=login">Cancel</a><button class="btn btn-primary">Continue to membership details →</button></div></form>
-<?php elseif($step===2): ?><form method="post" enctype="multipart/form-data"><?=csrf_field()?><input type="hidden" name="wizard_step" value="2"><h4>Membership details</h4><p class="text-muted">Choose the category that best describes your membership and provide supporting proof.</p><div class="row g-3"><div class="col-md-7"><label>Membership category *<select class="form-select" name="category_id" required><option value="">Choose a category</option><?php foreach($data['categories'] as $category): ?><option value="<?=e($category['id'])?>" <?=((int)($draft['category_id']??0)===(int)$category['id'])?'selected':''?>><?=e($category['name'])?></option><?php endforeach; ?></select></label></div><div class="col-md-5"><label>Supporting document<input class="form-control" type="file" name="supporting_document" accept="application/pdf,image/jpeg,image/png" <?=empty($draft['supporting_document'])?'required':''?>><small class="text-muted">PDF, JPG, or PNG up to 5 MB. <?=empty($draft['supporting_document'])?'Required.':'A document is already attached; upload a replacement only if needed.'?></small></label></div><div class="col-12"><label>Document description<input class="form-control" name="document_description" value="<?=$value('document_description')?>" placeholder="Example: Barangay certificate, PWD ID, senior citizen ID"></label></div></div><div class="form-actions"><a class="btn btn-light" href="?route=beneficiary-register&step=1">← Back</a><button class="btn btn-primary">Continue to account creation →</button></div></form>
-<?php else: ?><form method="post"><?=csrf_field()?><input type="hidden" name="wizard_step" value="3"><h4>Create your beneficiary account</h4><p class="text-muted">Use this email and password to check your application status after submission.</p><div class="row g-3"><div class="col-md-6"><label>Email address *<input class="form-control" type="email" name="email" autocomplete="email" required></label></div><div class="col-md-6"><label>Password *<input class="form-control" type="password" name="password" minlength="8" autocomplete="new-password" required><small class="text-muted">At least 8 characters.</small></label></div><div class="col-md-6"><label>Confirm password *<input class="form-control" type="password" name="password_confirmation" minlength="8" autocomplete="new-password" required></label></div></div><div class="alert alert-info mt-4">Your personal information, family details, membership category, and supporting document will be sent to the assigned MSWD officer for review.</div><div class="form-actions"><a class="btn btn-light" href="?route=beneficiary-register&step=2">← Back</a><button class="btn btn-primary">Create account and submit application</button></div></form><?php endif; ?>
+    <form method="post"><?=csrf_field()?><input type="hidden" name="wizard_step" value="1">
+        <div class="wizard-section">
+            <div class="wizard-section-heading"><span class="wizard-section-number">01</span><div><h5>Identity information</h5><p>Enter the beneficiary's legal name and basic identifying details.</p></div></div>
+            <div class="row g-3">
+                <div class="col-md-3"><label>First name *<input class="form-control" name="first_name" value="<?=$value('first_name')?>" required></label></div>
+                <div class="col-md-3"><label>Middle name<input class="form-control" name="middle_name" value="<?=$value('middle_name')?>"></label></div>
+                <div class="col-md-3"><label>Last name *<input class="form-control" name="last_name" value="<?=$value('last_name')?>" required></label></div>
+                <div class="col-md-3"><label>Suffix<input class="form-control" name="suffix" value="<?=$value('suffix')?>" placeholder="Jr., III"></label></div>
+                <div class="col-md-4"><label>Date of birth *<input type="date" class="form-control" name="date_of_birth" value="<?=$value('date_of_birth')?>" required></label></div>
+                <div class="col-md-4"><label>Sex *<select class="form-select" name="sex" required><option value="">Select sex</option><?php foreach(['Female','Male','Prefer not to say'] as $option): ?><option <?=$selected('sex',$option)?>><?=$option?></option><?php endforeach; ?></select></label></div>
+                <div class="col-md-4"><label>Civil status *<select class="form-select" name="civil_status" required><option value="">Select civil status</option><?php foreach(['Single','Married','Widowed','Separated'] as $option): ?><option <?=$selected('civil_status',$option)?>><?=$option?></option><?php endforeach; ?></select></label></div>
+            </div>
+        </div>
+        <div class="wizard-section">
+            <div class="wizard-section-heading"><span class="wizard-section-number">02</span><div><h5>Family information</h5><p>Provide immediate family details for identity verification and case records.</p></div></div>
+            <div class="row g-3">
+                <div class="col-md-4"><label>Father's name *<input class="form-control" name="father_name" value="<?=$value('father_name')?>" required></label></div>
+                <div class="col-md-4"><label>Mother's maiden name *<input class="form-control" name="mother_name" value="<?=$value('mother_name')?>" required></label></div>
+                <div class="col-md-4"><label>Spouse's name <span class="text-muted">(if married)</span><input class="form-control" name="spouse_name" value="<?=$value('spouse_name')?>" placeholder="Leave blank if not married"></label></div>
+            </div>
+        </div>
+        <div class="wizard-section">
+            <div class="wizard-section-heading"><span class="wizard-section-number">03</span><div><h5>Contact and address</h5><p>Select the official barangay, then complete the local address details.</p></div></div>
+            <div class="row g-3">
+                <div class="col-md-4"><label>Contact number *<input class="form-control" name="contact_no" value="<?=$value('contact_no')?>" required></label></div>
+                <div class="col-md-5"><label>Barangay *<select class="form-select" name="barangay" required><option value="">Select barangay</option><?php foreach(($data['barangays']??[]) as $barangay): ?><option value="<?=e($barangay)?>" <?=($draft['barangay']??'')===$barangay?'selected':''?>><?=e($barangay)?></option><?php endforeach; ?></select></label><small class="text-muted">Mahayag has 29 current barangays.</small></div>
+                <div class="col-md-3"><label>Purok / Sitio<input class="form-control" name="purok" value="<?=$value('purok')?>"></label></div>
+                <div class="col-12"><label>Complete address *<textarea class="form-control" name="address" rows="3" required placeholder="House number, street or sitio, and other address details"><?=$value('address')?></textarea></label></div>
+            </div>
+            <div class="wizard-note"><div><strong>Address reference</strong>Use the official Mahayag profile or current map to verify the selected barangay. <a href="https://www.mahayag.gov.ph/geographic-profile/" target="_blank" rel="noopener noreferrer">Official profile</a> <a href="https://www.google.com/maps/search/?api=1&amp;query=Mahayag%2C%20Zamboanga%20del%20Sur" target="_blank" rel="noopener noreferrer">Current map</a></div></div>
+        </div>
+        <div class="wizard-section">
+            <div class="wizard-section-heading"><span class="wizard-section-number">04</span><div><h5>Background information</h5><p>These details help MSWD understand the beneficiary's circumstances.</p></div></div>
+            <div class="row g-3">
+                <div class="col-md-6"><label>Occupation<input class="form-control" name="occupation" value="<?=$value('occupation')?>"></label></div>
+                <div class="col-md-6"><label>Educational attainment<input class="form-control" name="educational_attainment" value="<?=$value('educational_attainment')?>"></label></div>
+            </div>
+        </div>
+        <div class="form-actions"><a class="btn btn-light" href="?route=login">Cancel</a><button class="btn btn-primary">Continue to membership details -&gt;</button></div>
+    </form>
+<?php elseif($step===2): ?>
+    <form method="post" enctype="multipart/form-data"><?=csrf_field()?><input type="hidden" name="wizard_step" value="2">
+        <div class="wizard-section">
+            <div class="wizard-section-heading"><span class="wizard-section-number">01</span><div><h5>Membership category</h5><p>Select the official MSWD category that best describes your application.</p></div></div>
+            <div class="wizard-choice-card"><label>Membership category *<select class="form-select" name="category_id" required><option value="">Choose a category</option><?php foreach($data['categories'] as $category): ?><option value="<?=e($category['id'])?>" <?=((int)($draft['category_id']??0)===(int)$category['id'])?'selected':''?>><?=e($category['name'])?></option><?php endforeach; ?></select></label></div>
+        </div>
+        <div class="wizard-section">
+            <div class="wizard-section-heading"><span class="wizard-section-number">02</span><div><h5>Supporting document</h5><p>Upload a clear document that supports your selected category.</p></div></div>
+            <div class="wizard-choice-card"><label>Supporting document<input class="form-control" type="file" name="supporting_document" accept="application/pdf,image/jpeg,image/png" <?=empty($draft['supporting_document'])?'required':''?>><small class="text-muted">PDF, JPG, or PNG up to 5 MB. <?=empty($draft['supporting_document'])?'Required.':'A document is already attached; upload a replacement only if needed.'?></small></label><label class="mt-3">Document description<input class="form-control" name="document_description" value="<?=$value('document_description')?>" placeholder="Example: Barangay certificate, PWD ID, senior citizen ID"></label></div>
+        </div>
+        <div class="form-actions"><a class="btn btn-light" href="?route=beneficiary-register&amp;step=1">&lt;- Back</a><button class="btn btn-primary">Continue to account creation -&gt;</button></div>
+    </form>
+<?php else: ?>
+    <form method="post"><?=csrf_field()?><input type="hidden" name="wizard_step" value="3">
+        <div class="wizard-section">
+            <div class="wizard-section-heading"><span class="wizard-section-number">01</span><div><h5>Create your beneficiary account</h5><p>Use these credentials to securely check your application status.</p></div></div>
+            <div class="row g-3">
+                <div class="col-12"><label>Email address *<input class="form-control" type="email" name="email" autocomplete="email" placeholder="you@example.com" required></label></div>
+                <div class="col-md-6"><label>Password *<input class="form-control" type="password" name="password" minlength="8" autocomplete="new-password" required><small class="text-muted">Use at least 8 characters.</small></label></div>
+                <div class="col-md-6"><label>Confirm password *<input class="form-control" type="password" name="password_confirmation" minlength="8" autocomplete="new-password" required></label></div>
+            </div>
+            <div class="account-security"><strong>Your information is protected</strong>Your personal information, family details, membership category, and supporting document will be sent only to the assigned MSWD officer for review.</div>
+        </div>
+        <div class="form-actions"><a class="btn btn-light" href="?route=beneficiary-register&amp;step=2">&lt;- Back</a><button class="btn btn-primary">Create account and submit application</button></div>
+    </form>
+<?php endif; ?>
 </div>
