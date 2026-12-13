@@ -8,6 +8,11 @@
             <div><dt>Place of birth</dt><dd><?=e($review['place_of_birth']?:'—')?></dd></div>
             <div><dt>Nationality</dt><dd><?=e($review['nationality']?:'—')?></dd></div>
             <div><dt>Religion</dt><dd><?=e($review['religion']?:'—')?></dd></div>
+            <div><dt>Registration filled by</dt><dd><?=e($review['application_filled_by']?:'—')?></dd></div>
+            <div><dt>Assisting person</dt><dd><?=e($review['assister_name']?:'—')?></dd></div>
+            <div><dt>Relationship</dt><dd><?=e($review['assister_relationship']?:'—')?></dd></div>
+            <div><dt>Assister contact</dt><dd><?=e($review['assister_contact']?:'—')?></dd></div>
+            <div class="wide"><dt>Assistance notes</dt><dd><?=e($review['assistance_notes']?:'—')?></dd></div>
             <div><dt>Sex</dt><dd><?=e($review['sex']?:'—')?></dd></div>
             <div><dt>Civil status</dt><dd><?=e($review['civil_status']?:'—')?></dd></div>
             <div><dt>Father's name</dt><dd><?=e($review['father_name']?:'—')?></dd></div>

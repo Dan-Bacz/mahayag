@@ -36,7 +36,17 @@
             </div>
         </div>
         <div class="wizard-section">
-            <div class="wizard-section-heading"><span class="wizard-section-number">03</span><div><h5>Contact and address</h5><p>Select the official barangay, then complete the local address details.</p></div></div>
+            <div class="wizard-section-heading"><span class="wizard-section-number">03</span><div><h5>Application assistance</h5><p>Tell us who completed this form or helped the beneficiary apply.</p></div></div>
+            <div class="row g-3">
+                <div class="col-md-6"><label>Who filled out this registration? *<select class="form-select" name="application_filled_by" required><option value="">Select one</option><?php foreach(['Beneficiary personally','Parent or guardian','Spouse','Child','Other family member','Authorized representative','MSWD staff'] as $option): ?><option <?=$selected('application_filled_by',$option)?>><?=$option?></option><?php endforeach; ?></select></label></div>
+                <div class="col-md-6"><label>Assisting person's full name <span class="text-muted">(if applicable)</span><input class="form-control" name="assister_name" value="<?=$value('assister_name')?>" maxlength="200" placeholder="Full name of the person who assisted"></label></div>
+                <div class="col-md-6"><label>Relationship to beneficiary <span class="text-muted">(if applicable)</span><input class="form-control" name="assister_relationship" value="<?=$value('assister_relationship')?>" maxlength="120" placeholder="Example: Daughter, caregiver, social worker"></label></div>
+                <div class="col-md-6"><label>Assisting person's contact number <span class="text-muted">(if applicable)</span><input class="form-control" name="assister_contact" value="<?=$value('assister_contact')?>" maxlength="60"></label></div>
+                <div class="col-12"><label>Assistance notes<textarea class="form-control" name="assistance_notes" rows="3" maxlength="5000" placeholder="Explain why assistance was needed or include any relevant support details."><?=$value('assistance_notes')?></textarea></label></div>
+            </div>
+        </div>
+        <div class="wizard-section">
+            <div class="wizard-section-heading"><span class="wizard-section-number">04</span><div><h5>Contact and address</h5><p>Select the official barangay, then complete the local address details.</p></div></div>
             <div class="row g-3">
                 <div class="col-md-4"><label>Contact number *<input class="form-control" name="contact_no" value="<?=$value('contact_no')?>" required></label></div>
                 <div class="col-md-5"><label>Barangay *<select class="form-select" name="barangay" required><option value="">Select barangay</option><?php foreach(($data['barangays']??[]) as $barangay): ?><option value="<?=e($barangay)?>" <?=($draft['barangay']??'')===$barangay?'selected':''?>><?=e($barangay)?></option><?php endforeach; ?></select></label><small class="text-muted">Mahayag has 29 current barangays.</small></div>
@@ -46,7 +56,7 @@
             <div class="wizard-note"><div><strong>Address reference</strong>Use the official Mahayag profile or current map to verify the selected barangay. <a href="https://www.mahayag.gov.ph/geographic-profile/" target="_blank" rel="noopener noreferrer">Official profile</a> <a href="https://www.google.com/maps/search/?api=1&amp;query=Mahayag%2C%20Zamboanga%20del%20Sur" target="_blank" rel="noopener noreferrer">Current map</a></div></div>
         </div>
         <div class="wizard-section">
-            <div class="wizard-section-heading"><span class="wizard-section-number">04</span><div><h5>Background information</h5><p>These details help MSWD understand the beneficiary's circumstances.</p></div></div>
+            <div class="wizard-section-heading"><span class="wizard-section-number">05</span><div><h5>Background information</h5><p>These details help MSWD understand the beneficiary's circumstances.</p></div></div>
             <div class="row g-3">
                 <div class="col-md-6"><label>Occupation / livelihood<input class="form-control" name="occupation" value="<?=$value('occupation')?>" maxlength="255" placeholder="Example: Rice farmer, vendor, driver, caregiver"></label></div>
                 <div class="col-md-6"><label>Employer or business name<input class="form-control" name="employer_business" value="<?=$value('employer_business')?>" maxlength="255" placeholder="Company, farm, store, or self-employed"></label></div>

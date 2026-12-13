@@ -8,6 +8,11 @@
         <div class="col-md-4"><label>Father's name<input class="form-control" name="father_name"></label></div>
         <div class="col-md-4"><label>Mother's maiden name<input class="form-control" name="mother_name"></label></div>
         <div class="col-md-4"><label>Spouse's name <span class="text-muted">(if married)</span><input class="form-control" name="spouse_name"></label></div>
+        <div class="col-md-6"><label>Who filled out this registration?<select class="form-select" name="application_filled_by"><option value="">Select one</option><option>Beneficiary personally</option><option>Parent or guardian</option><option>Spouse</option><option>Child</option><option>Other family member</option><option>Authorized representative</option><option>MSWD staff</option></select></label></div>
+        <div class="col-md-6"><label>Assisting person's full name<input class="form-control" name="assister_name"></label></div>
+        <div class="col-md-6"><label>Relationship to beneficiary<input class="form-control" name="assister_relationship"></label></div>
+        <div class="col-md-6"><label>Assisting person's contact number<input class="form-control" name="assister_contact"></label></div>
+        <div class="col-12"><label>Assistance notes<textarea class="form-control" name="assistance_notes" rows="2"></textarea></label></div>
         <div class="col-md-3"><label>Date of birth<input type="date" class="form-control" name="date_of_birth"></label></div>
         <div class="col-md-3"><label>Place of birth<input class="form-control" name="place_of_birth" maxlength="255"></label></div>
         <div class="col-md-3"><label>Sex<select class="form-select" name="sex"><option value="">Select</option><option>Female</option><option>Male</option><option>Prefer not to say</option></select></label></div>

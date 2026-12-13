@@ -35,3 +35,7 @@ The migration does not drop tables, delete records, or modify the existing produ
 ## 009 beneficiary birth details
 
 `009_beneficiary_birth_details.sql` adds place of birth, nationality, and religion fields. Run it after `008_expand_beneficiary_details.sql`.
+
+## 010 beneficiary application assistance
+
+`010_beneficiary_application_assistance.sql` records who filled out or assisted with the application, their relationship, contact details, and assistance notes. Run it after `009_beneficiary_birth_details.sql`.
