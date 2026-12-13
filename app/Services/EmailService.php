@@ -112,3 +112,11 @@ function mswd_notify_beneficiary_decision(array $application, string $stage, str
     if ($remarks !== '') $body .= '<p style="margin:0;color:#334155;font-size:14px;line-height:1.6"><strong>Remarks:</strong> ' . e($remarks) . '</p>';
     return mswd_send_email((string)$application['email'], 'MSWD membership application update', mswd_email_template('Application update', 'Hello ' . $name . ', there is an update to your MSWD Mahayag application.', $body, 'Open Beneficiary Portal', mswd_absolute_url('?route=beneficiary-login')));
 }
+
+function mswd_notify_beneficiary_assistance_decision(array $application, string $decision, string $remarks = ''): bool
+{
+    $name = trim((string)$application['first_name'] . ' ' . (string)$application['last_name']);
+    $body = '<p style="margin:0 0 10px;color:#334155;font-size:14px;line-height:1.6">Your request for <strong>' . e((string)$application['service_name']) . '</strong> was marked <strong>' . e($decision) . '</strong> by the MSWD Administrator.</p>';
+    if ($remarks !== '') $body .= '<p style="margin:0;color:#334155;font-size:14px;line-height:1.6"><strong>Remarks:</strong> ' . e($remarks) . '</p>';
+    return mswd_send_email((string)$application['email'], 'MSWD assistance request update', mswd_email_template('Assistance request update', 'Hello ' . $name . ', your MSWD Mahayag service request has been updated.', $body, 'Open Beneficiary Portal', mswd_absolute_url('?route=beneficiary-login')));
+}

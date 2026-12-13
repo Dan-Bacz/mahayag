@@ -1,0 +1,34 @@
+<?php
+declare(strict_types=1);
+
+require_once $projectRoot . '/app/Services/EmailService.php';
+
+if (!auth_user()) redirect('?route=login');
+
+function assistance_application_notice(PDO $pdo, int $userId, string $title, string $message): void
+{
+    if ($userId > 0) $pdo->prepare('INSERT INTO notifications(user_id,title,message) VALUES(?,?,?)')->execute([$userId,$title,$message]);
+}
+
+if ($route === 'assistance-applications') {
+    if (has_role('Administrator')) redirect('?route=assistance-approvals');
+    if ($_SERVER['REQUEST_METHOD'] === 'POST') {
+        verify_csrf(); $id=(int)($_POST['application_id']??0); $decision=$_POST['decision']??''; $remarks=trim((string)($_POST['remarks']??''));
+        if (!in_array($decision,['Approved','Rejected','For Revision'],true) || ($decision!=='Approved' && $remarks==='')) { flash('danger','Remarks are required for revision or rejection.'); redirect('?route=assistance-applications'); }
+        $s=$pdo->prepare("SELECT a.*,b.first_name,b.last_name,c.name category_name,s.name service_name,ba.email FROM assistance_applications a JOIN beneficiaries b ON b.id=a.beneficiary_id JOIN beneficiary_categories c ON c.id=a.category_id LEFT JOIN category_service_types s ON s.id=a.service_type_id LEFT JOIN beneficiary_accounts ba ON ba.id=a.beneficiary_account_id WHERE a.id=? AND a.status IN ('Pending Officer Review','For Revision') AND EXISTS (SELECT 1 FROM officer_category_assignments oa WHERE oa.user_id=? AND oa.category_id=a.category_id AND oa.unassigned_at IS NULL)"); $s->execute([$id,auth_user()['id']]); $application=$s->fetch();
+        if (!$application) { flash('danger','This assistance request is no longer assigned to your account.'); redirect('?route=assistance-applications'); }
+        $next=$decision==='Approved'?'Officer Approved - Pending Admin':($decision==='Rejected'?'Officer Rejected':'For Revision'); $pdo->beginTransaction(); $pdo->prepare('UPDATE assistance_applications SET status=?,reviewed_by=?,reviewed_at=NOW(),approval_reason=?,officer_reviewed_by=?,officer_reviewed_at=NOW(),officer_remarks=? WHERE id=?')->execute([$next,auth_user()['id'],$remarks?:null,auth_user()['id'],$remarks?:null,$id]); $pdo->prepare('INSERT INTO assistance_application_history(application_id,old_status,new_status,changed_by,remarks) VALUES(?,?,?,?,?)')->execute([$id,$application['status'],$next,auth_user()['id'],$remarks?:null]); $admins=$pdo->query("SELECT id FROM users WHERE role_id=(SELECT id FROM roles WHERE name='Administrator' LIMIT 1) AND status='active'")->fetchAll(PDO::FETCH_COLUMN); foreach($admins as $adminId) assistance_application_notice($pdo,(int)$adminId,'Assistance request ready for admin review',$application['first_name'].' '.$application['last_name'].' requested '.$application['service_name'].' and it is now '.$next.'.'); $pdo->commit(); flash('success',$decision==='Approved'?'Request endorsed and sent for Administrator approval.':'Assistance request updated.'); redirect('?route=assistance-applications');
+    }
+    $s=$pdo->prepare("SELECT a.id,a.reference_no,a.status,a.priority,a.submitted_at,CONCAT(b.first_name,' ',b.last_name) beneficiary_name,c.name category_name,st.name service_name FROM assistance_applications a JOIN beneficiaries b ON b.id=a.beneficiary_id JOIN beneficiary_categories c ON c.id=a.category_id LEFT JOIN category_service_types st ON st.id=a.service_type_id WHERE a.status IN ('Pending Officer Review','For Revision') AND EXISTS (SELECT 1 FROM officer_category_assignments oa WHERE oa.user_id=? AND oa.category_id=a.category_id AND oa.unassigned_at IS NULL) ORDER BY a.submitted_at DESC"); $s->execute([auth_user()['id']]); $data['assistance_requests']=$s->fetchAll(); $title='Assistance Requests'; include $projectRoot.'/app/Views/layout.php'; include $projectRoot.'/app/Views/assistance-officer-applications.php'; include $projectRoot.'/app/Views/end.php'; exit;
+}
+
+if ($route === 'assistance-approvals') {
+    if (!has_role('Administrator')) redirect('?route=dashboard');
+    if ($_SERVER['REQUEST_METHOD'] === 'POST') {
+        verify_csrf(); $id=(int)($_POST['application_id']??0); $decision=$_POST['decision']??''; $remarks=trim((string)($_POST['remarks']??''));
+        if (!in_array($decision,['Approved','Rejected','For Revision'],true) || ($decision!=='Approved' && $remarks==='')) { flash('danger','Remarks are required for revision or rejection.'); redirect('?route=assistance-approvals'); }
+        $s=$pdo->prepare("SELECT a.*,b.first_name,b.last_name,c.name category_name,st.name service_name,ba.email FROM assistance_applications a JOIN beneficiaries b ON b.id=a.beneficiary_id JOIN beneficiary_categories c ON c.id=a.category_id LEFT JOIN category_service_types st ON st.id=a.service_type_id LEFT JOIN beneficiary_accounts ba ON ba.id=a.beneficiary_account_id WHERE a.id=? AND a.status='Officer Approved - Pending Admin' FOR UPDATE"); $pdo->beginTransaction(); $s->execute([$id]); $application=$s->fetch(); if(!$application){$pdo->rollBack();flash('danger','This assistance request is no longer waiting for approval.');redirect('?route=assistance-approvals');}
+        $next=$decision==='Approved'?'Admin Approved':($decision==='Rejected'?'Admin Rejected':'For Revision'); $pdo->prepare('UPDATE assistance_applications SET status=?,reviewed_by=?,reviewed_at=NOW(),approval_reason=?,admin_reviewed_by=?,admin_reviewed_at=NOW(),admin_remarks=? WHERE id=?')->execute([$next,auth_user()['id'],$remarks?:null,auth_user()['id'],date('Y-m-d H:i:s'),$remarks?:null,$id]); $pdo->prepare('INSERT INTO assistance_application_history(application_id,old_status,new_status,changed_by,remarks) VALUES(?,?,?,?,?)')->execute([$id,$application['status'],$next,auth_user()['id'],$remarks?:null]); if((int)$application['officer_reviewed_by']>0) assistance_application_notice($pdo,(int)$application['officer_reviewed_by'],'Administrator decision recorded',$application['first_name'].' '.$application['last_name'].' assistance request is now '.$next.'.'); $pdo->commit(); if($application['email']) mswd_notify_beneficiary_assistance_decision($application,$next,$remarks); flash('success',$decision==='Approved'?'Assistance request approved by Administrator.':'Assistance request updated.'); redirect('?route=assistance-approvals');
+    }
+    $data['assistance_requests']=$pdo->query("SELECT a.id,a.reference_no,a.status,a.priority,a.submitted_at,CONCAT(b.first_name,' ',b.last_name) beneficiary_name,c.name category_name,st.name service_name FROM assistance_applications a JOIN beneficiaries b ON b.id=a.beneficiary_id JOIN beneficiary_categories c ON c.id=a.category_id LEFT JOIN category_service_types st ON st.id=a.service_type_id WHERE a.status='Officer Approved - Pending Admin' ORDER BY a.submitted_at DESC")->fetchAll(); $title='Assistance Approvals'; include $projectRoot.'/app/Views/layout.php'; include $projectRoot.'/app/Views/assistance-admin-approvals.php'; include $projectRoot.'/app/Views/end.php'; exit;
+}

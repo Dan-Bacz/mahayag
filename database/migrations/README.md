@@ -47,3 +47,7 @@ The migration does not drop tables, delete records, or modify the existing produ
 ## 012 development beneficiary portal account
 
 `012_seed_beneficiary_portal_account.sql` creates or updates the requested development beneficiary fixture, links it to AICS, and marks its membership as `Admin Approved`. Run it only in the intended development/production database for portal testing, and rotate the supplied password before real use.
+
+## 013 beneficiary assistance workflow
+
+`013_beneficiary_assistance_workflow.sql` lets approved beneficiaries request active services under their category, then routes each request through assigned officer review and Administrator final approval. Run it after `012_seed_beneficiary_portal_account.sql`.
