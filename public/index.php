@@ -31,6 +31,7 @@ if ($projectRoot === null) {
 session_set_cookie_params(['lifetime'=>0,'path'=>'/','secure'=>!empty($_SERVER['HTTPS']),'httponly'=>true,'samesite'=>'Lax']); session_start();
 require $projectRoot.'/app/Helpers/security.php'; $app=$GLOBALS['app']=require $projectRoot.'/config/app.php';
 $autoload = $projectRoot . '/vendor/autoload.php'; if (is_file($autoload)) require_once $autoload;
+header('Link: </assets/images/logo.png>; rel="icon"; type="image/png"');
 header('X-Frame-Options: SAMEORIGIN'); header('X-Content-Type-Options: nosniff'); header('Referrer-Policy: strict-origin-when-cross-origin');
 header('Cache-Control: no-store, no-cache, must-revalidate, max-age=0'); header('Pragma: no-cache');
 $requestPath = rtrim((string)(parse_url($_SERVER['REQUEST_URI'] ?? '/', PHP_URL_PATH) ?: '/'), '/');

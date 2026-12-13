@@ -1,6 +1,6 @@
 <?php
 $lguSite = 'https://www.mahayag.gov.ph/';
-$officialLogo = 'https://www.mahayag.gov.ph/wp-content/uploads/2017/05/mahayaglogo.png';
+$officialLogo = asset_url('assets/images/logo.png');
 $officialMahayagView = asset_url('assets/images/mswd-assistance.png');
 $officialCommunityPhoto = asset_url('assets/images/mswd-family-support.png');
 $officialServicePhoto = asset_url('assets/images/mswd-team.png');
