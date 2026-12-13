@@ -16,6 +16,8 @@ $officialServicePhoto = asset_url('assets/images/mswd-team.png');
     <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@600;700;800&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="<?=e(asset_url('assets/css/landing.css'))?>">
     <style>
+        .landing-body{background:#f8f7f2 url('<?=e(asset_url('assets/images/landing-background.png'))?>') center top/cover fixed no-repeat}
+        .landing-hero{position:relative;isolation:isolate}.landing-hero:before{content:'';position:absolute;z-index:-1;inset:0 -50vw;background:linear-gradient(90deg,rgba(248,247,242,.9) 0%,rgba(248,247,242,.6) 48%,rgba(248,247,242,.08) 100%);pointer-events:none}
         .official-source{display:inline-flex;gap:8px;margin:18px 0 0 20px;color:#0754b8;font-size:11px;font-weight:800;text-decoration:none}.official-source:hover{color:#d90429}
         .process-image{grid-column:1/-1;width:100%;height:145px;object-fit:cover;border-radius:10px;opacity:.92;filter:saturate(.8);box-shadow:0 12px 24px rgba(8,43,101,.1)}
         @media(max-width:900px){.official-source{margin-left:0}.process-image{margin-top:18px;height:130px}}
