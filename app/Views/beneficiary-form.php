@@ -13,8 +13,9 @@
         <div class="col-md-6"><label>Relationship to beneficiary<input class="form-control" name="assister_relationship"></label></div>
         <div class="col-md-6"><label>Assisting person's contact number<input class="form-control" name="assister_contact"></label></div>
         <div class="col-12"><label>Assistance notes<textarea class="form-control" name="assistance_notes" rows="2"></textarea></label></div>
-        <div class="col-md-3"><label>Date of birth<input type="date" class="form-control" name="date_of_birth"></label></div>
-        <div class="col-md-3"><label>Place of birth<input class="form-control" name="place_of_birth" maxlength="255"></label></div>
+        <div class="col-md-3"><label>Date of birth<input type="date" class="form-control" name="date_of_birth" data-age-from-dob data-age-output="#officer-beneficiary-age"></label></div>
+        <div class="col-md-2"><label>Age<input id="officer-beneficiary-age" class="form-control" name="age" data-age-output-field readonly placeholder="Auto"></label><small class="text-muted">From birth date</small></div>
+        <div class="col-md-4"><label>Place of birth<input class="form-control" name="place_of_birth" maxlength="255"></label></div>
         <div class="col-md-3"><label>Sex<select class="form-select" name="sex"><option value="">Select</option><option>Female</option><option>Male</option><option>Prefer not to say</option></select></label></div>
         <div class="col-md-3"><label>Civil status<select class="form-select" name="civil_status"><option value="">Select</option><option>Single</option><option>Married</option><option>Widowed</option><option>Separated</option></select></label></div>
         <div class="col-md-3"><label>Contact number<input class="form-control" name="contact_no"></label></div>
