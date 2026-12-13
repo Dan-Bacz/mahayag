@@ -1,4 +1,4 @@
-<?php $user=auth_user(); $route=$_GET['route']??'dashboard'; $isLogin=in_array($route,['login','register'],true); ?>
+<?php $user=auth_user(); $route=$_GET['route']??'dashboard'; $isLogin=in_array($route,['login','register'],true); $unreadNotificationCount=0; if($user && isset($pdo) && $pdo instanceof PDO){try{$notificationCount=$pdo->prepare('SELECT COUNT(*) FROM notifications WHERE user_id=? AND is_read=0');$notificationCount->execute([(int)$user['id']]);$unreadNotificationCount=(int)$notificationCount->fetchColumn();}catch(Throwable $ignored){$unreadNotificationCount=0;}} ?>
 <!doctype html>
 <html lang="en">
 <head>
@@ -85,7 +85,7 @@
                 <span>Municipal Social Welfare And Development</span>
                 <small>Mahayag Zamboanga Del Sur</small>
             </div>
-            <div class="topbar-user"><div class="avatar"><?=e(strtoupper(substr($user['full_name'],0,1)))?></div><div><strong><?=e($user['full_name'])?></strong><small><?=e($user['role_name'])?></small></div><a href="?route=logout" class="ms-3 text-muted">↪</a></div>
+            <div class="topbar-user"><a class="header-notification-link" href="?route=notifications" aria-label="View notifications"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 9a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9M10 21h4"/></svg><?php if($unreadNotificationCount>0): ?><span class="header-notification-badge"><?=e($unreadNotificationCount>99?'99+':$unreadNotificationCount)?></span><?php endif; ?></a><div class="avatar"><?=e(strtoupper(substr($user['full_name'],0,1)))?></div><div><strong><?=e($user['full_name'])?></strong><small><?=e($user['role_name'])?></small></div><a href="?route=logout" class="ms-3 text-muted">↪</a></div>
         </header>
         <div class="content <?=e($route)?>">
             <div class="d-flex justify-content-between align-items-center mb-4"><div><div class="eyebrow">MUNICIPAL SOCIAL WELFARE &amp; DEVELOPMENT OFFICE</div><h1><?=e($title??'Dashboard')?></h1></div><?php if(!empty($action)): ?><a class="btn btn-primary" href="<?=$action['href']?>">＋ <?=$action['label']?></a><?php endif; ?></div>
