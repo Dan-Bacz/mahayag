@@ -32,9 +32,11 @@ session_set_cookie_params(['lifetime'=>0,'path'=>'/','secure'=>!empty($_SERVER['
 require $projectRoot.'/app/Helpers/security.php'; $app=$GLOBALS['app']=require $projectRoot.'/config/app.php';
 $autoload = $projectRoot . '/vendor/autoload.php'; if (is_file($autoload)) require_once $autoload;
 header('X-Frame-Options: SAMEORIGIN'); header('X-Content-Type-Options: nosniff'); header('Referrer-Policy: strict-origin-when-cross-origin');
-$route=$_GET['route'] ?? (auth_user()?'dashboard':'login');
-if(!isset($_GET['route']) && !auth_user()){header('Location: ?route=login',true,302);exit;}
-$pdo=null; if($route!=='login' || in_array($route,['register','beneficiary-register','beneficiary-login','beneficiary-apply','beneficiary-portal','beneficiary-account-logout','beneficiary-applications','beneficiary-application-review','officer-requests','category-assignments','notifications'],true) || $_SERVER['REQUEST_METHOD']==='POST') $pdo=require $projectRoot.'/config/database.php';
+$requestPath = rtrim((string)(parse_url($_SERVER['REQUEST_URI'] ?? '/', PHP_URL_PATH) ?: '/'), '/');
+$adminEntry = $requestPath !== '' && str_ends_with($requestPath, '/admin');
+$route=$_GET['route'] ?? (auth_user()?'dashboard':($adminEntry?'login':'landing'));
+$pdo=null; if($route!=='login' && $route!=='landing' || in_array($route,['register','beneficiary-register','beneficiary-login','beneficiary-apply','beneficiary-portal','beneficiary-account-logout','beneficiary-applications','beneficiary-application-review','officer-requests','category-assignments','notifications'],true) || $_SERVER['REQUEST_METHOD']==='POST') $pdo=require $projectRoot.'/config/database.php';
+if($route==='landing'){ $title='MSWD Mahayag'; include $projectRoot.'/app/Views/landing.php'; exit; }
 if(in_array($route,['register','officer-requests'],true)){require $projectRoot.'/app/Workflows/registration.php';}
 if(in_array($route,['beneficiaries','beneficiary-create','beneficiary-approvals','beneficiary-status','beneficiary-view','beneficiary-review','document-view'],true)){require $projectRoot.'/app/Workflows/beneficiary-registration.php';}
 if(in_array($route,['beneficiary-register','beneficiary-login','beneficiary-apply','beneficiary-portal','beneficiary-account-logout','beneficiary-applications','beneficiary-application-review'],true)){require $projectRoot.'/app/Workflows/beneficiary-account.php';}
