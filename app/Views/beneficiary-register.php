@@ -56,7 +56,7 @@
                 <div class="col-12"><label>Occupation and livelihood details<textarea class="form-control" name="occupation_details" rows="4" maxlength="5000" placeholder="Describe the work, livelihood, employer, business, or work limitations in detail."><?=$value('occupation_details')?></textarea></label></div>
             </div>
         </div>
-        <div class="form-actions"><a class="btn btn-light" href="?route=login">Cancel</a><button class="btn btn-primary">Continue to membership details -&gt;</button></div>
+        <div class="form-actions"><a class="btn btn-light" href="?route=beneficiary-login">Cancel</a><button class="btn btn-primary">Continue to membership details -&gt;</button></div>
     </form>
 <?php elseif($step===2): ?>
     <form method="post" enctype="multipart/form-data"><?=csrf_field()?><input type="hidden" name="wizard_step" value="2">
