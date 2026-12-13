@@ -4,6 +4,9 @@ DirectoryIndex index.php
 RewriteEngine On
 RewriteCond %{HTTPS} !=on
 RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [R=301,L]
+# Keep the protected staff entry point on the same login screen even if an
+# old /admin directory exists on the hosting account.
+RewriteRule ^admin/?$ index.php?route=login [END]
 RewriteCond %{REQUEST_FILENAME} !-f
 RewriteCond %{REQUEST_FILENAME} !-d
 RewriteRule ^ index.php [QSA,L]
