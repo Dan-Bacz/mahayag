@@ -23,3 +23,7 @@ The migration does not drop tables, delete records, or modify the existing produ
 ## 006 beneficiary profile and barangays
 
 `006_beneficiary_profile_and_barangays.sql` adds father, mother, and spouse fields and updates the barangay catalog to Mahayag's current 29 barangays. Run it after `005_beneficiary_accounts.sql`.
+
+## 007 normalize Tuboran
+
+`007_normalize_tuboran_barangay.sql` removes the duplicate `Tuburan` spelling and normalizes existing beneficiary addresses to `Tuboran`, keeping the catalog at 29 barangays.
