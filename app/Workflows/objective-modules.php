@@ -7,6 +7,13 @@ if (!in_array($route, $objectiveRoutes, true)) return;
 $adminOnly = ['staff','backups','activity-logs','settings'];
 if (in_array($route, $adminOnly, true) && !has_role('Administrator')) redirect('?route=dashboard');
 
+if ($route === 'select-category') {
+    if (has_role('Administrator')) redirect('?route=programs');
+    $assigned = $pdo->prepare("SELECT c.id,c.name,COUNT(DISTINCT st.id) service_count,COUNT(DISTINCT CASE WHEN st.status='active' THEN st.id END) active_service_count,(SELECT COUNT(*) FROM beneficiaries b WHERE b.category_id=c.id AND b.status='active') beneficiary_count,(SELECT COUNT(*) FROM beneficiary_registration_requests br WHERE br.category_id=c.id AND br.submitted_by=? AND br.status IN ('Pending Approval','For Revision')) pending_count FROM officer_category_assignments oa JOIN beneficiary_categories c ON c.id=oa.category_id LEFT JOIN category_service_types st ON st.category_id=c.id WHERE oa.user_id=? AND oa.unassigned_at IS NULL AND c.status='active' GROUP BY c.id,c.name ORDER BY c.name");
+    $assigned->execute([auth_user()['id'],auth_user()['id']]);
+    $data['assigned_categories']=$assigned->fetchAll(); $title='My Assigned Categories'; include $projectRoot.'/app/Views/layout.php'; include $projectRoot.'/app/Views/officer-categories.php'; include $projectRoot.'/app/Views/end.php'; exit;
+}
+
 $titleMap = [
     'households'=>'Household Records', 'documents'=>'Document Management', 'staff'=>'Staff Assignments',
     'backups'=>'Backup & Recovery', 'activity-logs'=>'Activity Logs', 'settings'=>'System Settings',

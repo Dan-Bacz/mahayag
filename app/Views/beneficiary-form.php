@@ -9,7 +9,7 @@
         <div class="col-md-3"><label>Sex<select class="form-select" name="sex"><option value="">Select</option><option>Female</option><option>Male</option><option>Prefer not to say</option></select></label></div>
         <div class="col-md-3"><label>Civil status<select class="form-select" name="civil_status"><option value="">Select</option><option>Single</option><option>Married</option><option>Widowed</option><option>Separated</option></select></label></div>
         <div class="col-md-3"><label>Contact number<input class="form-control" name="contact_no"></label></div>
-        <div class="col-md-6"><label>MSWD category *<select class="form-select" name="category_id" required><option value="">Select official category</option><?php foreach($data['categories'] as $category): ?><option value="<?=e($category['id'])?>"><?=e($category['name'])?></option><?php endforeach; ?></select></label></div>
+        <div class="col-md-6"><label>MSWD category *<select class="form-select" name="category_id" required><option value="">Select official category</option><?php foreach($data['categories'] as $category): ?><option value="<?=e($category['id'])?>" <?=((int)($data['selected_category_id']??0)===(int)$category['id'])?'selected':''?>><?=e($category['name'])?></option><?php endforeach; ?></select></label></div>
         <div class="col-md-6"><label>Supporting document<input class="form-control" type="file" name="supporting_document" accept="application/pdf,image/jpeg,image/png"><small class="text-muted">Optional PDF, JPG, or PNG; maximum 5 MB.</small></label></div>
     </div>
     <div class="section-title mt-5"><span>02</span><div><h3>Address and background</h3><p>Use the current official barangay name and complete address.</p></div></div>
