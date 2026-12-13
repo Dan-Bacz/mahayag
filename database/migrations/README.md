@@ -27,3 +27,7 @@ The migration does not drop tables, delete records, or modify the existing produ
 ## 007 normalize Tuboran
 
 `007_normalize_tuboran_barangay.sql` removes the duplicate `Tuburan` spelling and normalizes existing beneficiary addresses to `Tuboran`, keeping the catalog at 29 barangays.
+
+## 008 expand beneficiary details
+
+`008_expand_beneficiary_details.sql` increases field capacity and adds employer/business, employment status, occupation details, and monthly income fields. Run it after `007_normalize_tuboran_barangay.sql`.

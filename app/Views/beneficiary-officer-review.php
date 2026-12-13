@@ -12,7 +12,11 @@
             <div><dt>Spouse's name</dt><dd><?=e($review['spouse_name']?:'—')?></dd></div>
             <div><dt>Contact</dt><dd><?=e($review['contact_no']?:'—')?></dd></div>
             <div><dt>Barangay / Purok</dt><dd><?=e(($review['barangay']?:'—').' / '.($review['purok']?:'—'))?></dd></div>
-            <div><dt>Occupation</dt><dd><?=e($review['occupation']?:'—')?></dd></div>
+            <div><dt>Occupation / livelihood</dt><dd><?=e($review['occupation']?:'—')?></dd></div>
+            <div><dt>Employer / business</dt><dd><?=e($review['employer_business']?:'—')?></dd></div>
+            <div><dt>Employment status</dt><dd><?=e($review['employment_status']?:'—')?></dd></div>
+            <div><dt>Estimated monthly income</dt><dd><?=e($review['monthly_income']!==null&&$review['monthly_income']!==''?number_format((float)$review['monthly_income'],2):'—')?></dd></div>
+            <div class="wide"><dt>Occupation details</dt><dd><?=e($review['occupation_details']?:'—')?></dd></div>
             <div class="wide"><dt>Address</dt><dd><?=e($review['address']?:'—')?></dd></div>
         </dl></div>
         <div class="col-md-5"><h5>Supporting documents</h5><?php foreach($review['documents'] as $document): ?><a class="d-block mb-2" href="?route=document-view&amp;id=<?=e($document['id'])?>" target="_blank" rel="noopener"><?=e($document['original_name'])?> · View</a><?php endforeach; ?><?php if(!$review['documents']): ?><p class="text-muted">No documents uploaded.</p><?php endif; ?></div>

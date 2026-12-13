@@ -19,9 +19,13 @@
     <div class="row g-3">
         <div class="col-md-4"><label>Barangay<select class="form-select" name="barangay"><option value="">Select barangay</option><?php foreach(($data['barangays']??[]) as $barangay): ?><option><?=e($barangay)?></option><?php endforeach; ?></select></label></div>
         <div class="col-md-4"><label>Purok / Sitio<input class="form-control" name="purok"></label></div>
-        <div class="col-md-4"><label>Occupation<input class="form-control" name="occupation"></label></div>
-        <div class="col-md-6"><label>Complete address<textarea class="form-control" name="address" rows="2"></textarea></label></div>
-        <div class="col-md-6"><label>Educational attainment<input class="form-control" name="educational_attainment"></label></div>
+        <div class="col-md-6"><label>Occupation / livelihood<input class="form-control" name="occupation" maxlength="255"></label></div>
+        <div class="col-md-6"><label>Employer or business name<input class="form-control" name="employer_business" maxlength="255"></label></div>
+        <div class="col-md-4"><label>Employment status<select class="form-select" name="employment_status"><option value="">Select status</option><option>Employed</option><option>Self-employed</option><option>Employer / business owner</option><option>Unemployed</option><option>Student</option><option>Retired</option><option>Unable to work</option></select></label></div>
+        <div class="col-md-4"><label>Estimated monthly income<input class="form-control" name="monthly_income" inputmode="decimal"></label></div>
+        <div class="col-md-4"><label>Educational attainment<input class="form-control" name="educational_attainment" maxlength="255"></label></div>
+        <div class="col-12"><label>Occupation and livelihood details<textarea class="form-control" name="occupation_details" rows="3" maxlength="5000"></textarea></label></div>
+        <div class="col-12"><label>Complete address<textarea class="form-control" name="address" rows="3" placeholder="Include barangay, Mahayag, Zamboanga del Sur or ZDS"></textarea></label></div>
     </div>
     <div class="form-actions"><a class="btn btn-light" href="?route=beneficiaries">Cancel</a><button class="btn btn-primary">Save beneficiary →</button></div>
 </form></div>

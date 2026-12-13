@@ -38,15 +38,19 @@
                 <div class="col-md-4"><label>Contact number *<input class="form-control" name="contact_no" value="<?=$value('contact_no')?>" required></label></div>
                 <div class="col-md-5"><label>Barangay *<select class="form-select" name="barangay" required><option value="">Select barangay</option><?php foreach(($data['barangays']??[]) as $barangay): ?><option value="<?=e($barangay)?>" <?=($draft['barangay']??'')===$barangay?'selected':''?>><?=e($barangay)?></option><?php endforeach; ?></select></label><small class="text-muted">Mahayag has 29 current barangays.</small></div>
                 <div class="col-md-3"><label>Purok / Sitio<input class="form-control" name="purok" value="<?=$value('purok')?>"></label></div>
-                <div class="col-12"><label>Complete address *<textarea class="form-control" name="address" rows="3" required placeholder="House number, street or sitio, and other address details"><?=$value('address')?></textarea></label></div>
+                <div class="col-12"><label>Complete address *<textarea class="form-control" name="address" rows="4" required placeholder="House number, street or sitio, selected barangay, Mahayag, Zamboanga del Sur"><?=$value('address')?></textarea></label><small class="text-muted">Must include the selected barangay, Mahayag, and either “Zamboanga del Sur” or “ZDS”.</small></div>
             </div>
             <div class="wizard-note"><div><strong>Address reference</strong>Use the official Mahayag profile or current map to verify the selected barangay. <a href="https://www.mahayag.gov.ph/geographic-profile/" target="_blank" rel="noopener noreferrer">Official profile</a> <a href="https://www.google.com/maps/search/?api=1&amp;query=Mahayag%2C%20Zamboanga%20del%20Sur" target="_blank" rel="noopener noreferrer">Current map</a></div></div>
         </div>
         <div class="wizard-section">
             <div class="wizard-section-heading"><span class="wizard-section-number">04</span><div><h5>Background information</h5><p>These details help MSWD understand the beneficiary's circumstances.</p></div></div>
             <div class="row g-3">
-                <div class="col-md-6"><label>Occupation<input class="form-control" name="occupation" value="<?=$value('occupation')?>"></label></div>
-                <div class="col-md-6"><label>Educational attainment<input class="form-control" name="educational_attainment" value="<?=$value('educational_attainment')?>"></label></div>
+                <div class="col-md-6"><label>Occupation / livelihood<input class="form-control" name="occupation" value="<?=$value('occupation')?>" maxlength="255" placeholder="Example: Rice farmer, vendor, driver, caregiver"></label></div>
+                <div class="col-md-6"><label>Employer or business name<input class="form-control" name="employer_business" value="<?=$value('employer_business')?>" maxlength="255" placeholder="Company, farm, store, or self-employed"></label></div>
+                <div class="col-md-4"><label>Employment status<select class="form-select" name="employment_status"><option value="">Select status</option><?php foreach(['Employed','Self-employed','Employer / business owner','Unemployed','Student','Retired','Unable to work'] as $option): ?><option <?=$selected('employment_status',$option)?>><?=$option?></option><?php endforeach; ?></select></label></div>
+                <div class="col-md-4"><label>Estimated monthly income<input class="form-control" name="monthly_income" value="<?=$value('monthly_income')?>" inputmode="decimal" placeholder="Optional"></label></div>
+                <div class="col-md-4"><label>Educational attainment<input class="form-control" name="educational_attainment" value="<?=$value('educational_attainment')?>" maxlength="255"></label></div>
+                <div class="col-12"><label>Occupation and livelihood details<textarea class="form-control" name="occupation_details" rows="4" maxlength="5000" placeholder="Describe the work, livelihood, employer, business, or work limitations in detail."><?=$value('occupation_details')?></textarea></label></div>
             </div>
         </div>
         <div class="form-actions"><a class="btn btn-light" href="?route=login">Cancel</a><button class="btn btn-primary">Continue to membership details -&gt;</button></div>
