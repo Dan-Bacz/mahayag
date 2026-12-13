@@ -44,6 +44,14 @@ if ($route === 'document-view') {
     header('Content-Type: '.$document['mime_type']); header('Content-Disposition: inline; filename="'.str_replace(['"',"\r","\n"],'_',basename($document['original_name'])).'"'); header('X-Content-Type-Options: nosniff'); readfile($privatePath); exit;
 }
 
+if ($route === 'beneficiary-review') {
+    if (!has_role('Administrator')) redirect('?route=dashboard');
+    $requestId=(int)($_GET['id']??0); $s=$pdo->prepare("SELECT r.id request_id,r.status,r.submitted_at,r.remarks,b.*,c.name category_name,u.full_name submitted_by FROM beneficiary_registration_requests r JOIN beneficiaries b ON b.id=r.beneficiary_id JOIN beneficiary_categories c ON c.id=r.category_id JOIN users u ON u.id=r.submitted_by WHERE r.id=? AND r.status IN ('Pending Approval','For Revision') LIMIT 1"); $s->execute([$requestId]); $review=$s->fetch();
+    if (!$review) { http_response_code(404); exit('Pending beneficiary registration not found.'); }
+    $s=$pdo->prepare('SELECT id,original_name,category,mime_type,file_size,created_at FROM documents WHERE beneficiary_id=? ORDER BY id DESC'); $s->execute([(int)$review['id']]); $review['documents']=$s->fetchAll();
+    $title='Review Beneficiary Registration'; $data['beneficiary_review']=$review; include $projectRoot.'/app/Views/layout.php'; include $projectRoot.'/app/Views/beneficiary-review.php'; include $projectRoot.'/app/Views/end.php'; exit;
+}
+
 if ($route === 'beneficiary-view') {
     $beneficiaryId = (int)($_GET['id'] ?? 0);
     $s = $pdo->prepare("SELECT b.*, c.name category_name FROM beneficiaries b LEFT JOIN beneficiary_categories c ON c.id=b.category_id WHERE b.id=? AND b.status='active' LIMIT 1");
