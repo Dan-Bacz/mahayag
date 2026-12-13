@@ -97,7 +97,7 @@ if ($route === 'beneficiary-create') {
         redirect('?route=beneficiaries');
     }
     $categories = $pdo->prepare("SELECT c.id,c.name FROM beneficiary_categories c JOIN officer_category_assignments oa ON oa.category_id=c.id WHERE c.status='active' AND oa.user_id=? AND oa.unassigned_at IS NULL ORDER BY c.name"); $categories->execute([auth_user()['id']]);
-    $data['categories'] = $categories->fetchAll(); $data['selected_category_id']=(int)($_GET['category_id']??0); $title='Register Beneficiary'; include $projectRoot.'/app/Views/layout.php'; include $projectRoot.'/app/Views/beneficiary-form.php'; include $projectRoot.'/app/Views/end.php'; exit;
+    $data['categories'] = $categories->fetchAll(); if (!$data['categories']) { flash('warning','You cannot register a beneficiary until the Administrator assigns a category to your account.'); redirect('?route=select-category'); } $data['selected_category_id']=(int)($_GET['category_id']??0); $title='Register Beneficiary'; include $projectRoot.'/app/Views/layout.php'; include $projectRoot.'/app/Views/beneficiary-form.php'; include $projectRoot.'/app/Views/end.php'; exit;
 }
 
 if ($route === 'beneficiary-approvals') {
