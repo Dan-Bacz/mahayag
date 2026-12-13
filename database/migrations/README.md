@@ -19,3 +19,7 @@ The migration does not drop tables, delete records, or modify the existing produ
 ## 005 beneficiary accounts
 
 `005_beneficiary_accounts.sql` adds beneficiary-owned login accounts and extends membership applications with the applicant account and assigned officer. Run it after the existing foundation migrations, including `004_assignment_removal_reason.sql`.
+
+## 006 beneficiary profile and barangays
+
+`006_beneficiary_profile_and_barangays.sql` adds father, mother, and spouse fields and updates the barangay catalog to Mahayag's current 29 barangays. Run it after `005_beneficiary_accounts.sql`.

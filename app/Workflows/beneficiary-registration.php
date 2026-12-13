@@ -83,7 +83,7 @@ if ($route === 'beneficiary-create') {
         try {
             $pdo->beginTransaction();
             $ref = 'BEN-'.date('Y').'-'.strtoupper(bin2hex(random_bytes(3)));
-            $pdo->prepare('INSERT INTO beneficiaries(reference_no,first_name,middle_name,last_name,suffix,date_of_birth,sex,civil_status,contact_no,barangay,purok,address,occupation,educational_attainment,category_id,registration_date,status,created_by) VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,? ,"archived",?)')->execute([$ref,$first,$_POST['middle_name']??null,$last,$_POST['suffix']??null,$_POST['date_of_birth']?:null,$_POST['sex']??null,$_POST['civil_status']??null,$_POST['contact_no']??null,$_POST['barangay']??null,$_POST['purok']??null,$_POST['address']??null,$_POST['occupation']??null,$_POST['educational_attainment']??null,$categoryId,date('Y-m-d'),auth_user()['id']]);
+            $pdo->prepare('INSERT INTO beneficiaries(reference_no,first_name,middle_name,last_name,father_name,mother_name,spouse_name,suffix,date_of_birth,sex,civil_status,contact_no,barangay,purok,address,occupation,educational_attainment,category_id,registration_date,status,created_by) VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,? ,"archived",?)')->execute([$ref,$first,$_POST['middle_name']??null,$last,$_POST['father_name']??null,$_POST['mother_name']??null,$_POST['spouse_name']??null,$_POST['suffix']??null,$_POST['date_of_birth']?:null,$_POST['sex']??null,$_POST['civil_status']??null,$_POST['contact_no']??null,$_POST['barangay']??null,$_POST['purok']??null,$_POST['address']??null,$_POST['occupation']??null,$_POST['educational_attainment']??null,$categoryId,date('Y-m-d'),auth_user()['id']]);
             $beneficiaryId = (int)$pdo->lastInsertId();
             $pdo->prepare("INSERT INTO beneficiary_registration_requests(beneficiary_id,category_id,submitted_by,status) VALUES(?,?,?,'Pending Approval')")->execute([$beneficiaryId,$categoryId,auth_user()['id']]);
             store_beneficiary_document($_FILES['supporting_document'] ?? [], $projectRoot, $pdo, $beneficiaryId, (int)auth_user()['id']);
@@ -95,7 +95,7 @@ if ($route === 'beneficiary-create') {
         redirect('?route=beneficiaries');
     }
     $categories = $pdo->prepare("SELECT c.id,c.name FROM beneficiary_categories c JOIN officer_category_assignments oa ON oa.category_id=c.id WHERE c.status='active' AND oa.user_id=? AND oa.unassigned_at IS NULL ORDER BY c.name"); $categories->execute([auth_user()['id']]);
-    $data['categories'] = $categories->fetchAll(); if (!$data['categories']) { flash('warning','You cannot register a beneficiary until the Administrator assigns a category to your account.'); redirect('?route=select-category'); } $data['selected_category_id']=(int)($_GET['category_id']??0); $title='Register Beneficiary'; include $projectRoot.'/app/Views/layout.php'; include $projectRoot.'/app/Views/beneficiary-form.php'; include $projectRoot.'/app/Views/end.php'; exit;
+    $data['categories'] = $categories->fetchAll(); if (!$data['categories']) { flash('warning','You cannot register a beneficiary until the Administrator assigns a category to your account.'); redirect('?route=select-category'); } $data['barangays']=$pdo->query("SELECT name FROM barangays WHERE status='active' ORDER BY name")->fetchAll(PDO::FETCH_COLUMN); $data['selected_category_id']=(int)($_GET['category_id']??0); $title='Register Beneficiary'; include $projectRoot.'/app/Views/layout.php'; include $projectRoot.'/app/Views/beneficiary-form.php'; include $projectRoot.'/app/Views/end.php'; exit;
 }
 
 if ($route === 'beneficiary-approvals') {
