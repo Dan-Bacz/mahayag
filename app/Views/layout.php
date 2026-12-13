@@ -33,8 +33,7 @@
             <a class="nav-link <?= str_starts_with($route,'beneficiaries')?'active':'' ?>" href="?route=beneficiaries"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3"/><path d="M3 19c.6-3.4 2.6-5 6-5s5.4 1.6 6 5M17 11c2.3.2 3.6 1.5 4 3"/></svg><span>Beneficiaries</span></a>
             <a class="nav-link <?= $route==='beneficiary-create'?'active':'' ?>" href="?route=beneficiary-create"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="3" width="12" height="18" rx="2"/><path d="M9 3v3h6V3M9 11h6M9 15h4"/></svg><span>Membership Form</span></a>
             <a class="nav-link <?= $route==='households'?'active':'' ?>" href="?route=households"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11 12 4l9 7v8a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1z"/><path d="M9 20v-6h6v6"/></svg><span>Households</span></a>
-            <span class="nav-section-label">CASE &amp; ASSISTANCE</span>
-            <a class="nav-link <?= str_starts_with($route,'cases')?'active':'' ?>" href="?route=cases"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h14v16H5zM8 8h8M8 12h5M8 16h8"/></svg><span>Case Management</span></a>
+            <span class="nav-section-label">ASSISTANCE &amp; SERVICES</span>
             <a class="nav-link <?= $route==='assistance'?'active':'' ?>" href="?route=assistance"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20s-7-4.2-7-9a4 4 0 0 1 7-2.5A4 4 0 0 1 19 11c0 4.8-7 9-7 9Z"/><path d="M8 12h3l1-2 2 4 1-2h2"/></svg><span>Assistance</span></a>
             <a class="nav-link <?= $route==='documents'?'active':'' ?>" href="?route=documents"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h9l3 3v15H6zM14 3v4h4M9 12h6M9 16h6"/></svg><span>Documents</span></a>
             <a class="nav-link <?= str_starts_with($route,'officer')||$route==='category-assignments'?'active':'' ?>" href="?route=officer-requests"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 5 6v5c0 4.5 3 8 7 10 4-2 7-5.5 7-10V6z"/><path d="m9 12 2 2 4-4"/></svg><span>Officers</span></a>
@@ -56,7 +55,6 @@
             <a class="nav-link <?= str_starts_with($route,'beneficiary-application')?'active':'' ?>" href="?route=beneficiary-applications"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h12v18H6zM9 8h6M9 12h6M9 16h4"/></svg><span>Membership Applications</span></a>
             <a class="nav-link <?= $route==='beneficiary-create'?'active':'' ?>" href="?route=beneficiary-create"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="3" width="12" height="18" rx="2"/><path d="M9 3v3h6V3M9 11h6M9 15h4"/></svg><span>Membership Form</span></a>
             <a class="nav-link <?= $route==='assistance'?'active':'' ?>" href="?route=assistance"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20s-7-4.2-7-9a4 4 0 0 1 7-2.5A4 4 0 0 1 19 11c0 4.8-7 9-7 9Z"/><path d="M8 12h3l1-2 2 4 1-2h2"/></svg><span>Assistance</span></a>
-            <a class="nav-link <?= str_starts_with($route,'cases')?'active':'' ?>" href="?route=cases"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h14v16H5zM8 8h8M8 12h5M8 16h8"/></svg><span>Case Management</span></a>
             <a class="nav-link <?= $route==='documents'?'active':'' ?>" href="?route=documents"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h9l3 3v15H6zM14 3v4h4M9 12h6M9 16h6"/></svg><span>Supporting Documents</span></a>
             <span class="nav-section-label">REPORTS</span>
             <a class="nav-link <?= $route==='reports'?'active':'' ?>" href="?route=reports"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h9l3 3v15H6zM14 3v4h4M9 12h6M9 16h6"/></svg><span>General Reports</span></a>
@@ -72,9 +70,6 @@
             <a class="nav-link <?=str_starts_with($route,'beneficiaries')?'active':''?>" href="?route=beneficiaries">◉ All Beneficiaries</a>
             <a class="nav-link" href="?route=beneficiary-create">＋ Register Beneficiary</a>
             <a class="nav-link" href="?route=households">⌂ Household Records</a>
-            <span class="nav-label">CASE MANAGEMENT</span>
-            <a class="nav-link <?=str_starts_with($route,'cases')?'active':''?>" href="?route=cases">▣ All Cases</a>
-            <a class="nav-link" href="?route=case-create">＋ New Case</a>
             <span class="nav-label">PROGRAMS &amp; SERVICES</span>
             <a class="nav-link" href="?route=programs">◫ Programs</a>
             <a class="nav-link" href="?route=assistance">♡ Assistance Records</a>

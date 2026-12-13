@@ -3,7 +3,7 @@ declare(strict_types=1);
 
 if (!has_role('Administrator')) redirect('?route=dashboard');
 $isManage = $route === 'program-manage';
-$isCategoryRecords = in_array($route,['category-beneficiaries','category-cases','category-assistance'],true);
+$isCategoryRecords = in_array($route,['category-beneficiaries','category-assistance'],true);
 $isServiceConfig = $route === 'category-services';
 
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
@@ -44,15 +44,14 @@ if ($isManage || $isCategoryRecords || $isServiceConfig) {
         $availableOfficers=$pdo->query("SELECT u.id,u.full_name,p.employee_id FROM users u JOIN roles r ON r.id=u.role_id JOIN account_approval_requests a ON a.user_id=u.id AND a.status='Approved' LEFT JOIN officer_profiles p ON p.user_id=u.id WHERE u.status='active' AND r.name IN ('MSWD Officer','MSWD Staff') ORDER BY u.full_name")->fetchAll();
     }
     $req=$pdo->query('SELECT id,service_type_id,name,is_required,status FROM category_service_requirements ORDER BY name')->fetchAll(); $requirements=[]; foreach($req as $row)$requirements[(int)$row['service_type_id']][]=$row;
-    $managedBeneficiaries=[]; $managedCases=[]; $managedAssistance=[];
+    $managedBeneficiaries=[]; $managedAssistance=[];
     if ($isCategoryRecords) {
         $beneficiaries=$pdo->prepare("SELECT b.id,b.reference_no,CONCAT(b.first_name,' ',COALESCE(CONCAT(b.middle_name,' '),''),b.last_name) full_name,b.barangay,b.registration_date FROM beneficiaries b WHERE b.category_id=? AND b.status='active' ORDER BY b.id DESC LIMIT 100"); $beneficiaries->execute([$categoryId]); $managedBeneficiaries=$beneficiaries->fetchAll();
-        $cases=$pdo->prepare("SELECT c.reference_no,CONCAT(b.first_name,' ',b.last_name) beneficiary_name,c.case_category,c.status,c.date_received FROM cases c JOIN beneficiaries b ON b.id=c.beneficiary_id WHERE b.category_id=? ORDER BY c.id DESC LIMIT 100"); $cases->execute([$categoryId]); $managedCases=$cases->fetchAll();
         $assistance=$pdo->prepare("SELECT a.reference_no,CONCAT(b.first_name,' ',b.last_name) beneficiary_name,a.assistance_type,a.amount,a.date_provided,a.status FROM assistance_records a JOIN beneficiaries b ON b.id=a.beneficiary_id WHERE b.category_id=? ORDER BY a.id DESC LIMIT 100"); $assistance->execute([$categoryId]); $managedAssistance=$assistance->fetchAll();
     }
     $beneficiaryCount = $pdo->prepare("SELECT COUNT(*) FROM beneficiaries WHERE category_id=? AND status='active'"); $beneficiaryCount->execute([$categoryId]);
-    $stats=['Beneficiaries'=>(int)$beneficiaryCount->fetchColumn()]; $stats['Ongoing cases']=(int)$pdo->query("SELECT COUNT(*) FROM cases c JOIN beneficiaries b ON b.id=c.beneficiary_id WHERE b.category_id=".(int)$categoryId." AND c.status IN ('Ongoing','For Follow-up')")->fetchColumn(); $stats['Assistance records']=(int)$pdo->query("SELECT COUNT(*) FROM assistance_records a JOIN beneficiaries b ON b.id=a.beneficiary_id WHERE b.category_id=".(int)$categoryId)->fetchColumn(); $stats['Configured services']=count($services); $stats['Active services']=count(array_filter($services,static fn(array $service): bool => $service['status']==='active')); $stats['Document requirements']=count($req);
-    $data['managed_category']=$category; $data['managed_services']=$services; $data['managed_requirements']=$requirements; $data['managed_beneficiaries']=$managedBeneficiaries; $data['managed_cases']=$managedCases; $data['managed_assistance']=$managedAssistance; $data['managed_stats']=$stats; $data['assigned_officers']=$assignedOfficers; $data['available_officers']=$availableOfficers;
+    $stats=['Beneficiaries'=>(int)$beneficiaryCount->fetchColumn()]; $stats['Assistance records']=(int)$pdo->query("SELECT COUNT(*) FROM assistance_records a JOIN beneficiaries b ON b.id=a.beneficiary_id WHERE b.category_id=".(int)$categoryId)->fetchColumn(); $stats['Configured services']=count($services); $stats['Active services']=count(array_filter($services,static fn(array $service): bool => $service['status']==='active')); $stats['Document requirements']=count($req);
+    $data['managed_category']=$category; $data['managed_services']=$services; $data['managed_requirements']=$requirements; $data['managed_beneficiaries']=$managedBeneficiaries; $data['managed_assistance']=$managedAssistance; $data['managed_stats']=$stats; $data['assigned_officers']=$assignedOfficers; $data['available_officers']=$availableOfficers;
     if ($isCategoryRecords) {
         $title=$category['name'].' · '.ucwords(str_replace('category-','',$route)); $data['category_record_type']=str_replace('category-','',$route); include $projectRoot.'/app/Views/layout.php'; include $projectRoot.'/app/Views/category-records.php'; include $projectRoot.'/app/Views/end.php'; exit;
     }

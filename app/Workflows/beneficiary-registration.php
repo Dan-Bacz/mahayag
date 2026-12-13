@@ -63,14 +63,12 @@ if ($route === 'beneficiary-view') {
         $auth->execute([auth_user()['id'], (int)$profile['category_id']]);
         if (!$auth->fetchColumn()) { http_response_code(403); exit('Not authorized.'); }
     }
-    $s = $pdo->prepare('SELECT reference_no,case_category,status,date_received,priority,description FROM cases WHERE beneficiary_id=? ORDER BY id DESC'); $s->execute([$beneficiaryId]);
-    $cases = $s->fetchAll();
     $s = $pdo->prepare('SELECT reference_no,assistance_type,amount,quantity,date_provided,status,description FROM assistance_records WHERE beneficiary_id=? ORDER BY id DESC'); $s->execute([$beneficiaryId]);
     $assistance = $s->fetchAll();
     $s = $pdo->prepare('SELECT id,original_name,category,mime_type,file_size,created_at FROM documents WHERE beneficiary_id=? ORDER BY id DESC'); $s->execute([$beneficiaryId]);
     $documents = $s->fetchAll();
     $title = 'Beneficiary Profile';
-    $data['beneficiary_profile'] = $profile; $data['beneficiary_cases'] = $cases; $data['beneficiary_assistance'] = $assistance; $data['beneficiary_documents'] = $documents;
+    $data['beneficiary_profile'] = $profile; $data['beneficiary_assistance'] = $assistance; $data['beneficiary_documents'] = $documents;
     include $projectRoot.'/app/Views/layout.php'; include $projectRoot.'/app/Views/beneficiary-view.php'; include $projectRoot.'/app/Views/end.php'; exit;
 }
 

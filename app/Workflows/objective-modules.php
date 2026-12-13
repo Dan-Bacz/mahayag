@@ -29,7 +29,7 @@ try {
         $module['columns'] = ['Reference'=>'reference_no','Head'=>'head_name','Members'=>'member_count','Barangay'=>'barangay','Status'=>'status'];
         $module['rows'] = $pdo->query("SELECT h.reference_no,h.member_count,h.status,COALESCE(CONCAT(b.first_name,' ',b.last_name),'Not assigned') head_name,COALESCE(b.barangay,'—') barangay FROM households h LEFT JOIN beneficiaries b ON b.id=h.household_head_id ORDER BY h.id DESC LIMIT 100")->fetchAll();
     } elseif ($route === 'documents') {
-        $module['subtitle'] = 'Inventory of supporting documents linked to beneficiaries and cases. Files remain private.';
+        $module['subtitle'] = 'Inventory of supporting documents linked to beneficiaries. Files remain private.';
         if (has_role('Administrator')) {
             $module['metrics'] = ['Stored documents'=>(int)$pdo->query('SELECT COUNT(*) FROM documents')->fetchColumn(), 'Documents this month'=>(int)$pdo->query("SELECT COUNT(*) FROM documents WHERE created_at >= DATE_FORMAT(CURRENT_DATE(),'%Y-%m-01')")->fetchColumn()];
         } else {
@@ -41,7 +41,7 @@ try {
         if (has_role('Administrator')) $module['rows'] = $pdo->query('SELECT original_name,category,mime_type,file_size,created_at FROM documents ORDER BY id DESC LIMIT 100')->fetchAll();
         else { $docs = $pdo->prepare('SELECT d.original_name,d.category,d.mime_type,d.file_size,d.created_at FROM documents d JOIN beneficiaries b ON b.id=d.beneficiary_id JOIN officer_category_assignments oa ON oa.category_id=b.category_id WHERE oa.user_id=? AND oa.unassigned_at IS NULL ORDER BY d.id DESC LIMIT 100'); $docs->execute([auth_user()['id']]); $module['rows'] = $docs->fetchAll(); }
     } elseif ($route === 'staff') {
-        $module['subtitle'] = 'Staff accounts, case responsibility, and operational assignment overview.';
+        $module['subtitle'] = 'Staff accounts and operational assignment overview.';
         $module['metrics'] = ['Active staff'=>(int)$pdo->query("SELECT COUNT(*) FROM staff WHERE employment_status='active'")->fetchColumn(), 'Active users'=>(int)$pdo->query("SELECT COUNT(*) FROM users WHERE status='active'")->fetchColumn()];
         $module['columns'] = ['Staff no.'=>'staff_no','Name'=>'full_name','Position'=>'position','Unit'=>'unit','Status'=>'employment_status'];
         $module['rows'] = $pdo->query('SELECT staff_no,full_name,position,unit,employment_status FROM staff ORDER BY full_name LIMIT 100')->fetchAll();
@@ -60,11 +60,11 @@ try {
         $module['columns'] = ['Setting'=>'setting_key','Updated'=>'updated_at','Updated by'=>'updated_by_name'];
         $module['rows'] = $pdo->query("SELECT s.setting_key,s.updated_at,COALESCE(u.full_name,'Not recorded') updated_by_name FROM system_settings s LEFT JOIN users u ON u.id=s.updated_by ORDER BY s.setting_key")->fetchAll();
     } elseif (in_array($route, ['reports','accomplishment-reports'], true)) {
-        $module['subtitle'] = 'Summaries calculated from registered beneficiaries, cases, assistance, and interventions.';
-        $module['metrics'] = ['Beneficiaries served'=>(int)$pdo->query("SELECT COUNT(*) FROM beneficiaries WHERE status='active'")->fetchColumn(), 'Ongoing cases'=>(int)$pdo->query("SELECT COUNT(*) FROM cases WHERE status IN ('Ongoing','For Follow-up')")->fetchColumn(), 'Completed cases'=>(int)$pdo->query("SELECT COUNT(*) FROM cases WHERE status IN ('Completed','Closed')")->fetchColumn(), 'Assistance released'=>(float)$pdo->query("SELECT COALESCE(SUM(amount),0) FROM assistance_records WHERE status='recorded'")->fetchColumn()];
-        $module['columns'] = ['Category'=>'category_name','Beneficiaries'=>'beneficiary_count','Cases'=>'case_count','Assistance'=>'assistance_total'];
-        $module['rows'] = $pdo->query("SELECT c.name category_name,(SELECT COUNT(*) FROM beneficiaries b WHERE b.category_id=c.id AND b.status='active') beneficiary_count,(SELECT COUNT(*) FROM cases cs JOIN beneficiaries b2 ON b2.id=cs.beneficiary_id WHERE b2.category_id=c.id) case_count,(SELECT COALESCE(SUM(ar.amount),0) FROM assistance_records ar JOIN beneficiaries b3 ON b3.id=ar.beneficiary_id WHERE b3.category_id=c.id AND ar.status='recorded') assistance_total FROM beneficiary_categories c ORDER BY c.name")->fetchAll();
-        $module['links'] = [['label'=>'Export PDF','href'=>'?route='.$route.'&export=pdf'],['label'=>'Export Excel','href'=>'?route='.$route.'&export=xlsx'],['label'=>'View beneficiaries','href'=>'?route=beneficiaries'],['label'=>'View assistance records','href'=>'?route=assistance'],['label'=>'View cases','href'=>'?route=cases']];
+        $module['subtitle'] = 'Summaries calculated from registered beneficiaries, assistance, and services.';
+        $module['metrics'] = ['Beneficiaries served'=>(int)$pdo->query("SELECT COUNT(*) FROM beneficiaries WHERE status='active'")->fetchColumn(), 'Assistance released'=>(float)$pdo->query("SELECT COALESCE(SUM(amount),0) FROM assistance_records WHERE status='recorded'")->fetchColumn(), 'Active services'=>(int)$pdo->query("SELECT COUNT(*) FROM category_service_types WHERE status='active'")->fetchColumn()];
+        $module['columns'] = ['Category'=>'category_name','Beneficiaries'=>'beneficiary_count','Assistance'=>'assistance_total','Services'=>'service_count'];
+        $module['rows'] = $pdo->query("SELECT c.name category_name,(SELECT COUNT(*) FROM beneficiaries b WHERE b.category_id=c.id AND b.status='active') beneficiary_count,(SELECT COALESCE(SUM(ar.amount),0) FROM assistance_records ar JOIN beneficiaries b3 ON b3.id=ar.beneficiary_id WHERE b3.category_id=c.id AND ar.status='recorded') assistance_total,(SELECT COUNT(*) FROM category_service_types st WHERE st.category_id=c.id AND st.status='active') service_count FROM beneficiary_categories c ORDER BY c.name")->fetchAll();
+        $module['links'] = [['label'=>'Export PDF','href'=>'?route='.$route.'&export=pdf'],['label'=>'Export Excel','href'=>'?route='.$route.'&export=xlsx'],['label'=>'View beneficiaries','href'=>'?route=beneficiaries'],['label'=>'View assistance records','href'=>'?route=assistance']];
         $export = $_GET['export'] ?? '';
         if (in_array($export, ['pdf','xlsx'], true)) {
             $headers = array_keys($module['columns']);
