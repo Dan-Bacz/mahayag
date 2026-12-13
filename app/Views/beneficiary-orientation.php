@@ -1,22 +1,23 @@
-<section class="orientation-video" data-orientation-video aria-label="Beneficiary registration orientation">
-    <div class="orientation-video-copy">
-        <span class="orientation-kicker">QUICK ORIENTATION</span>
-        <h3>How to register as a beneficiary</h3>
-        <p>Watch this short guide before you begin. It explains each step of the MSWD Mahayag membership application.</p>
-        <div class="orientation-controls">
-            <button class="orientation-play" type="button" data-orientation-play><span class="orientation-play-icon">▶</span><span>Play guide</span></button>
-            <button class="orientation-sound" type="button" data-orientation-voice aria-pressed="true">Voice on</button>
-            <button class="orientation-sound" type="button" data-orientation-music aria-pressed="true">Music on</button>
+<?php $orientationCompact=!empty($orientationCompact); ?>
+<?php if($orientationCompact): ?>
+<div class="beneficiary-guide-launch"><button class="orientation-play orientation-launch-button" type="button" data-orientation-launch="#beneficiary-orientation-guide"><span class="orientation-play-icon">▶</span><span>Play guide</span></button><span>Step-by-step registration orientation</span></div>
+<?php endif; ?>
+<div class="<?=$orientationCompact?'orientation-modal':'orientation-video'?>" id="<?=$orientationCompact?'beneficiary-orientation-guide':''?>" data-orientation-video<?=$orientationCompact?' data-orientation-modal':''?>>
+    <?php if($orientationCompact): ?><div class="orientation-modal-backdrop" data-orientation-close></div><?php endif; ?>
+    <div class="<?=$orientationCompact?'orientation-modal-dialog':'orientation-video-inner'?>">
+        <div class="orientation-video-copy">
+            <div class="orientation-heading-row"><div><span class="orientation-kicker">MSWD MAHAYAG ORIENTATION</span><h3>How to register as a beneficiary</h3></div><?php if($orientationCompact): ?><button class="orientation-close" type="button" data-orientation-close aria-label="Close guide">×</button><?php endif; ?></div>
+            <p>Follow this guide from the landing page to your submitted membership application. The voice explains what to click and what information to prepare.</p>
+            <div class="orientation-controls"><button class="orientation-play" type="button" data-orientation-play><span class="orientation-play-icon">▶</span><span>Play guide</span></button><button class="orientation-sound" type="button" data-orientation-voice aria-pressed="true">Voice on</button><button class="orientation-sound" type="button" data-orientation-music aria-pressed="true">Music on</button></div>
+        </div>
+        <div class="orientation-video-screen">
+            <div class="orientation-screen-glow"></div>
+            <div class="orientation-step active" data-orientation-step="0"><span class="orientation-step-number">01</span><div><small>START HERE</small><strong>Open Beneficiary portal, then Apply for membership</strong><p>From the MSWD Mahayag landing page, choose Beneficiary portal or Apply for membership.</p><div class="orientation-screenshot"><div class="mock-browser-bar"><i></i><i></i><i></i><span>mswdmahayag.org</span></div><div class="mock-screen"><b>MSWD MAHAYAG</b><span>Care that reaches every Mahayagnon.</span><em>Apply for membership&nbsp; →</em></div></div></div></div>
+            <div class="orientation-step" data-orientation-step="1"><span class="orientation-step-number">02</span><div><small>STEP 1 · PERSONAL INFORMATION</small><strong>Complete the beneficiary profile</strong><p>Enter the name, birth details, family information, contact details, address, and who assisted with the form. The address must include the selected barangay, Mahayag, and Zamboanga del Sur or ZDS.</p><div class="orientation-screenshot"><div class="mock-form-title">Personal information <small>Application step 1 of 3</small></div><div class="mock-fields"><i>First name</i><i>Place of birth</i><i>Barangay</i><i>Who filled out this registration?</i><b>Continue to membership details →</b></div></div></div></div>
+            <div class="orientation-step" data-orientation-step="2"><span class="orientation-step-number">03</span><div><small>STEP 2 · MEMBERSHIP DETAILS</small><strong>Choose a category and upload one valid ID</strong><p>Select the MSWD category, upload a clear valid government ID, identify the ID type, and continue.</p><div class="orientation-screenshot"><div class="mock-form-title">Membership details <small>Application step 2 of 3</small></div><div class="mock-fields"><i>Choose a membership category</i><i>Valid ID file · PhilSys / UMID / passport</i><b>Continue to account creation →</b></div></div></div></div>
+            <div class="orientation-step" data-orientation-step="3"><span class="orientation-step-number">04</span><div><small>STEP 3 · CREATE ACCOUNT</small><strong>Create secure beneficiary login credentials</strong><p>Enter an email address, create a password with at least eight characters, confirm it, then submit the application.</p><div class="orientation-screenshot"><div class="mock-form-title">Create your beneficiary account <small>Application step 3 of 3</small></div><div class="mock-fields"><i>Email address</i><i>Password · Confirm password</i><b>Create account and submit</b></div></div></div></div>
+            <div class="orientation-step" data-orientation-step="4"><span class="orientation-step-number">05</span><div><small>AFTER SUBMISSION</small><strong>Track the application in your portal</strong><p>Your assigned MSWD officer reviews the information and valid ID. Sign in later to check the application status and remarks.</p><div class="orientation-screenshot"><div class="mock-form-title">Beneficiary portal <small>Application status</small></div><div class="mock-status"><b>Pending officer review</b><span>Assigned MSWD officer will review your application.</span></div></div></div></div>
+            <div class="orientation-progress"><span data-orientation-progress></span></div><div class="orientation-caption">MSWD MAHAYAG <i></i> SERVICE WITH COMPASSION</div>
         </div>
     </div>
-    <div class="orientation-video-screen">
-        <div class="orientation-screen-glow"></div>
-        <div class="orientation-step active" data-orientation-step="0"><span class="orientation-step-number">01</span><div><small>WELCOME</small><strong>Start your membership application</strong><p>Prepare your personal details and one valid government ID.</p></div></div>
-        <div class="orientation-step" data-orientation-step="1"><span class="orientation-step-number">02</span><div><small>PERSONAL INFORMATION</small><strong>Tell us about the beneficiary</strong><p>Enter identity, family, birth, contact, address, and assistance details.</p></div></div>
-        <div class="orientation-step" data-orientation-step="2"><span class="orientation-step-number">03</span><div><small>MEMBERSHIP CATEGORY</small><strong>Choose the right MSWD category</strong><p>Select the category that best describes the beneficiary's needs.</p></div></div>
-        <div class="orientation-step" data-orientation-step="3"><span class="orientation-step-number">04</span><div><small>VALID ID</small><strong>Upload one clear valid ID</strong><p>Use a PhilSys ID, driver's license, passport, UMID, or another government ID.</p></div></div>
-        <div class="orientation-step" data-orientation-step="4"><span class="orientation-step-number">05</span><div><small>ACCOUNT &amp; REVIEW</small><strong>Create your account and submit</strong><p>Your assigned MSWD officer will review the application and documents.</p></div></div>
-        <div class="orientation-progress"><span data-orientation-progress></span></div>
-        <div class="orientation-caption">MSWD MAHAYAG <i></i> SERVICE WITH COMPASSION</div>
-    </div>
-</section>
+</div>

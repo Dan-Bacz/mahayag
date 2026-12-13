@@ -9,8 +9,6 @@
         <div class="col"><div class="p-2 rounded <?=$step>=2?'bg-primary text-white':'bg-light'?>"><strong>2</strong> Membership details</div></div>
         <div class="col"><div class="p-2 rounded <?=$step>=3?'bg-primary text-white':'bg-light'?>"><strong>3</strong> Create account</div></div>
     </div>
-    <?php if($step===1): include $projectRoot.'/app/Views/beneficiary-orientation.php'; endif; ?>
-
 <?php if($step===1): ?>
     <form method="post"><?=csrf_field()?><input type="hidden" name="wizard_step" value="1">
         <div class="wizard-section">
