@@ -10,6 +10,13 @@
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
     <link rel="stylesheet" href="<?=e(asset_url('assets/css/app.css'))?>">
+    <style>
+        .topbar{background:linear-gradient(110deg,rgba(7,31,70,.98),rgba(8,43,101,.97) 58%,rgba(7,84,184,.94));backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px)}
+        .office-identity{padding:9px 22px;border:1px solid rgba(233,185,73,.28);border-radius:16px;background:rgba(255,255,255,.07);box-shadow:inset 0 1px 0 rgba(255,255,255,.08)}.office-identity::before{left:10px;top:10px;bottom:10px;width:3px}.office-identity span{font-size:14px}.office-identity small{font-size:10px}
+        .topbar-user{padding:5px 7px 5px 10px;border:1px solid rgba(255,255,255,.14);border-radius:15px;background:rgba(255,255,255,.07)}.topbar-user .avatar{width:38px;height:38px;border:2px solid rgba(233,185,73,.65);box-shadow:0 4px 12px rgba(0,0,0,.18)}.topbar-user>a:last-child{display:grid;place-items:center;width:32px;height:32px;margin-left:3px!important;border-radius:9px;color:#fff!important;background:rgba(217,4,41,.82);text-decoration:none}.topbar-user>a:last-child:hover{background:#f21b2d}
+        .sidebar .nav-link:focus-visible,.topbar a:focus-visible,.topbar button:focus-visible{outline:3px solid rgba(233,185,73,.65);outline-offset:2px}.nav-section-label{padding-left:4px}
+        @media(max-width:768px){.topbar{padding:0 12px}.office-identity{padding:7px 12px}.office-identity::before{left:5px}.office-identity span{font-size:12px}.office-identity small{font-size:8px}.topbar-user{padding:4px}.topbar-user .avatar{width:34px;height:34px}}
+    </style>
     <?php if($isLogin): ?><link rel="stylesheet" href="<?=e(asset_url('assets/css/login.css'))?>"><?php endif; ?>
     <?php if($isLogin): ?><script>document.title='MSWD';</script><?php endif; ?>
 </head>
