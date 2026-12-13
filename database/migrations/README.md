@@ -39,3 +39,7 @@ The migration does not drop tables, delete records, or modify the existing produ
 ## 010 beneficiary application assistance
 
 `010_beneficiary_application_assistance.sql` records who filled out or assisted with the application, their relationship, contact details, and assistance notes. Run it after `009_beneficiary_birth_details.sql`.
+
+## 011 beneficiary two-stage approval
+
+`011_beneficiary_two_stage_approval.sql` adds the explicit officer-first then Administrator-final approval states and separate reviewer timestamps, remarks, and reviewer IDs. Run it after `010_beneficiary_application_assistance.sql` before enabling the updated membership approval flow.

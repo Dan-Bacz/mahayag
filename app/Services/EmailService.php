@@ -88,3 +88,27 @@ function mswd_notify_officer_approved(array $officer): bool
     $body = '<p style="margin:0;color:#334155;font-size:14px;line-height:1.6">Your MSWD Mahayag officer account has been approved. You can now sign in using the email address you registered.</p>';
     return mswd_send_email((string)$officer['email'], 'Your MSWD Mahayag officer account was approved', mswd_email_template('Account approved', 'Your officer registration has been approved by the MSWD Administrator.', $body, 'Sign in to MSWD Mahayag', mswd_absolute_url('?route=login')));
 }
+
+function mswd_notify_beneficiary_officer_approved(array $application): bool
+{
+    $name = trim((string)$application['first_name'] . ' ' . (string)$application['last_name']);
+    $body = '<p style="margin:0 0 10px;color:#334155;font-size:14px;line-height:1.6">Your membership application for <strong>' . e((string)$application['category_name']) . '</strong> has been reviewed and approved by the assigned MSWD Officer.</p>'
+        . '<p style="margin:0;color:#334155;font-size:14px;line-height:1.6">Your application is now waiting for final Administrator approval. You will receive another email once the final decision is complete.</p>';
+    return mswd_send_email((string)$application['email'], 'MSWD membership application: officer review completed', mswd_email_template('Officer review completed', 'Hello ' . $name . ', your MSWD Mahayag membership application has moved to the final review stage.', $body, 'Check application status', mswd_absolute_url('?route=beneficiary-login')));
+}
+
+function mswd_notify_beneficiary_admin_approved(array $application): bool
+{
+    $name = trim((string)$application['first_name'] . ' ' . (string)$application['last_name']);
+    $body = '<p style="margin:0 0 10px;color:#334155;font-size:14px;line-height:1.6">Your MSWD Mahayag beneficiary membership account has been approved by the Administrator.</p>'
+        . '<p style="margin:0;color:#334155;font-size:14px;line-height:1.6">You may now sign in to the Beneficiary Portal to request membership forms, apply for assistance, and monitor your service applications.</p>';
+    return mswd_send_email((string)$application['email'], 'Your MSWD Mahayag beneficiary account is approved', mswd_email_template('Membership approved', 'Congratulations ' . $name . ', your beneficiary account is ready to use.', $body, 'Open Beneficiary Portal', mswd_absolute_url('?route=beneficiary-login')));
+}
+
+function mswd_notify_beneficiary_decision(array $application, string $stage, string $decision, string $remarks = ''): bool
+{
+    $name = trim((string)$application['first_name'] . ' ' . (string)$application['last_name']);
+    $body = '<p style="margin:0 0 10px;color:#334155;font-size:14px;line-height:1.6">Your membership application for <strong>' . e((string)$application['category_name']) . '</strong> was marked <strong>' . e($decision) . '</strong> during ' . e($stage) . '.</p>';
+    if ($remarks !== '') $body .= '<p style="margin:0;color:#334155;font-size:14px;line-height:1.6"><strong>Remarks:</strong> ' . e($remarks) . '</p>';
+    return mswd_send_email((string)$application['email'], 'MSWD membership application update', mswd_email_template('Application update', 'Hello ' . $name . ', there is an update to your MSWD Mahayag application.', $body, 'Open Beneficiary Portal', mswd_absolute_url('?route=beneficiary-login')));
+}
