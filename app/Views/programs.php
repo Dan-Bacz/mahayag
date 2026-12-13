@@ -1,7 +1,7 @@
 <div class="programs-directory">
     <section class="programs-hero">
         <div class="programs-hero-copy"><span class="eyebrow">MSWD PROGRAMS &amp; SERVICES</span><h2>Official clientele categories</h2><p>Keep each MSWD category organized with its own services, assistance types, and documentary requirements.</p><div class="programs-hero-tags"><span>● Category-based access</span><span>● Approval-ready records</span></div></div>
-        <div class="programs-hero-mark"><strong><?=e(count($data['program_categories']))?></strong><span><?=($data['program_search']??'')!==''?'matching categories':'active categories'?></span></div>
+        <div class="programs-hero-mark" aria-label="<?=e(count($data['program_categories']))?> <?=($data['program_search']??'')!==''?'matching categories':'active categories'?>"><div class="programs-hero-ring"><strong data-count="<?=e(count($data['program_categories']))?>">0</strong><span><?=($data['program_search']??'')!==''?'matching categories':'active categories'?></span></div><i class="hero-spark spark-one"></i><i class="hero-spark spark-two"></i></div>
     </section>
     <section class="card-panel programs-table-panel">
         <div class="programs-table-heading"><div><span class="eyebrow">CATEGORY DIRECTORY</span><h3>Manage programs and services</h3><p>Select a category to configure services, requirements, and operational records.</p></div><span class="badge-soft success"><span class="status-pip"></span> Official catalog</span></div>
