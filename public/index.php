@@ -44,21 +44,24 @@ if($route==='login' && $_SERVER['REQUEST_METHOD']==='POST'){verify_csrf();$attem
 if($route==='logout'){if(auth_user())audit($pdo,'logout');session_destroy();redirect('?route=login');} if(!in_array($route,['login','register'],true)) require_auth();
 require $projectRoot.'/app/Workflows/objective-modules.php';
 if(in_array($route,['programs','program-manage','category-beneficiaries','category-cases','category-assistance','category-services'],true)){require $projectRoot.'/app/Workflows/programs.php';}
+if(in_array($route,['officer-category','officer-case-create','officer-assistance-create'],true)){require $projectRoot.'/app/Workflows/officer-category.php';}
 if (!has_role('Administrator') && in_array($route, ['beneficiaries','cases','assistance'], true)) {
     $scope = ' INNER JOIN officer_category_assignments oa ON oa.category_id=b.category_id AND oa.user_id=? AND oa.unassigned_at IS NULL ';
     $params = [auth_user()['id']];
+    $categoryFilter = (int)($_GET['category_id'] ?? 0);
     if ($route === 'beneficiaries') {
         $title = 'My Beneficiaries'; $q = trim($_GET['q'] ?? ''); $like = "%$q%";
-        $s = $pdo->prepare("SELECT b.*,c.name category_name FROM beneficiaries b $scope LEFT JOIN beneficiary_categories c ON c.id=b.category_id WHERE b.status<>'archived' AND (b.reference_no LIKE ? OR b.first_name LIKE ? OR b.last_name LIKE ? OR b.barangay LIKE ?) ORDER BY b.id DESC LIMIT 100");
-        $s->execute(array_merge($params, [$like,$like,$like,$like])); $data['rows'] = $s->fetchAll(); $action=['label'=>'Register beneficiary','href'=>'?route=beneficiary-create'];
+        $sql = "SELECT b.*,c.name category_name FROM beneficiaries b $scope LEFT JOIN beneficiary_categories c ON c.id=b.category_id WHERE b.status<>'archived' AND (b.reference_no LIKE ? OR b.first_name LIKE ? OR b.last_name LIKE ? OR b.barangay LIKE ?)";
+        $queryParams = array_merge($params, [$like,$like,$like,$like]); if ($categoryFilter > 0) { $sql .= ' AND b.category_id=?'; $queryParams[] = $categoryFilter; }
+        $s = $pdo->prepare($sql.' ORDER BY b.id DESC LIMIT 100'); $s->execute($queryParams); $data['rows'] = $s->fetchAll(); $action=['label'=>'Register beneficiary','href'=>'?route=beneficiary-create'.($categoryFilter>0?'&category_id='.$categoryFilter:'')];
     } elseif ($route === 'cases') {
         $title = 'My Case Management';
-        $s = $pdo->prepare("SELECT c.*,CONCAT(b.first_name,' ',b.last_name) beneficiary_name,p.name program_name FROM cases c JOIN beneficiaries b ON b.id=c.beneficiary_id $scope LEFT JOIN programs p ON p.id=c.program_id ORDER BY c.id DESC LIMIT 100");
-        $s->execute($params); $data['rows'] = $s->fetchAll(); $action=['label'=>'Create case','href'=>'?route=case-create'];
+        $sql = "SELECT c.*,CONCAT(b.first_name,' ',b.last_name) beneficiary_name,p.name program_name FROM cases c JOIN beneficiaries b ON b.id=c.beneficiary_id $scope LEFT JOIN programs p ON p.id=c.program_id"; if ($categoryFilter > 0) { $sql .= ' WHERE b.category_id=?'; $params[] = $categoryFilter; }
+        $s = $pdo->prepare($sql.' ORDER BY c.id DESC LIMIT 100'); $s->execute($params); $data['rows'] = $s->fetchAll(); $action=['label'=>'Create case','href'=>'?route=officer-case-create'.($categoryFilter>0?'&category_id='.$categoryFilter:'')];
     } else {
         $title = 'My Assistance Records';
-        $s = $pdo->prepare("SELECT a.*,CONCAT(b.first_name,' ',b.last_name) beneficiary_name,p.name program_name FROM assistance_records a JOIN beneficiaries b ON b.id=a.beneficiary_id $scope LEFT JOIN programs p ON p.id=a.program_id ORDER BY a.id DESC LIMIT 100");
-        $s->execute($params); $data['rows'] = $s->fetchAll();
+        $sql = "SELECT a.*,CONCAT(b.first_name,' ',b.last_name) beneficiary_name,p.name program_name FROM assistance_records a JOIN beneficiaries b ON b.id=a.beneficiary_id $scope LEFT JOIN programs p ON p.id=a.program_id"; if ($categoryFilter > 0) { $sql .= ' WHERE b.category_id=?'; $params[] = $categoryFilter; }
+        $s = $pdo->prepare($sql.' ORDER BY a.id DESC LIMIT 100'); $s->execute($params); $data['rows'] = $s->fetchAll();
     }
     include $projectRoot.'/app/Views/layout.php';
     include $projectRoot.'/app/Views/'.($route==='beneficiaries'?'beneficiaries':($route==='cases'?'cases':'assistance')).'.php';
