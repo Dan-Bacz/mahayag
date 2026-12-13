@@ -1,4 +1,4 @@
-<div class="mswd-login-page login-page" style="--login-background:url('https://www.mahayag.gov.ph/wp-content/uploads/2018/08/Demographic-Profile.jpg')">
+<div class="mswd-login-page login-page" style="--login-background:url('<?=e(asset_url('assets/images/mswd-assistance.png'))?>')">
     <script>document.addEventListener('DOMContentLoaded',()=>{const form=document.querySelector('.login-form');if(form)form.action='/?route=login';const register=[...document.querySelectorAll('.login-register-link a')].find(link=>link.textContent.includes('Register here'));if(register)register.href='/?route=register';});</script>
     <a class="login-back-home" href="/" aria-label="Back to MSWD Mahayag home">← <span>Back to website</span></a>
     <section class="login-branding" aria-label="MSWD Mahayag branding">
