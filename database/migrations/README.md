@@ -15,3 +15,7 @@ Before production execution:
 5. Verify row counts and foreign keys before enabling application routes.
 
 The migration does not drop tables, delete records, or modify the existing production database automatically. Rollback should be performed only from the verified backup after reviewing dependent records; do not blindly drop the new tables in production.
+
+## 005 beneficiary accounts
+
+`005_beneficiary_accounts.sql` adds beneficiary-owned login accounts and extends membership applications with the applicant account and assigned officer. Run it after the existing foundation migrations, including `004_assignment_removal_reason.sql`.
