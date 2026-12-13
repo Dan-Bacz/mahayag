@@ -65,8 +65,8 @@
             <div class="wizard-choice-card"><label>Membership category *<select class="form-select" name="category_id" required><option value="">Choose a category</option><?php foreach($data['categories'] as $category): ?><option value="<?=e($category['id'])?>" <?=((int)($draft['category_id']??0)===(int)$category['id'])?'selected':''?>><?=e($category['name'])?></option><?php endforeach; ?></select></label></div>
         </div>
         <div class="wizard-section">
-            <div class="wizard-section-heading"><span class="wizard-section-number">02</span><div><h5>Supporting document</h5><p>Upload a clear document that supports your selected category.</p></div></div>
-            <div class="wizard-choice-card"><label>Supporting document<input class="form-control" type="file" name="supporting_document" accept="application/pdf,image/jpeg,image/png" <?=empty($draft['supporting_document'])?'required':''?>><small class="text-muted">PDF, JPG, or PNG up to 5 MB. <?=empty($draft['supporting_document'])?'Required.':'A document is already attached; upload a replacement only if needed.'?></small></label><label class="mt-3">Document description<input class="form-control" name="document_description" value="<?=$value('document_description')?>" placeholder="Example: Barangay certificate, PWD ID, senior citizen ID"></label></div>
+            <div class="wizard-section-heading"><span class="wizard-section-number">02</span><div><h5>Valid government ID</h5><p>Upload one clear, valid ID for identity verification.</p></div></div>
+            <div class="wizard-choice-card"><label>Valid ID file *<input class="form-control" type="file" name="supporting_document" accept="application/pdf,image/jpeg,image/png" <?=empty($draft['supporting_document'])?'required':''?>><small class="text-muted">Accepted: PhilSys ID, driver's license, passport, UMID, senior citizen ID, PWD ID, or another valid government-issued ID. PDF, JPG, or PNG up to 5 MB.</small></label><label class="mt-3">ID type / description *<input class="form-control" name="document_description" value="<?=$value('document_description')?>" placeholder="Example: PhilSys ID, driver's license, passport" required></label></div>
         </div>
         <div class="form-actions"><a class="btn btn-light" href="?route=beneficiary-register&amp;step=1">&lt;- Back</a><button class="btn btn-primary">Continue to account creation -&gt;</button></div>
     </form>
@@ -79,7 +79,7 @@
                 <div class="col-md-6"><label>Password *<input class="form-control" type="password" name="password" minlength="8" autocomplete="new-password" required><small class="text-muted">Use at least 8 characters.</small></label></div>
                 <div class="col-md-6"><label>Confirm password *<input class="form-control" type="password" name="password_confirmation" minlength="8" autocomplete="new-password" required></label></div>
             </div>
-            <div class="account-security"><strong>Your information is protected</strong>Your personal information, family details, membership category, and supporting document will be sent only to the assigned MSWD officer for review.</div>
+            <div class="account-security"><strong>Your information is protected</strong>Your personal information, family details, membership category, and valid ID will be sent only to the assigned MSWD officer for review.</div>
         </div>
         <div class="form-actions"><a class="btn btn-light" href="?route=beneficiary-register&amp;step=2">&lt;- Back</a><button class="btn btn-primary">Create account and submit application</button></div>
     </form>

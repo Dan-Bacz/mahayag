@@ -22,7 +22,7 @@
             <div class="wide"><dt>Occupation details</dt><dd><?=e($review['occupation_details']?:'—')?></dd></div>
             <div class="wide"><dt>Address</dt><dd><?=e($review['address']?:'—')?></dd></div>
         </dl></div>
-        <div class="col-md-5"><h5>Supporting documents</h5><?php foreach($review['documents'] as $document): ?><a class="d-block mb-2" href="?route=document-view&amp;id=<?=e($document['id'])?>" target="_blank" rel="noopener"><?=e($document['original_name'])?> · View</a><?php endforeach; ?><?php if(!$review['documents']): ?><p class="text-muted">No documents uploaded.</p><?php endif; ?></div>
+        <div class="col-md-5"><h5>Valid ID</h5><?php foreach($review['documents'] as $document): ?><a class="d-block mb-2" href="?route=document-view&amp;id=<?=e($document['id'])?>" target="_blank" rel="noopener"><?=e($document['original_name'])?> · View</a><?php endforeach; ?><?php if(!$review['documents']): ?><p class="text-muted">No valid ID uploaded.</p><?php endif; ?></div>
     </div>
     <hr><form method="post" action="?route=beneficiary-applications" class="row g-3"><?=csrf_field()?><input type="hidden" name="request_id" value="<?=e($review['id'])?>"><div class="col-12"><label>Remarks<textarea class="form-control" name="remarks" rows="3" placeholder="Required for revision or rejection"></textarea></label></div><div class="col-12"><button class="btn btn-primary" name="decision" value="Approved">Approve membership</button> <button class="btn btn-light" name="decision" value="For Revision">Return for revision</button> <button class="btn btn-outline-danger" name="decision" value="Rejected">Reject</button></div></form>
 </div>
