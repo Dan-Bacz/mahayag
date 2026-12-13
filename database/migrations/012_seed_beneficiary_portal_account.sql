@@ -5,15 +5,24 @@ START TRANSACTION;
 SET @category_id = (SELECT id FROM beneficiary_categories WHERE name IN ('AICS', 'Assistance to Individuals in Crisis Situation (AICS)') ORDER BY id LIMIT 1);
 SET @dev_ref = 'BEN-DEV-AICS-001';
 
-INSERT INTO beneficiaries (
-    reference_no, first_name, last_name, place_of_birth, nationality,
-    sex, civil_status, contact_no, barangay, purok, address,
-    occupation, employment_status, category_id, registration_date, status, created_by
-) VALUES (
-    @dev_ref, 'Lanzaderasjezamae', 'Development Beneficiary', 'Mahayag, Zamboanga del Sur',
-    'Filipino', 'Prefer not to say', 'Single', '', 'Poblacion', '',
-    'Development testing account', 'Not specified', @category_id, CURRENT_DATE, 'active', NULL
-)
+INSERT INTO beneficiaries SET
+    reference_no = @dev_ref,
+    first_name = 'Lanzaderasjezamae',
+    last_name = 'Development Beneficiary',
+    place_of_birth = 'Mahayag, Zamboanga del Sur',
+    nationality = 'Filipino',
+    sex = 'Prefer not to say',
+    civil_status = 'Single',
+    contact_no = '',
+    barangay = 'Poblacion',
+    purok = '',
+    address = 'Mahayag, Zamboanga del Sur',
+    occupation = 'Development testing account',
+    employment_status = 'Not specified',
+    category_id = @category_id,
+    registration_date = CURRENT_DATE,
+    status = 'active',
+    created_by = NULL
 ON DUPLICATE KEY UPDATE
     id = LAST_INSERT_ID(id),
     category_id = VALUES(category_id),
