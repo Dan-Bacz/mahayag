@@ -7,6 +7,7 @@
     <title><?=e($title)?> · MSWD Mahayag</title>
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
     <link rel="stylesheet" href="<?=e(asset_url('assets/css/app.css'))?>">
+    <script defer src="<?=e(asset_url('assets/js/app.js'))?>"></script>
     <?php if($isBeneficiaryLogin): ?><link rel="stylesheet" href="<?=e(asset_url('assets/css/login.css'))?>"><?php endif; ?>
     <style>
         .beneficiary-auth-body{min-height:100vh;margin:0;background:linear-gradient(110deg,rgba(238,245,252,.96),rgba(238,245,252,.72)),url('<?=e(asset_url('assets/images/beneficiary-registration-background.png'))?>') center/cover fixed no-repeat;color:#163b65;font-family:Inter,system-ui,sans-serif}
