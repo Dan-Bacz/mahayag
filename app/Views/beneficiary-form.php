@@ -9,9 +9,12 @@
         <div class="col-md-4"><label>Mother's maiden name<input class="form-control" name="mother_name"></label></div>
         <div class="col-md-4"><label>Spouse's name <span class="text-muted">(if married)</span><input class="form-control" name="spouse_name"></label></div>
         <div class="col-md-3"><label>Date of birth<input type="date" class="form-control" name="date_of_birth"></label></div>
+        <div class="col-md-3"><label>Place of birth<input class="form-control" name="place_of_birth" maxlength="255"></label></div>
         <div class="col-md-3"><label>Sex<select class="form-select" name="sex"><option value="">Select</option><option>Female</option><option>Male</option><option>Prefer not to say</option></select></label></div>
         <div class="col-md-3"><label>Civil status<select class="form-select" name="civil_status"><option value="">Select</option><option>Single</option><option>Married</option><option>Widowed</option><option>Separated</option></select></label></div>
         <div class="col-md-3"><label>Contact number<input class="form-control" name="contact_no"></label></div>
+        <div class="col-md-3"><label>Nationality<input class="form-control" name="nationality" maxlength="80"></label></div>
+        <div class="col-md-3"><label>Religion<input class="form-control" name="religion" maxlength="120"></label></div>
         <div class="col-md-6"><label>MSWD category *<select class="form-select" name="category_id" required><option value="">Select official category</option><?php foreach($data['categories'] as $category): ?><option value="<?=e($category['id'])?>" <?=((int)($data['selected_category_id']??0)===(int)$category['id'])?'selected':''?>><?=e($category['name'])?></option><?php endforeach; ?></select></label></div>
         <div class="col-md-6"><label>Supporting document<input class="form-control" type="file" name="supporting_document" accept="application/pdf,image/jpeg,image/png"><small class="text-muted">Optional PDF, JPG, or PNG; maximum 5 MB.</small></label></div>
     </div>

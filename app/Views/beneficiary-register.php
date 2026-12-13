@@ -20,8 +20,11 @@
                 <div class="col-md-3"><label>Last name *<input class="form-control" name="last_name" value="<?=$value('last_name')?>" required></label></div>
                 <div class="col-md-3"><label>Suffix<input class="form-control" name="suffix" value="<?=$value('suffix')?>" placeholder="Jr., III"></label></div>
                 <div class="col-md-4"><label>Date of birth *<input type="date" class="form-control" name="date_of_birth" value="<?=$value('date_of_birth')?>" required></label></div>
+                <div class="col-md-4"><label>Place of birth *<input class="form-control" name="place_of_birth" value="<?=$value('place_of_birth')?>" maxlength="255" placeholder="Municipality, province or hospital" required></label></div>
                 <div class="col-md-4"><label>Sex *<select class="form-select" name="sex" required><option value="">Select sex</option><?php foreach(['Female','Male','Prefer not to say'] as $option): ?><option <?=$selected('sex',$option)?>><?=$option?></option><?php endforeach; ?></select></label></div>
                 <div class="col-md-4"><label>Civil status *<select class="form-select" name="civil_status" required><option value="">Select civil status</option><?php foreach(['Single','Married','Widowed','Separated'] as $option): ?><option <?=$selected('civil_status',$option)?>><?=$option?></option><?php endforeach; ?></select></label></div>
+                <div class="col-md-4"><label>Nationality<input class="form-control" name="nationality" value="<?=$value('nationality')?>" maxlength="80" placeholder="e.g., Filipino"></label></div>
+                <div class="col-md-4"><label>Religion<input class="form-control" name="religion" value="<?=$value('religion')?>" maxlength="120"></label></div>
             </div>
         </div>
         <div class="wizard-section">

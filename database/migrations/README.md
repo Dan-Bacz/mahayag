@@ -31,3 +31,7 @@ The migration does not drop tables, delete records, or modify the existing produ
 ## 008 expand beneficiary details
 
 `008_expand_beneficiary_details.sql` increases field capacity and adds employer/business, employment status, occupation details, and monthly income fields. Run it after `007_normalize_tuboran_barangay.sql`.
+
+## 009 beneficiary birth details
+
+`009_beneficiary_birth_details.sql` adds place of birth, nationality, and religion fields. Run it after `008_expand_beneficiary_details.sql`.

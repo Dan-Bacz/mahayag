@@ -5,6 +5,9 @@
     <div class="row g-4">
         <div class="col-md-7"><dl class="profile-details">
             <div><dt>Date of birth</dt><dd><?=e($review['date_of_birth']?:'—')?></dd></div>
+            <div><dt>Place of birth</dt><dd><?=e($review['place_of_birth']?:'—')?></dd></div>
+            <div><dt>Nationality</dt><dd><?=e($review['nationality']?:'—')?></dd></div>
+            <div><dt>Religion</dt><dd><?=e($review['religion']?:'—')?></dd></div>
             <div><dt>Sex</dt><dd><?=e($review['sex']?:'—')?></dd></div>
             <div><dt>Civil status</dt><dd><?=e($review['civil_status']?:'—')?></dd></div>
             <div><dt>Father's name</dt><dd><?=e($review['father_name']?:'—')?></dd></div>
