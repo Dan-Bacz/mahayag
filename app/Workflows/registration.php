@@ -44,7 +44,7 @@ if ($route === 'register') {
             $approval->execute([$userId]);
             $admins = $pdo->query("SELECT id FROM users WHERE role_id=(SELECT id FROM roles WHERE name='Administrator' LIMIT 1) AND status='active'")->fetchAll(PDO::FETCH_COLUMN);
             $notice = $pdo->prepare('INSERT INTO notifications(user_id,title,message) VALUES(?,?,?)');
-            foreach ($admins as $adminId) $notice->execute([(int)$adminId, 'New officer registration', 'A new officer registration is awaiting review.']);
+            foreach ($admins as $adminId) $notice->execute([(int)$adminId, 'New officer registration', $fullName.' ('.$email.') submitted an officer registration and is awaiting review.']);
             $pdo->commit();
             mswd_notify_admin_of_registration(['full_name'=>$fullName,'email'=>$email,'registration_date'=>date('Y-m-d H:i:s')]);
             $_SESSION['registration_success'] = 'Your registration has been submitted successfully. Please wait for the MSWD Administrator to verify and approve your account before signing in.';

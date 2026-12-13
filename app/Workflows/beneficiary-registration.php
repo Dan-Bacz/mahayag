@@ -90,7 +90,8 @@ if ($route === 'beneficiary-create') {
             $pdo->prepare("INSERT INTO beneficiary_registration_requests(beneficiary_id,category_id,submitted_by,status) VALUES(?,?,?,'Pending Approval')")->execute([$beneficiaryId,$categoryId,auth_user()['id']]);
             store_beneficiary_document($_FILES['supporting_document'] ?? [], $projectRoot, $pdo, $beneficiaryId, (int)auth_user()['id']);
             $admins = $pdo->query("SELECT id FROM users WHERE role_id=(SELECT id FROM roles WHERE name='Administrator' LIMIT 1) AND status='active'")->fetchAll(PDO::FETCH_COLUMN);
-            $notice = $pdo->prepare('INSERT INTO notifications(user_id,title,message) VALUES(?,?,?)'); foreach ($admins as $adminId) $notice->execute([(int)$adminId,'Beneficiary approval required','A beneficiary registration is awaiting review.']);
+            $categoryName = (string)$pdo->query('SELECT name FROM beneficiary_categories WHERE id='.(int)$categoryId.' LIMIT 1')->fetchColumn();
+            $notice = $pdo->prepare('INSERT INTO notifications(user_id,title,message) VALUES(?,?,?)'); foreach ($admins as $adminId) $notice->execute([(int)$adminId,'Beneficiary approval required',$first.' '.$last.' was submitted under '.$categoryName.' and is awaiting review.']);
             $pdo->commit(); audit($pdo,'beneficiary_registration_submitted',$ref); flash('success','Beneficiary registration submitted for Administrator approval.');
         } catch (Throwable $e) { if ($pdo->inTransaction()) $pdo->rollBack(); flash('danger',$e instanceof RuntimeException ? $e->getMessage() : 'Beneficiary registration could not be submitted.'); }
         redirect('?route=beneficiaries');
