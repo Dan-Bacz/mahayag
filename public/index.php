@@ -44,7 +44,7 @@ if($route==='login' && $_SERVER['REQUEST_METHOD']==='POST'){verify_csrf();$attem
 if($route==='logout'){if(auth_user())audit($pdo,'logout');session_destroy();redirect('?route=login');} if(!in_array($route,['login','register'],true)) require_auth();
 require $projectRoot.'/app/Workflows/objective-modules.php';
 if(in_array($route,['programs','program-manage','category-beneficiaries','category-cases','category-assistance','category-services'],true)){require $projectRoot.'/app/Workflows/programs.php';}
-if(in_array($route,['officer-category','officer-case-create','officer-assistance-create'],true)){require $projectRoot.'/app/Workflows/officer-category.php';}
+if(in_array($route,['officer-category','officer-case-create','officer-assistance-create','officer-services'],true)){require $projectRoot.'/app/Workflows/officer-category.php';}
 if (!has_role('Administrator') && in_array($route, ['beneficiaries','cases','assistance'], true)) {
     $scope = ' INNER JOIN officer_category_assignments oa ON oa.category_id=b.category_id AND oa.user_id=? AND oa.unassigned_at IS NULL ';
     $params = [auth_user()['id']];
@@ -57,11 +57,11 @@ if (!has_role('Administrator') && in_array($route, ['beneficiaries','cases','ass
     } elseif ($route === 'cases') {
         $title = 'My Case Management';
         $sql = "SELECT c.*,CONCAT(b.first_name,' ',b.last_name) beneficiary_name,p.name program_name FROM cases c JOIN beneficiaries b ON b.id=c.beneficiary_id $scope LEFT JOIN programs p ON p.id=c.program_id"; if ($categoryFilter > 0) { $sql .= ' WHERE b.category_id=?'; $params[] = $categoryFilter; }
-        $s = $pdo->prepare($sql.' ORDER BY c.id DESC LIMIT 100'); $s->execute($params); $data['rows'] = $s->fetchAll(); $action=['label'=>'Create case','href'=>'?route=officer-case-create'.($categoryFilter>0?'&category_id='.$categoryFilter:'')];
+        $s = $pdo->prepare($sql.' ORDER BY c.id DESC LIMIT 100'); $s->execute($params); $data['rows'] = $s->fetchAll(); $action=['label'=>'Add case','href'=>'?route=officer-case-create'.($categoryFilter>0?'&category_id='.$categoryFilter:'')];
     } else {
         $title = 'My Assistance Records';
         $sql = "SELECT a.*,CONCAT(b.first_name,' ',b.last_name) beneficiary_name,p.name program_name FROM assistance_records a JOIN beneficiaries b ON b.id=a.beneficiary_id $scope LEFT JOIN programs p ON p.id=a.program_id"; if ($categoryFilter > 0) { $sql .= ' WHERE b.category_id=?'; $params[] = $categoryFilter; }
-        $s = $pdo->prepare($sql.' ORDER BY a.id DESC LIMIT 100'); $s->execute($params); $data['rows'] = $s->fetchAll();
+        $s = $pdo->prepare($sql.' ORDER BY a.id DESC LIMIT 100'); $s->execute($params); $data['rows'] = $s->fetchAll(); $action=['label'=>'Add assistance or service','href'=>'?route=officer-assistance-create'.($categoryFilter>0?'&category_id='.$categoryFilter:'')];
     }
     include $projectRoot.'/app/Views/layout.php';
     include $projectRoot.'/app/Views/'.($route==='beneficiaries'?'beneficiaries':($route==='cases'?'cases':'assistance')).'.php';

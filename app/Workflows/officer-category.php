@@ -41,9 +41,15 @@ if (in_array($route, ['officer-case-create','officer-assistance-create'], true))
     include $projectRoot.'/app/Views/layout.php'; include $projectRoot.'/app/Views/'.($route === 'officer-case-create' ? 'officer-case-form' : 'officer-assistance-form').'.php'; include $projectRoot.'/app/Views/end.php'; exit;
 }
 
+if ($route === 'officer-services') {
+    $servicesQuery = $pdo->prepare("SELECT id,name,service_kind,status FROM category_service_types WHERE category_id=? AND status='active' ORDER BY name");
+    $servicesQuery->execute([$categoryId]);
+    $title = 'Services · '.$category['name'];
+    $data = ['category'=>$category,'services'=>$servicesQuery->fetchAll()];
+    include $projectRoot.'/app/Views/layout.php'; include $projectRoot.'/app/Views/officer-services.php'; include $projectRoot.'/app/Views/end.php'; exit;
+}
+
 $stats = $pdo->prepare("SELECT (SELECT COUNT(*) FROM beneficiaries WHERE category_id=? AND status='active') beneficiaries,(SELECT COUNT(*) FROM cases cs JOIN beneficiaries b ON b.id=cs.beneficiary_id WHERE b.category_id=? AND cs.status IN ('Registered','For Assessment','Assigned','Ongoing','For Follow-up')) cases,(SELECT COUNT(*) FROM assistance_records ar JOIN beneficiaries b ON b.id=ar.beneficiary_id WHERE b.category_id=? AND ar.status='recorded') assistance,(SELECT COUNT(*) FROM category_service_types WHERE category_id=? AND status='active') services");
 $stats->execute([$categoryId,$categoryId,$categoryId,$categoryId]);
-$caseQ=$pdo->prepare("SELECT cs.reference_no,cs.status,cs.date_received,CONCAT(b.first_name,' ',b.last_name) beneficiary_name FROM cases cs JOIN beneficiaries b ON b.id=cs.beneficiary_id WHERE b.category_id=? ORDER BY cs.id DESC LIMIT 5"); $caseQ->execute([$categoryId]);
-$assistQ=$pdo->prepare("SELECT ar.reference_no,ar.assistance_type,ar.date_provided,CONCAT(b.first_name,' ',b.last_name) beneficiary_name FROM assistance_records ar JOIN beneficiaries b ON b.id=ar.beneficiary_id WHERE b.category_id=? ORDER BY ar.id DESC LIMIT 5"); $assistQ->execute([$categoryId]);
-$title=$category['name']; $data=['category'=>$category,'stats'=>$stats->fetch()?:[],'recent_cases'=>$caseQ->fetchAll(),'recent_assistance'=>$assistQ->fetchAll()];
+$title=$category['name']; $data=['category'=>$category,'stats'=>$stats->fetch()?:[]];
 include $projectRoot.'/app/Views/layout.php'; include $projectRoot.'/app/Views/officer-category-dashboard.php'; include $projectRoot.'/app/Views/end.php'; exit;
