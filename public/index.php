@@ -38,8 +38,10 @@ if ($adminEntry) {
     // /admin is the explicit staff sign-in entry point, even if this browser
     // still has an existing staff session from the protected application.
     unset($_SESSION['user']);
+    $route = 'login';
+} else {
+    $route = $_GET['route'] ?? (auth_user()?'dashboard':'landing');
 }
-$route=$_GET['route'] ?? ($adminEntry?'login':(auth_user()?'dashboard':'landing'));
 $pdo=null; if($route!=='login' && $route!=='landing' || in_array($route,['register','beneficiary-register','beneficiary-login','beneficiary-apply','beneficiary-portal','beneficiary-account-logout','beneficiary-applications','beneficiary-application-review','officer-requests','category-assignments','notifications'],true) || $_SERVER['REQUEST_METHOD']==='POST') $pdo=require $projectRoot.'/config/database.php';
 if($route==='landing'){ $title='MSWD Mahayag'; include $projectRoot.'/app/Views/landing.php'; exit; }
 if(in_array($route,['register','officer-requests'],true)){require $projectRoot.'/app/Workflows/registration.php';}
