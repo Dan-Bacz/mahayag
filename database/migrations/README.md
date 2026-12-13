@@ -43,3 +43,7 @@ The migration does not drop tables, delete records, or modify the existing produ
 ## 011 beneficiary two-stage approval
 
 `011_beneficiary_two_stage_approval.sql` adds the explicit officer-first then Administrator-final approval states and separate reviewer timestamps, remarks, and reviewer IDs. Run it after `010_beneficiary_application_assistance.sql` before enabling the updated membership approval flow.
+
+## 012 development beneficiary portal account
+
+`012_seed_beneficiary_portal_account.sql` creates or updates the requested development beneficiary fixture, links it to AICS, and marks its membership as `Admin Approved`. Run it only in the intended development/production database for portal testing, and rotate the supplied password before real use.
