@@ -91,3 +91,7 @@ The migration does not drop tables, delete records, or modify the existing produ
 ## 025 development beneficiary category
 
 `025_change_lanzaderasjezamae_category.sql` moves the development beneficiary account `lanzaderasjezamae@gmail.com` and its linked registration and assistance records to `Children in Need of Special Protection`. It is scoped to that account and preserves all existing records. Run it after `024_aics_official_intake_forms.sql`.
+
+## 026 CNSP Counseling Assistance
+
+`026_cnsp_counseling_assistance_module.sql` adds the CNSP Counseling Assistance service catalog, configurable non-monetary requirements, confidential child intake, assessment, intervention plan, appointment, session, referral, follow-up, intake-form, completion, consent, and access-audit tables. Run it after `025_change_lanzaderasjezamae_category.sql`.

@@ -51,6 +51,7 @@ if(in_array($route,['beneficiaries','beneficiary-create','beneficiary-approvals'
 if($route==='beneficiary-assistance'){require $projectRoot.'/app/Workflows/beneficiary-assistance.php';}
 if(in_array($route,['beneficiary-register','beneficiary-login','beneficiary-apply','beneficiary-portal','beneficiary-membership','beneficiary-account-logout','beneficiary-applications','beneficiary-application-review','beneficiary-intake-form'],true)){require $projectRoot.'/app/Workflows/beneficiary-account.php';}
 if(in_array($route,['assistance-applications','assistance-application-review','assistance-approvals'],true)){require $projectRoot.'/app/Workflows/assistance-application.php';}
+if($route==='cnsp-counseling-requests'){require $projectRoot.'/app/Workflows/cnsp-counseling-queue.php';}
 if($route==='category-assignments'){require $projectRoot.'/app/Workflows/category-assignments.php';}
 if($route==='notifications'){require $projectRoot.'/app/Workflows/notifications.php';}
 if($route==='login' && $_SERVER['REQUEST_METHOD']==='POST'){require $projectRoot.'/app/Workflows/login.php';}

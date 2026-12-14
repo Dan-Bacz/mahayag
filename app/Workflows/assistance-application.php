@@ -43,6 +43,11 @@ function store_assistance_proofs(array $files, string $projectRoot, PDO $pdo, in
 }
 
 if ($route === 'assistance-application-review' && isset($_GET['id'])) {
+    $cnspApplication=assistance_application_record($pdo,(int)$_GET['id']);
+    if($cnspApplication&&$cnspApplication['service_name']==='Counseling Assistance'){require $projectRoot.'/app/Workflows/cnsp-counseling-review.php';exit;}
+}
+
+if ($route === 'assistance-application-review' && isset($_GET['id'])) {
     $medicalApplication=assistance_application_record($pdo,(int)$_GET['id']);
     if($medicalApplication&&$medicalApplication['service_name']==='Medical Assistance'){
         if(!aics_medical_authorized($pdo,$medicalApplication)){http_response_code(403);exit('You are not authorized to review this medical application.');}
