@@ -71,3 +71,5 @@ The migration does not drop tables, delete records, or modify the existing produ
 ## 018 AICS medical module
 
 `018_aics_medical_module.sql` adds the configurable medical-assistance types and document requirements, profile/patient/medical/financial fields, controlled medical statuses, assessments, status history, releases, and secure document verification metadata. Run it after `017_normalize_aics_service_catalog.sql`.
+
+`019_aics_funeral_assistance_module.sql` adds configurable Funeral Assistance types and document requirements, deceased/funeral/expense details, duplicate-review flags, funeral releases, and secure document linkage. Run it after `018_aics_medical_module.sql`.
