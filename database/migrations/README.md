@@ -143,3 +143,7 @@ The migration does not drop tables, delete records, or modify the existing produ
 ## 038 CICL/CAR Family Intervention
 
 `038_cicl_car_family_intervention.sql` adds the separate CICL/CAR Family Intervention non-monetary service, family participants, assessments, intervention plans, sessions, home visits, referrals, progress, evaluations, and aftercare records. Run it after `037_cicl_car_educational_reintegration.sql`.
+
+## 039 CICL/CAR Legal Referral
+
+`039_cicl_car_legal_referral.sql` adds the separate CICL/CAR Legal Referral non-monetary service, confidential legal intake, assessments, provider referral records, letters, appointments, tracking, follow-ups, and outcomes. Run it after `038_cicl_car_family_intervention.sql`.
