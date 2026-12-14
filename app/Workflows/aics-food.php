@@ -9,6 +9,7 @@ $profile = $profileQuery->fetch();
 if (!$profile) { flash('danger', 'Your beneficiary profile is unavailable.'); redirect('?route=beneficiary-portal'); }
 
 $types = $pdo->query("SELECT id,code,name,description FROM aics_food_assistance_types WHERE status='active' ORDER BY sort_order,name")->fetchAll();
+$barangays = $pdo->query("SELECT name FROM barangays WHERE status='active' ORDER BY name")->fetchAll(PDO::FETCH_COLUMN);
 $crisisCategories = $pdo->query("SELECT id,code,name FROM aics_food_crisis_categories WHERE status='active' ORDER BY sort_order,name")->fetchAll();
 $typeIds = array_map('intval', array_column($types, 'id'));
 $selectedTypeId = (int)($_GET['food_type_id'] ?? $_POST['food_type_id'] ?? ($typeIds[0] ?? 0));

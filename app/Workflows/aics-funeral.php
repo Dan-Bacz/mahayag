@@ -1,7 +1,7 @@
 <?php
 declare(strict_types=1);
 
-$draft=$_SESSION['aics_funeral_draft']??[];
+$draft=$_SESSION['aics_funeral_draft']??[];$barangays=$pdo->query("SELECT name FROM barangays WHERE status='active' ORDER BY name")->fetchAll(PDO::FETCH_COLUMN);
 $types=$pdo->query("SELECT id,code,name FROM aics_funeral_assistance_types WHERE status='active' ORDER BY sort_order,name")->fetchAll();
 $requirementsByType=[];
 foreach($types as $type){$q=$pdo->prepare("SELECT id,assistance_type_id,code,name,is_required,requirement_group,max_file_size_mb,issued_within_days FROM aics_funeral_document_requirements WHERE status='active' AND assistance_type_id=? ORDER BY is_required DESC,id");$q->execute([(int)$type['id']]);$requirementsByType[(int)$type['id']]=$q->fetchAll();}
