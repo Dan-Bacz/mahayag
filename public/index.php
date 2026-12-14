@@ -48,6 +48,7 @@ $pdo=null; if($route!=='login' && $route!=='landing' || in_array($route,['regist
 if($route==='landing'){ $title='MSWD Mahayag'; include $projectRoot.'/app/Views/landing.php'; exit; }
 if($route==='cnsp-educational-intake'){require $projectRoot.'/app/Workflows/cnsp-educational-intake.php';}
 if($route==='cnsp-family-intake'){require $projectRoot.'/app/Workflows/cnsp-family-intake.php';}
+if($route==='cnsp-medical-document'){require $projectRoot.'/app/Workflows/cnsp-medical-document.php';}
 if(in_array($route,['register','officer-requests'],true)){require $projectRoot.'/app/Workflows/registration.php';}
 if(in_array($route,['beneficiaries','beneficiary-create','beneficiary-approvals','beneficiary-status','beneficiary-view','beneficiary-review','document-view'],true)){require $projectRoot.'/app/Workflows/beneficiary-registration.php';}
 if($route==='beneficiary-assistance'){require $projectRoot.'/app/Workflows/beneficiary-assistance.php';}

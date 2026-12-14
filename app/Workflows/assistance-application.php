@@ -47,6 +47,7 @@ if ($route === 'assistance-application-review' && isset($_GET['id'])) {
     if($cnspApplication&&$cnspApplication['service_name']==='Counseling'){require $projectRoot.'/app/Workflows/cnsp-counseling-review.php';exit;}
     if($cnspApplication&&$cnspApplication['service_name']==='Educational Support'){require $projectRoot.'/app/Workflows/cnsp-educational-support-review.php';exit;}
     if($cnspApplication&&$cnspApplication['service_name']==='Family Intervention'){require $projectRoot.'/app/Workflows/cnsp-family-intervention-review.php';exit;}
+    if($cnspApplication&&$cnspApplication['service_name']==='Medical Referral'){require $projectRoot.'/app/Workflows/cnsp-medical-referral-review.php';exit;}
 }
 
 if ($route === 'assistance-application-review' && isset($_GET['id'])) {

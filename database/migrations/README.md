@@ -111,3 +111,7 @@ The migration does not drop tables, delete records, or modify the existing produ
 ## 030 CNSP Family Intervention
 
 `030_cnsp_family_intervention.sql` adds the CNSP Family Intervention social service, confidential family intake, guardians, assessments, intervention plans, sessions, home visits, referrals, follow-ups, and non-monetary status workflow. Run it after `029_cnsp_educational_support.sql`.
+
+## 031 CNSP Medical Referral
+
+`031_cnsp_medical_referral.sql` adds the CNSP Medical Referral health/social service, verified healthcare facilities, confidential referral assessment, referral letters, appointment tracking, outcomes, and follow-ups. It is separate from AICS Medical Assistance and contains no monetary fields. Run it after `030_cnsp_family_intervention.sql`.
