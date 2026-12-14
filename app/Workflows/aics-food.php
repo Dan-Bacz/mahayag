@@ -1,7 +1,7 @@
 <?php
 declare(strict_types=1);
 
-if (!auth_user()) redirect('?route=beneficiary-login');
+beneficiary_assistance_require_account();
 $account = beneficiary_assistance_account();
 $profileQuery = $pdo->prepare("SELECT b.*, c.name category_name, ba.email FROM beneficiaries b JOIN beneficiary_categories c ON c.id=b.category_id LEFT JOIN beneficiary_accounts ba ON ba.id=? WHERE b.id=? AND b.status='active' LIMIT 1");
 $profileQuery->execute([(int)$account['id'], (int)$account['beneficiary_id']]);
