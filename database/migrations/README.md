@@ -79,3 +79,7 @@ The migration does not drop tables, delete records, or modify the existing produ
 `021_aics_food_assistance_module.sql` adds the strictly non-monetary Food Assistance catalog, configurable crisis and document requirements, beneficiary applications, officer assessments, food inventory batches and transactions, food pack templates, allocations, schedules, and distribution records. Run it after `020_aics_cash_relief_module.sql`.
 
 `022_aics_material_assistance_module.sql` adds strictly non-monetary Material Assistance categories, non-food catalog items, crisis/document requirements, item-level beneficiary requests, officer assessments, material inventory batches, and allocation records. Run it after `021_aics_food_assistance_module.sql`.
+
+## 023 AICS Transportation Assistance
+
+`023_aics_transportation_assistance_module.sql` adds configurable monetary Transportation Assistance categories and documentary requirements, traveler/companion and travel-segment details, officer assessments, financial releases, controlled release statuses, and secure document linkage. Run it after `022_aics_material_assistance_module.sql`.
