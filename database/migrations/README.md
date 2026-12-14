@@ -63,3 +63,7 @@ The migration does not drop tables, delete records, or modify the existing produ
 ## 016 AICS medical assistance requirements 2026
 
 `016_aics_medical_assistance_requirements_2026.sql` adds medical-need metadata and conditional AICS medical proofs for hospital bills, medicines, laboratory procedures, implants, therapy, and requests of ₱10,000 or more. Run it after `015_aics_assistance_intake_requirements.sql`.
+
+## 017 AICS service catalog
+
+`017_normalize_aics_service_catalog.sql` ensures the AICS beneficiary portal offers Medical, Funeral, Transportation, Material, Food, and Cash Relief Assistance under the canonical AICS category. Run it after `016_aics_medical_assistance_requirements_2026.sql`.
