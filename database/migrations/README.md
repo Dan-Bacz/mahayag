@@ -59,3 +59,7 @@ The migration does not drop tables, delete records, or modify the existing produ
 ## 015 AICS assistance intake requirements
 
 `015_aics_assistance_intake_requirements.sql` adds the AICS general intake fields, secure assistance proof-document linkage, payment details, and category-specific documentary requirements. Run it after `014_normalize_aics_beneficiary_category.sql`.
+
+## 016 AICS medical assistance requirements 2026
+
+`016_aics_medical_assistance_requirements_2026.sql` adds medical-need metadata and conditional AICS medical proofs for hospital bills, medicines, laboratory procedures, implants, therapy, and requests of ₱10,000 or more. Run it after `015_aics_assistance_intake_requirements.sql`.
