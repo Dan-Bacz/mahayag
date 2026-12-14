@@ -103,3 +103,7 @@ The migration does not drop tables, delete records, or modify the existing produ
 ## 028 rename CNSP counseling service
 
 `028_rename_cnsp_counseling_service.sql` renames the active CNSP service card from `Counseling Assistance` to `Counseling` and keeps the inactive duplicate under a legacy label. Run it after `027_remove_cnsp_duplicate_counseling.sql`.
+
+## 029 CNSP Educational Support
+
+`029_cnsp_educational_support.sql` adds the CNSP Educational Support non-monetary service, configurable document requirements, child/education details, requested materials, officer assessment, release records, interventions, and follow-up tracking. Run it after `028_rename_cnsp_counseling_service.sql`.

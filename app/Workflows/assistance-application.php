@@ -45,6 +45,7 @@ function store_assistance_proofs(array $files, string $projectRoot, PDO $pdo, in
 if ($route === 'assistance-application-review' && isset($_GET['id'])) {
     $cnspApplication=assistance_application_record($pdo,(int)$_GET['id']);
     if($cnspApplication&&$cnspApplication['service_name']==='Counseling'){require $projectRoot.'/app/Workflows/cnsp-counseling-review.php';exit;}
+    if($cnspApplication&&$cnspApplication['service_name']==='Educational Support'){require $projectRoot.'/app/Workflows/cnsp-educational-support-review.php';exit;}
 }
 
 if ($route === 'assistance-application-review' && isset($_GET['id'])) {
