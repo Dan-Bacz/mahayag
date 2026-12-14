@@ -95,3 +95,7 @@ The migration does not drop tables, delete records, or modify the existing produ
 ## 026 CNSP Counseling Assistance
 
 `026_cnsp_counseling_assistance_module.sql` adds the CNSP Counseling Assistance service catalog, configurable non-monetary requirements, confidential child intake, assessment, intervention plan, appointment, session, referral, follow-up, intake-form, completion, consent, and access-audit tables. Run it after `025_change_lanzaderasjezamae_category.sql`.
+
+## 027 remove duplicate CNSP counseling card
+
+`027_remove_cnsp_duplicate_counseling.sql` deactivates the legacy `Counseling` card only for `Children in Need of Special Protection`, leaving `Counseling Assistance` as the single active service choice. Historical records are preserved. Run it after `026_cnsp_counseling_assistance_module.sql`.
