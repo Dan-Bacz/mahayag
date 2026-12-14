@@ -123,3 +123,7 @@ The migration does not drop tables, delete records, or modify the existing produ
 ## 033 CNSP Temporary Shelter
 
 `033_cnsp_temporary_shelter.sql` adds the CNSP Temporary Shelter non-monetary service, confidential shelter requests, verified facility/referral/admission records, care plans, stay monitoring, extensions, and discharge records. Run it after `032_cnsp_protective_services.sql`.
+
+## 034 Move development beneficiary to CICL/CAR
+
+`034_change_lanzaderasjezamae_to_cicl_car.sql` creates or reuses the official `CICL/CAR` category and moves only `lanzaderasjezamae@gmail.com`, its linked membership request, and linked assistance applications to that category. Run it after `033_cnsp_temporary_shelter.sql`.
