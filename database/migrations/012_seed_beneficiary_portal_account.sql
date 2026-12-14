@@ -2,7 +2,7 @@
 -- Run once in the production database after migrations 005 through 011.
 START TRANSACTION;
 
-SET @category_id = (SELECT id FROM beneficiary_categories WHERE name IN ('AICS', 'Assistance to Individuals in Crisis Situation (AICS)') ORDER BY id LIMIT 1);
+SET @category_id = (SELECT id FROM beneficiary_categories WHERE name = 'Assistance to Individuals in Crisis Situation (AICS)' LIMIT 1);
 SET @dev_ref = 'BEN-DEV-AICS-001';
 
 INSERT INTO beneficiaries SET

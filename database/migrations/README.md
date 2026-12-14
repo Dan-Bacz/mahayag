@@ -51,3 +51,7 @@ The migration does not drop tables, delete records, or modify the existing produ
 ## 013 beneficiary assistance workflow
 
 `013_beneficiary_assistance_workflow.sql` lets approved beneficiaries request active services under their category, then routes each request through assigned officer review and Administrator final approval. Run it after `012_seed_beneficiary_portal_account.sql`.
+
+## 014 normalize AICS beneficiary category
+
+`014_normalize_aics_beneficiary_category.sql` moves the development beneficiary and related workflow records to the official `Assistance to Individuals in Crisis Situation (AICS)` category, synchronizes active officer assignments, and deactivates the shortened legacy `AICS` duplicate. Run it after `013_beneficiary_assistance_workflow.sql`.
