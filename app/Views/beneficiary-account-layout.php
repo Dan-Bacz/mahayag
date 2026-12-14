@@ -47,7 +47,7 @@
     <header class="topbar">
         <button class="btn icon-btn" id="beneficiarySidebarToggle" type="button">☰</button>
         <div class="office-identity" aria-label="Municipal Social Welfare and Development Office"><span>Municipal Social Welfare And Development</span><small>Mahayag Zamboanga Del Sur</small></div>
-        <div class="topbar-user"><div class="avatar"><?=e(strtoupper(substr((string)(beneficiary_account()['email']??'B'),0,1)))?></div><div><strong>Beneficiary Portal</strong><small><?=e(beneficiary_account()['email']??'')?></small></div><a href="?route=beneficiary-account-logout" class="ms-3 text-muted">↪</a></div>
+        <?php $portalAccount=function_exists('beneficiary_account')?beneficiary_account():(function_exists('beneficiary_assistance_account')?beneficiary_assistance_account():null); ?><div class="topbar-user"><div class="avatar"><?=e(strtoupper(substr((string)($portalAccount['email']??'B'),0,1)))?></div><div><strong>Beneficiary Portal</strong><small><?=e($portalAccount['email']??'')?></small></div><a href="?route=beneficiary-account-logout" class="ms-3 text-muted">↪</a></div>
     </header>
     <div class="content beneficiary-exact-content"><div class="d-flex justify-content-between align-items-center mb-4"><div><div class="eyebrow">MUNICIPAL SOCIAL WELFARE &amp; DEVELOPMENT OFFICE</div><h1><?=e($title??'Beneficiary Portal')?></h1></div></div>
     <?php foreach(flashes() as [$type,$message]): ?><div class="alert alert-<?=$type?> alert-dismissible fade show"><?=e($message)?><button class="btn-close" data-bs-dismiss="alert"></button></div><?php endforeach; ?>
