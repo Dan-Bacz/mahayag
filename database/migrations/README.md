@@ -67,3 +67,7 @@ The migration does not drop tables, delete records, or modify the existing produ
 ## 017 AICS service catalog
 
 `017_normalize_aics_service_catalog.sql` ensures the AICS beneficiary portal offers Medical, Funeral, Transportation, Material, Food, and Cash Relief Assistance under the canonical AICS category. Run it after `016_aics_medical_assistance_requirements_2026.sql`.
+
+## 018 AICS medical module
+
+`018_aics_medical_module.sql` adds the configurable medical-assistance types and document requirements, profile/patient/medical/financial fields, controlled medical statuses, assessments, status history, releases, and secure document verification metadata. Run it after `017_normalize_aics_service_catalog.sql`.
