@@ -75,3 +75,5 @@ The migration does not drop tables, delete records, or modify the existing produ
 `019_aics_funeral_assistance_module.sql` adds configurable Funeral Assistance types and document requirements, deceased/funeral/expense details, duplicate-review flags, funeral releases, and secure document linkage. Run it after `018_aics_medical_module.sql`.
 
 `020_aics_cash_relief_module.sql` adds configurable Cash Relief crisis categories and alternative requirements, household/crisis/expense details, officer assessments, referrals, duplicate flags, releases, and secure document linkage. Run it after `019_aics_funeral_assistance_module.sql`.
+
+`021_aics_food_assistance_module.sql` adds the strictly non-monetary Food Assistance catalog, configurable crisis and document requirements, beneficiary applications, officer assessments, food inventory batches and transactions, food pack templates, allocations, schedules, and distribution records. Run it after `020_aics_cash_relief_module.sql`.
