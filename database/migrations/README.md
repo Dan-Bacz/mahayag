@@ -135,3 +135,7 @@ The migration does not drop tables, delete records, or modify the existing produ
 ## 036 CICL/CAR Counseling
 
 `036_cicl_car_counseling.sql` adds the separate CICL/CAR Counseling non-monetary service, confidential counseling applications, assessments, plans, appointments, sessions, restricted notes, evaluations, extensions, referrals, and aftercare records. Run it after `035_cicl_car_case_monitoring.sql`.
+
+## 037 CICL/CAR Educational Reintegration
+
+`037_cicl_car_educational_reintegration.sql` adds the separate CICL/CAR Educational Reintegration non-monetary service, educational intake, assessments, reintegration plans, school coordination, referrals, enrollment records, progress monitoring, evaluations, and aftercare records. Run it after `036_cicl_car_counseling.sql`.
