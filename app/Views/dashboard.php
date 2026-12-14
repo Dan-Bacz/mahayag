@@ -1,14 +1,15 @@
 <?php
-$aicsStats=[];$funeralStats=[];
+$aicsStats=[];$funeralStats=[];$cashStats=[];
 try{$aicsStats=$pdo->query("SELECT COUNT(*) total,COALESCE(SUM(requested_amount),0) requested,COALESCE(SUM(approved_amount),0) approved,COALESCE(SUM(CASE WHEN status='Released' THEN approved_amount ELSE 0 END),0) released,SUM(status IN ('Pending Review','Pending Officer Review','Under Review','Additional Requirements Needed','For Assessment','For Approval')) pending,SUM(status='Approved') approved_count FROM assistance_applications a JOIN category_service_types st ON st.id=a.service_type_id WHERE st.service_kind='aics_medical'")->fetch()?:[];}catch(Throwable $ignored){}
 try{$funeralStats=$pdo->query("SELECT COUNT(*) total,COALESCE(SUM(a.requested_amount),0) requested,COALESCE(SUM(a.approved_amount),0) approved,COALESCE(SUM(CASE WHEN a.status='Released' THEN a.approved_amount ELSE 0 END),0) released,SUM(a.status IN ('Pending Review','Pending Officer Review','Under Review','Additional Requirements Needed','For Assessment','For Approval')) pending,SUM(a.status='Approved') approved_count FROM assistance_applications a JOIN category_service_types st ON st.id=a.service_type_id WHERE st.name='Funeral Assistance'")->fetch()?:[];}catch(Throwable $ignored){}
+try{$cashStats=$pdo->query("SELECT COUNT(*) total,COALESCE(SUM(a.requested_amount),0) requested,COALESCE(SUM(a.approved_amount),0) approved,COALESCE(SUM(CASE WHEN a.status='Released' THEN a.approved_amount ELSE 0 END),0) released,SUM(a.status IN ('Pending Review','Pending Officer Review','Under Review','Additional Requirements Needed','For Assessment','For Approval')) pending,SUM(a.status='Approved') approved_count FROM assistance_applications a JOIN category_service_types st ON st.id=a.service_type_id WHERE st.name='Cash Relief Assistance'")->fetch()?:[];}catch(Throwable $ignored){}
 ?>
 <div class="stat-grid">
 <?php foreach($data['stats'] as $label=>$value): ?>
 <div class="stat-card"><div class="stat-icon">◉</div><div><span><?=e($label)?></span><strong data-count="<?=e($value)?>">0</strong></div></div>
 <?php endforeach; ?>
 </div>
-<?php foreach([['AICS Medical Assistance',$aicsStats],['AICS Funeral Assistance',$funeralStats]] as [$heading,$stats]): if(!empty($stats)): ?>
+<?php foreach([['AICS Medical Assistance',$aicsStats],['AICS Funeral Assistance',$funeralStats],['AICS Cash Relief Assistance',$cashStats]] as [$heading,$stats]): if(!empty($stats)): ?>
 <div class="card-panel mt-4"><div class="panel-heading"><div><h3><?=e($heading)?></h3><p>Live application totals from the assistance workflow</p></div><a href="?route=assistance-approvals" class="link-primary">Review queue →</a></div>
 <div class="stat-grid"><div class="stat-card"><div><span>Total applications</span><strong><?=e($stats['total']??0)?></strong></div></div><div class="stat-card"><div><span>Pending / in review</span><strong><?=e($stats['pending']??0)?></strong></div></div><div class="stat-card"><div><span>Approved</span><strong><?=e($stats['approved_count']??0)?></strong></div></div><div class="stat-card"><div><span>Released (PHP)</span><strong>₱<?=e(number_format((float)($stats['released']??0),2))?></strong></div></div></div></div>
 <?php endif; endforeach; ?>
