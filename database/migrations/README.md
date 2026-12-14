@@ -99,3 +99,7 @@ The migration does not drop tables, delete records, or modify the existing produ
 ## 027 remove duplicate CNSP counseling card
 
 `027_remove_cnsp_duplicate_counseling.sql` deactivates the legacy `Counseling` card only for `Children in Need of Special Protection`, leaving `Counseling Assistance` as the single active service choice. Historical records are preserved. Run it after `026_cnsp_counseling_assistance_module.sql`.
+
+## 028 rename CNSP counseling service
+
+`028_rename_cnsp_counseling_service.sql` renames the active CNSP service card from `Counseling Assistance` to `Counseling` and keeps the inactive duplicate under a legacy label. Run it after `027_remove_cnsp_duplicate_counseling.sql`.
