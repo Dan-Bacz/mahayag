@@ -95,6 +95,10 @@ if ($route === 'assistance-application-review' && isset($_GET['id'])) {
     $foodApplication=assistance_application_record($pdo,(int)$_GET['id']);
     if($foodApplication&&$foodApplication['service_name']==='Food Assistance'){require $projectRoot.'/app/Workflows/aics-food-review.php';exit;}
 }
+if ($route === 'assistance-application-review' && isset($_GET['id'])) {
+    $materialApplication=assistance_application_record($pdo,(int)$_GET['id']);
+    if($materialApplication&&$materialApplication['service_name']==='Material Assistance'){require $projectRoot.'/app/Workflows/aics-material-review.php';exit;}
+}
 
 if ($route === 'assistance-application-review') {
     $application=assistance_application_record($pdo,(int)($_GET['id']??0));if(!$application){http_response_code(404);exit('Assistance application not found.');}$allowed=has_role('Administrator');if(!$allowed){$q=$pdo->prepare("SELECT 1 FROM officer_category_assignments WHERE user_id=? AND category_id=? AND unassigned_at IS NULL");$q->execute([auth_user()['id'],$application['category_id']]);$allowed=(bool)$q->fetchColumn();}if(!$allowed){http_response_code(403);exit('You are not assigned to review this assistance application.');}$application['requirements']=assistance_requirements($pdo,(int)$application['service_type_id']);$d=$pdo->prepare('SELECT id,category,original_name,mime_type,file_size,created_at FROM documents WHERE assistance_application_id=? ORDER BY id');$d->execute([(int)$application['id']]);$application['documents']=$d->fetchAll();$title='Review Assistance Application';$data['assistance_application']=$application;include $projectRoot.'/app/Views/layout.php';include $projectRoot.'/app/Views/assistance-application-review.php';include $projectRoot.'/app/Views/end.php';exit;
