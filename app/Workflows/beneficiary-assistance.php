@@ -11,6 +11,16 @@ function beneficiary_assistance_require_account(): void
     if((string)$approval->fetchColumn()!=='Admin Approved'){unset($_SESSION['beneficiary_account']);flash('warning','Your beneficiary membership is still being reviewed.');redirect('?route=beneficiary-login');}
 }
 function beneficiary_assistance_requirements_for(PDO $pdo,int $serviceId): array { $q=$pdo->prepare("SELECT id,name,is_required FROM category_service_requirements WHERE service_type_id=? AND status='active' ORDER BY is_required DESC,name");$q->execute([$serviceId]);return $q->fetchAll(); }
+function ensure_beneficiary_aics_service_catalog(PDO $pdo, array &$profile): void
+{
+    if((string)($profile['category_name']??'')!=='AICS' && (string)($profile['category_name']??'')!=='Assistance to Individuals in Crisis Situation (AICS)')return;
+    $canonical=$pdo->query("SELECT id FROM beneficiary_categories WHERE name='Assistance to Individuals in Crisis Situation (AICS)' AND status='active' LIMIT 1")->fetchColumn();
+    if(!$canonical)return;
+    $canonical=(int)$canonical;
+    if((int)$profile['category_id']!==$canonical){$pdo->prepare('UPDATE beneficiaries SET category_id=? WHERE id=?')->execute([$canonical,(int)$profile['id']]);$profile['category_id']=$canonical;$profile['category_name']='Assistance to Individuals in Crisis Situation (AICS)';}
+    $services=[['Medical Assistance','monetary'],['Funeral Assistance','monetary'],['Transportation Assistance','monetary'],['Material Assistance','nonmonetary'],['Food Assistance','nonmonetary'],['Cash Relief Assistance','monetary']];
+    $insert=$pdo->prepare("INSERT IGNORE INTO category_service_types(category_id,name,service_kind,status) VALUES(?,?,?,'active')");foreach($services as [$name,$kind])$insert->execute([$canonical,$name,$kind]);
+}
 function store_beneficiary_assistance_files(array $files,string $projectRoot,PDO $pdo,int $beneficiaryId,int $applicationId): void
 {
     if(empty($files['name'])||!is_array($files['name']))return;$dir=$projectRoot.'/storage/documents';if(!is_dir($dir)&&!mkdir($dir,0700,true)&&!is_dir($dir))throw new RuntimeException('Private document storage is unavailable.');$allowed=['application/pdf'=>'pdf','image/jpeg'=>'jpg','image/png'=>'png'];
@@ -24,6 +34,7 @@ function beneficiary_uploaded_requirement_names(array $files,array $requirements
 if($route!=='beneficiary-assistance')return;
 beneficiary_assistance_require_account();$account=beneficiary_assistance_account();
 $profileQuery=$pdo->prepare("SELECT b.*,c.name category_name FROM beneficiaries b LEFT JOIN beneficiary_categories c ON c.id=b.category_id WHERE b.id=? AND b.status='active' LIMIT 1");$profileQuery->execute([(int)$account['beneficiary_id']]);$profile=$profileQuery->fetch();if(!$profile){flash('danger','Your beneficiary profile is unavailable.');redirect('?route=beneficiary-portal');}
+ensure_beneficiary_aics_service_catalog($pdo,$profile);
 $serviceQuery=$pdo->prepare("SELECT id,name,service_kind FROM category_service_types WHERE category_id=? AND status='active' ORDER BY name");$serviceQuery->execute([(int)$profile['category_id']]);$services=$serviceQuery->fetchAll();$selected=(int)($_GET['service_id']??$_POST['service_type_id']??0);$requirements=$selected?beneficiary_assistance_requirements_for($pdo,$selected):[];$selectedService=null;foreach($services as $s)if((int)$s['id']===$selected)$selectedService=$s;
 if($_SERVER['REQUEST_METHOD']==='POST'){
     verify_csrf();$serviceId=(int)($_POST['service_type_id']??0);$serviceCheck=$pdo->prepare("SELECT id,name,service_kind FROM category_service_types WHERE id=? AND category_id=? AND status='active' LIMIT 1");$serviceCheck->execute([$serviceId,(int)$profile['category_id']]);$service=$serviceCheck->fetch();$requirements=beneficiary_assistance_requirements_for($pdo,$serviceId);$names=beneficiary_uploaded_requirement_names($_FILES['proofs']??[],$requirements);$purpose=trim((string)($_POST['purpose']??''));$problem=trim((string)($_POST['problem_presented']??''));$needs=trim((string)($_POST['needs_assessment']??''));$priority=$_POST['priority']??'normal';$amount=trim((string)($_POST['requested_amount']??''));$payment=$_POST['payment_method']??'None';$consent=(int)($_POST['consent_given']??0);$medical=$service&&$service['name']==='Medical Assistance';$missing=[];foreach($requirements as $r)if((int)$r['is_required']&&!in_array($r['name'],$names,true))$missing[]=$r['name'];
