@@ -35,6 +35,35 @@ function beneficiary_assistance_requirements(PDO $pdo, int $serviceId): array { 
 
 if ($route === 'beneficiary-account-logout') { unset($_SESSION['beneficiary_account']); redirect('?route=beneficiary-login'); }
 
+if ($route === 'beneficiary-intake-form') {
+    require_beneficiary_account();
+    $formId=(int)($_GET['id']??0);$formReference=trim((string)($_GET['ref']??''));
+    $q=$pdo->prepare("SELECT f.*,a.reference_no,a.status,a.service_type_id,a.approved_amount,a.requested_amount,b.*,s.name service_name,s.service_kind,c.name category_name FROM aics_official_intake_forms f JOIN assistance_applications a ON a.id=f.application_id JOIN beneficiaries b ON b.id=a.beneficiary_id LEFT JOIN category_service_types s ON s.id=a.service_type_id LEFT JOIN beneficiary_categories c ON c.id=a.category_id WHERE (f.id=? OR f.application_id=? OR a.reference_no=?) AND a.beneficiary_account_id=? LIMIT 1");
+    $q->execute([$formId,$formId,$formReference,(int)beneficiary_account()['id']]);$form=$q->fetch();
+    if(!$form){
+        $approved=$pdo->prepare("SELECT a.*,b.*,s.name service_name,s.service_kind,c.name category_name FROM assistance_applications a JOIN beneficiaries b ON b.id=a.beneficiary_id LEFT JOIN category_service_types s ON s.id=a.service_type_id LEFT JOIN beneficiary_categories c ON c.id=a.category_id WHERE (a.id=? OR a.reference_no=?) AND a.beneficiary_account_id=? AND a.status IN ('Approved','For Release','Scheduled for Release','Released','Completed','Admin Approved') LIMIT 1");
+        $approved->execute([$formId,$formReference,(int)beneficiary_account()['id']]);$candidate=$approved->fetch();
+        if($candidate){
+            $formId=(int)$candidate['id'];
+            $documentsQuery=$pdo->prepare('SELECT original_name,verification_status,verified_at FROM documents WHERE assistance_application_id=? ORDER BY id');$documentsQuery->execute([$formId]);$documents=[];
+            foreach($documentsQuery->fetchAll() as $document)$documents[]=['name'=>$document['original_name'],'status'=>$document['verification_status']??'Pending','verified_at'=>$document['verified_at']];
+            $assessmentUserId=null;$assessmentRecommended=null;
+            $assessmentTables=['Medical Assistance'=>'aics_medical_assessments','Funeral Assistance'=>'aics_medical_assessments','Cash Relief Assistance'=>'aics_cash_relief_assessments','Transportation Assistance'=>'aics_transportation_assessments'];
+            if(isset($assessmentTables[$candidate['service_name']])){
+                $assessmentQuery=$pdo->prepare('SELECT assessed_by,recommended_amount FROM '.$assessmentTables[$candidate['service_name']].' WHERE application_id=? LIMIT 1');$assessmentQuery->execute([$formId]);$assessment=$assessmentQuery->fetch()?:[];$assessmentUserId=$assessment['assessed_by']??null;$assessmentRecommended=$assessment['recommended_amount']??null;
+            }
+            $assessedBy='Assigned MSWD Social Welfare Officer';if($assessmentUserId){$userQuery=$pdo->prepare('SELECT full_name FROM users WHERE id=?');$userQuery->execute([(int)$assessmentUserId]);$assessedBy=(string)($userQuery->fetchColumn()?:$assessedBy);}
+            $approvedBy='Authorized Administrator';if(!empty($candidate['reviewed_by'])){$userQuery=$pdo->prepare('SELECT full_name FROM users WHERE id=?');$userQuery->execute([(int)$candidate['reviewed_by']]);$approvedBy=(string)($userQuery->fetchColumn()?:$approvedBy);}
+            $snapshot=['details'=>['Purpose of assistance'=>$candidate['purpose']??'','Assessed needs'=>$candidate['needs_assessment']??'','Officer recommendation'=>$candidate['approval_reason']??''],'documents'=>$documents,'recommended_amount'=>$assessmentRecommended,'assessed_by'=>$assessedBy,'approved_by'=>$approvedBy];
+            $intakeReference='AICS-INTAKE-'.date('Y').'-'.strtoupper(bin2hex(random_bytes(4)));$token=bin2hex(random_bytes(32));
+            $pdo->prepare('INSERT INTO aics_official_intake_forms(application_id,intake_reference,verification_token,snapshot_json,generated_by) VALUES(?,?,?,?,NULL)')->execute([$formId,$intakeReference,$token,json_encode($snapshot,JSON_UNESCAPED_UNICODE|JSON_UNESCAPED_SLASHES)]);
+            $q->execute([$formId,$formId,(int)beneficiary_account()['id']]);$form=$q->fetch();
+        }
+    }
+    if(!$form||$form['revoked_at']||!in_array($form['status'],['Approved','For Release','Scheduled for Release','Released','Completed','Admin Approved'],true)){http_response_code(404);exit('This official intake form is not available.');}
+    $snapshot=json_decode((string)$form['snapshot_json'],true)?:[];$title='AICS Official Intake Form';include $projectRoot.'/app/Views/aics-official-intake-form.php';exit;
+}
+
 if ($route === 'beneficiary-register') {
     $step=max(1,min(3,(int)($_GET['step']??1))); $draft=beneficiary_registration_draft();
     $barangays=$pdo->query("SELECT name FROM barangays WHERE status='active' ORDER BY name")->fetchAll(PDO::FETCH_COLUMN);

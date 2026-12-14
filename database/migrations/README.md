@@ -83,3 +83,7 @@ The migration does not drop tables, delete records, or modify the existing produ
 ## 023 AICS Transportation Assistance
 
 `023_aics_transportation_assistance_module.sql` adds configurable monetary Transportation Assistance categories and documentary requirements, traveler/companion and travel-segment details, officer assessments, financial releases, controlled release statuses, and secure document linkage. Run it after `022_aics_material_assistance_module.sql`.
+
+## 024 AICS official intake forms
+
+`024_aics_official_intake_forms.sql` adds immutable approved-application intake-form references and snapshots used by the beneficiary's printable official AICS form. Run it after `023_aics_transportation_assistance_module.sql`.

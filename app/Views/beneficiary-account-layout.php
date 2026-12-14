@@ -68,3 +68,18 @@ document.addEventListener('DOMContentLoaded', function () {
     });
 });
 </script>
+<script>
+document.addEventListener('DOMContentLoaded', function () {
+    document.querySelectorAll('.beneficiary-application-row').forEach(function (row) {
+        if (!/Approved|For Release|Released|Completed/.test(row.textContent)) return;
+        var reference = row.querySelector('small')?.textContent.split('·')[0].trim();
+        if (!reference || row.querySelector('.official-intake-link')) return;
+        var link = document.createElement('a');
+        link.className = 'official-intake-link';
+        link.href = '?route=beneficiary-intake-form&ref=' + encodeURIComponent(reference);
+        link.textContent = 'View official intake form';
+        link.style.cssText = 'display:inline-block;margin-top:6px;color:#0754b8;font-size:11px;font-weight:800;';
+        row.querySelector('div')?.appendChild(link);
+    });
+});
+</script>
