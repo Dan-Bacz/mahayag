@@ -4,6 +4,7 @@ declare(strict_types=1);
 require_once $projectRoot . '/app/Services/EmailService.php';
 
 function beneficiary_assistance_account(): ?array { return $_SESSION['beneficiary_account'] ?? null; }
+function beneficiary_account(): ?array { return beneficiary_assistance_account(); }
 function beneficiary_assistance_require_account(): void
 {
     $account=beneficiary_assistance_account(); if(!$account) redirect('?route=beneficiary-login');
@@ -20,6 +21,7 @@ function ensure_beneficiary_aics_service_catalog(PDO $pdo, array &$profile): voi
     if((int)$profile['category_id']!==$canonical){$pdo->prepare('UPDATE beneficiaries SET category_id=? WHERE id=?')->execute([$canonical,(int)$profile['id']]);$profile['category_id']=$canonical;$profile['category_name']='Assistance to Individuals in Crisis Situation (AICS)';}
     $services=[['Medical Assistance','monetary'],['Funeral Assistance','monetary'],['Transportation Assistance','monetary'],['Material Assistance','nonmonetary'],['Food Assistance','nonmonetary'],['Cash Relief Assistance','monetary']];
     $insert=$pdo->prepare("INSERT IGNORE INTO category_service_types(category_id,name,service_kind,status) VALUES(?,?,?,'active')");foreach($services as [$name,$kind])$insert->execute([$canonical,$name,$kind]);
+    $pdo->prepare("UPDATE category_service_types SET status='inactive' WHERE category_id=? AND name NOT IN ('Medical Assistance','Funeral Assistance','Transportation Assistance','Material Assistance','Food Assistance','Cash Relief Assistance')")->execute([$canonical]);
 }
 function store_beneficiary_assistance_files(array $files,string $projectRoot,PDO $pdo,int $beneficiaryId,int $applicationId): void
 {

@@ -47,3 +47,9 @@ JOIN beneficiary_categories c ON c.id=s.category_id
 SET s.status='active'
 WHERE c.name='Assistance to Individuals in Crisis Situation (AICS)'
   AND s.name IN ('Medical Assistance','Funeral Assistance','Transportation Assistance','Material Assistance','Food Assistance','Cash Relief Assistance');
+
+UPDATE category_service_types s
+JOIN beneficiary_categories c ON c.id=s.category_id
+SET s.status='inactive'
+WHERE c.name='Assistance to Individuals in Crisis Situation (AICS)'
+  AND s.name NOT IN ('Medical Assistance','Funeral Assistance','Transportation Assistance','Material Assistance','Food Assistance','Cash Relief Assistance');
