@@ -107,3 +107,7 @@ The migration does not drop tables, delete records, or modify the existing produ
 ## 029 CNSP Educational Support
 
 `029_cnsp_educational_support.sql` adds the CNSP Educational Support non-monetary service, configurable document requirements, child/education details, requested materials, officer assessment, release records, interventions, and follow-up tracking. Run it after `028_rename_cnsp_counseling_service.sql`.
+
+## 030 CNSP Family Intervention
+
+`030_cnsp_family_intervention.sql` adds the CNSP Family Intervention social service, confidential family intake, guardians, assessments, intervention plans, sessions, home visits, referrals, follow-ups, and non-monetary status workflow. Run it after `029_cnsp_educational_support.sql`.

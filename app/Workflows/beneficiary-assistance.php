@@ -36,6 +36,7 @@ function ensure_beneficiary_cnsp_service_catalog(PDO $pdo, array $profile): void
         $q=$pdo->prepare("INSERT IGNORE INTO category_service_requirements(service_type_id,name,is_required,status) VALUES(?,?,0,'active')");
         foreach($requirements as $requirement)$q->execute([$serviceId,$requirement]);
     }
+    $insert->execute([$categoryId,'Family Intervention','nonmonetary']);
 }
 function store_beneficiary_assistance_files(array $files,string $projectRoot,PDO $pdo,int $beneficiaryId,int $applicationId): void
 {
@@ -61,6 +62,7 @@ if($selectedService&&$selectedService['name']==='Material Assistance'){require $
 if($selectedService&&$selectedService['name']==='Transportation Assistance'){require $projectRoot.'/app/Workflows/aics-transportation.php';exit;}
 if($selectedService&&$selectedService['name']==='Counseling'){require $projectRoot.'/app/Workflows/cnsp-counseling.php';exit;}
 if($selectedService&&$selectedService['name']==='Educational Support'){require $projectRoot.'/app/Workflows/cnsp-educational-support.php';exit;}
+if($selectedService&&$selectedService['name']==='Family Intervention'){require $projectRoot.'/app/Workflows/cnsp-family-intervention.php';exit;}
 if($_SERVER['REQUEST_METHOD']==='POST'){
     verify_csrf();$serviceId=(int)($_POST['service_type_id']??0);$serviceCheck=$pdo->prepare("SELECT id,name,service_kind FROM category_service_types WHERE id=? AND category_id=? AND status='active' LIMIT 1");$serviceCheck->execute([$serviceId,(int)$profile['category_id']]);$service=$serviceCheck->fetch();$requirements=beneficiary_assistance_requirements_for($pdo,$serviceId);$names=beneficiary_uploaded_requirement_names($_FILES['proofs']??[],$requirements);$purpose=trim((string)($_POST['purpose']??''));$problem=trim((string)($_POST['problem_presented']??''));$needs=trim((string)($_POST['needs_assessment']??''));$priority=$_POST['priority']??'normal';$amount=trim((string)($_POST['requested_amount']??''));$payment=$_POST['payment_method']??'None';$consent=(int)($_POST['consent_given']??0);$medical=$service&&$service['name']==='Medical Assistance';$missing=[];foreach($requirements as $r)if((int)$r['is_required']&&!in_array($r['name'],$names,true))$missing[]=$r['name'];
     $medicalNeed=trim((string)($_POST['medical_need_type']??''));$medicalDocType=trim((string)($_POST['medical_document_type']??''));$docDate=trim((string)($_POST['medical_document_date']??''));$doctor=trim((string)($_POST['doctor_name']??''));$license=trim((string)($_POST['doctor_license_no']??''));$medicalErrors=[];
