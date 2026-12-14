@@ -87,3 +87,7 @@ The migration does not drop tables, delete records, or modify the existing produ
 ## 024 AICS official intake forms
 
 `024_aics_official_intake_forms.sql` adds immutable approved-application intake-form references and snapshots used by the beneficiary's printable official AICS form. Run it after `023_aics_transportation_assistance_module.sql`.
+
+## 025 development beneficiary category
+
+`025_change_lanzaderasjezamae_category.sql` moves the development beneficiary account `lanzaderasjezamae@gmail.com` and its linked registration and assistance records to `Children in Need of Special Protection`. It is scoped to that account and preserves all existing records. Run it after `024_aics_official_intake_forms.sql`.
