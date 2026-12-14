@@ -49,6 +49,10 @@ function ensure_beneficiary_cicl_car_service_catalog(PDO $pdo, array $profile): 
     $serviceId=(int)$pdo->lastInsertId();
     if($serviceId===0){$q=$pdo->prepare('SELECT id FROM category_service_types WHERE category_id=? AND name=? LIMIT 1');$q->execute([(int)$profile['category_id'],'Case Monitoring']);$serviceId=(int)$q->fetchColumn();}
     if($serviceId>0){$q=$pdo->prepare("INSERT IGNORE INTO category_service_requirements(service_type_id,name,is_required,status) VALUES(?,?,0,'active')");foreach(['Child Birth Certificate','Parent or Guardian Valid ID','Proof of Guardianship','Barangay Referral Letter','School Referral Letter','School Attendance Certification','Certificate of Enrollment','Social Welfare Referral Letter','Existing Intervention Program Certification','Previous Monitoring Report','Authorized Agency Referral','Other Relevant Supporting Document'] as $name)$q->execute([$serviceId,$name]);}
+    $insert->execute([(int)$profile['category_id'],'Counseling','nonmonetary']);
+    $serviceId=(int)$pdo->lastInsertId();
+    if($serviceId===0){$q=$pdo->prepare('SELECT id FROM category_service_types WHERE category_id=? AND name=? LIMIT 1');$q->execute([(int)$profile['category_id'],'Counseling']);$serviceId=(int)$q->fetchColumn();}
+    if($serviceId>0){$q=$pdo->prepare("INSERT IGNORE INTO category_service_requirements(service_type_id,name,is_required,status) VALUES(?,?,0,'active')");foreach(['Child Birth Certificate','Parent or Guardian Valid ID','Proof of Guardianship','Barangay Referral Letter','School Referral Letter','Guidance Counselor Referral','Social Welfare Referral Letter','Existing Intervention Program Referral','Authorized Counseling Recommendation','Other Relevant Supporting Document'] as $name)$q->execute([$serviceId,$name]);}
 }
 function store_beneficiary_assistance_files(array $files,string $projectRoot,PDO $pdo,int $beneficiaryId,int $applicationId): void
 {
@@ -73,13 +77,14 @@ if($selectedService&&$selectedService['name']==='Cash Relief Assistance'){requir
 if($selectedService&&$selectedService['name']==='Food Assistance'){require $projectRoot.'/app/Workflows/aics-food.php';exit;}
 if($selectedService&&$selectedService['name']==='Material Assistance'){require $projectRoot.'/app/Workflows/aics-material.php';exit;}
 if($selectedService&&$selectedService['name']==='Transportation Assistance'){require $projectRoot.'/app/Workflows/aics-transportation.php';exit;}
-if($selectedService&&$selectedService['name']==='Counseling'){require $projectRoot.'/app/Workflows/cnsp-counseling.php';exit;}
+if($selectedService&&$selectedService['name']==='Counseling' && (string)($profile['category_name']??'')!=='CICL/CAR'){require $projectRoot.'/app/Workflows/cnsp-counseling.php';exit;}
 if($selectedService&&$selectedService['name']==='Educational Support'){require $projectRoot.'/app/Workflows/cnsp-educational-support.php';exit;}
 if($selectedService&&$selectedService['name']==='Family Intervention'){require $projectRoot.'/app/Workflows/cnsp-family-intervention.php';exit;}
 if($selectedService&&$selectedService['name']==='Medical Referral'){require $projectRoot.'/app/Workflows/cnsp-medical-referral.php';exit;}
 if($selectedService&&$selectedService['name']==='Protective Services'){require $projectRoot.'/app/Workflows/cnsp-protective-services.php';exit;}
 if($selectedService&&$selectedService['name']==='Temporary Shelter'){require $projectRoot.'/app/Workflows/cnsp-temporary-shelter.php';exit;}
 if($selectedService&&$selectedService['name']==='Case Monitoring'){require $projectRoot.'/app/Workflows/cicl-car-case-monitoring.php';exit;}
+if($selectedService&&$selectedService['name']==='Counseling' && (string)($profile['category_name']??'')==='CICL/CAR'){require $projectRoot.'/app/Workflows/cicl-car-counseling.php';exit;}
 if($_SERVER['REQUEST_METHOD']==='POST'){
     verify_csrf();$serviceId=(int)($_POST['service_type_id']??0);$serviceCheck=$pdo->prepare("SELECT id,name,service_kind FROM category_service_types WHERE id=? AND category_id=? AND status='active' LIMIT 1");$serviceCheck->execute([$serviceId,(int)$profile['category_id']]);$service=$serviceCheck->fetch();$requirements=beneficiary_assistance_requirements_for($pdo,$serviceId);$names=beneficiary_uploaded_requirement_names($_FILES['proofs']??[],$requirements);$purpose=trim((string)($_POST['purpose']??''));$problem=trim((string)($_POST['problem_presented']??''));$needs=trim((string)($_POST['needs_assessment']??''));$priority=$_POST['priority']??'normal';$amount=trim((string)($_POST['requested_amount']??''));$payment=$_POST['payment_method']??'None';$consent=(int)($_POST['consent_given']??0);$medical=$service&&$service['name']==='Medical Assistance';$missing=[];foreach($requirements as $r)if((int)$r['is_required']&&!in_array($r['name'],$names,true))$missing[]=$r['name'];
     $medicalNeed=trim((string)($_POST['medical_need_type']??''));$medicalDocType=trim((string)($_POST['medical_document_type']??''));$docDate=trim((string)($_POST['medical_document_date']??''));$doctor=trim((string)($_POST['doctor_name']??''));$license=trim((string)($_POST['doctor_license_no']??''));$medicalErrors=[];

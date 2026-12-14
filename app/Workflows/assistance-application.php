@@ -44,13 +44,14 @@ function store_assistance_proofs(array $files, string $projectRoot, PDO $pdo, in
 
 if ($route === 'assistance-application-review' && isset($_GET['id'])) {
     $cnspApplication=assistance_application_record($pdo,(int)$_GET['id']);
-    if($cnspApplication&&$cnspApplication['service_name']==='Counseling'){require $projectRoot.'/app/Workflows/cnsp-counseling-review.php';exit;}
+    if($cnspApplication&&$cnspApplication['service_name']==='Counseling' && $cnspApplication['category_name']!=='CICL/CAR'){require $projectRoot.'/app/Workflows/cnsp-counseling-review.php';exit;}
     if($cnspApplication&&$cnspApplication['service_name']==='Educational Support'){require $projectRoot.'/app/Workflows/cnsp-educational-support-review.php';exit;}
     if($cnspApplication&&$cnspApplication['service_name']==='Family Intervention'){require $projectRoot.'/app/Workflows/cnsp-family-intervention-review.php';exit;}
     if($cnspApplication&&$cnspApplication['service_name']==='Medical Referral'){require $projectRoot.'/app/Workflows/cnsp-medical-referral-review.php';exit;}
     if($cnspApplication&&$cnspApplication['service_name']==='Protective Services'){require $projectRoot.'/app/Workflows/cnsp-protective-services-review.php';exit;}
     if($cnspApplication&&$cnspApplication['service_name']==='Temporary Shelter'){require $projectRoot.'/app/Workflows/cnsp-temporary-shelter-review.php';exit;}
     if($cnspApplication&&$cnspApplication['service_name']==='Case Monitoring'){require $projectRoot.'/app/Workflows/cicl-car-case-monitoring-review.php';exit;}
+    if($cnspApplication&&$cnspApplication['service_name']==='Counseling' && $cnspApplication['category_name']==='CICL/CAR'){require $projectRoot.'/app/Workflows/cicl-car-counseling-review.php';exit;}
 }
 
 if ($route === 'assistance-application-review' && isset($_GET['id'])) {

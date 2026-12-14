@@ -131,3 +131,7 @@ The migration does not drop tables, delete records, or modify the existing produ
 ## 035 CICL/CAR Case Monitoring
 
 `035_cicl_car_case_monitoring.sql` adds the CICL/CAR Case Monitoring non-monetary service, confidential case records, assessments/classifications, monitoring plans and activities, appointments, referrals, evaluations, aftercare, and closure records. Run it after `034_change_lanzaderasjezamae_to_cicl_car.sql`.
+
+## 036 CICL/CAR Counseling
+
+`036_cicl_car_counseling.sql` adds the separate CICL/CAR Counseling non-monetary service, confidential counseling applications, assessments, plans, appointments, sessions, restricted notes, evaluations, extensions, referrals, and aftercare records. Run it after `035_cicl_car_case_monitoring.sql`.
