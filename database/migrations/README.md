@@ -119,3 +119,7 @@ The migration does not drop tables, delete records, or modify the existing produ
 ## 032 CNSP Protective Services
 
 `032_cnsp_protective_services.sql` adds the confidential CNSP Protective Services non-monetary service, optional reporting documents, protection assessments, intervention plans, interventions, referrals, monitoring, and closure records. Urgent reports may be submitted with limited information and are routed for confidential review. Run it after `031_cnsp_medical_referral.sql`.
+
+## 033 CNSP Temporary Shelter
+
+`033_cnsp_temporary_shelter.sql` adds the CNSP Temporary Shelter non-monetary service, confidential shelter requests, verified facility/referral/admission records, care plans, stay monitoring, extensions, and discharge records. Run it after `032_cnsp_protective_services.sql`.
