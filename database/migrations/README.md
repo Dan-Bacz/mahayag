@@ -127,3 +127,7 @@ The migration does not drop tables, delete records, or modify the existing produ
 ## 034 Move development beneficiary to CICL/CAR
 
 `034_change_lanzaderasjezamae_to_cicl_car.sql` creates or reuses the official `CICL/CAR` category and moves only `lanzaderasjezamae@gmail.com`, its linked membership request, and linked assistance applications to that category. Run it after `033_cnsp_temporary_shelter.sql`.
+
+## 035 CICL/CAR Case Monitoring
+
+`035_cicl_car_case_monitoring.sql` adds the CICL/CAR Case Monitoring non-monetary service, confidential case records, assessments/classifications, monitoring plans and activities, appointments, referrals, evaluations, aftercare, and closure records. Run it after `034_change_lanzaderasjezamae_to_cicl_car.sql`.

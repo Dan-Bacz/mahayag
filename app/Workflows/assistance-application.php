@@ -50,6 +50,7 @@ if ($route === 'assistance-application-review' && isset($_GET['id'])) {
     if($cnspApplication&&$cnspApplication['service_name']==='Medical Referral'){require $projectRoot.'/app/Workflows/cnsp-medical-referral-review.php';exit;}
     if($cnspApplication&&$cnspApplication['service_name']==='Protective Services'){require $projectRoot.'/app/Workflows/cnsp-protective-services-review.php';exit;}
     if($cnspApplication&&$cnspApplication['service_name']==='Temporary Shelter'){require $projectRoot.'/app/Workflows/cnsp-temporary-shelter-review.php';exit;}
+    if($cnspApplication&&$cnspApplication['service_name']==='Case Monitoring'){require $projectRoot.'/app/Workflows/cicl-car-case-monitoring-review.php';exit;}
 }
 
 if ($route === 'assistance-application-review' && isset($_GET['id'])) {
