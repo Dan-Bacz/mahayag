@@ -59,3 +59,12 @@
     <?php if(!$isBeneficiaryLogin && (($title ?? '') === 'Beneficiary Membership Application')): $orientationCompact=true; include $projectRoot.'/app/Views/beneficiary-orientation.php'; endif; ?>
     <?php foreach(flashes() as [$type,$message]): ?><div class="alert alert-<?=$type?>"><?=e($message)?></div><?php endforeach; ?>
 <?php endif; ?>
+<script>
+document.addEventListener('DOMContentLoaded', function () {
+    document.querySelectorAll('[name="requested_amount"]').forEach(function (field) {
+        field.required = false;
+        field.removeAttribute('required');
+        field.placeholder = field.placeholder || 'Leave blank if unsure';
+    });
+});
+</script>
