@@ -139,3 +139,7 @@ The migration does not drop tables, delete records, or modify the existing produ
 ## 037 CICL/CAR Educational Reintegration
 
 `037_cicl_car_educational_reintegration.sql` adds the separate CICL/CAR Educational Reintegration non-monetary service, educational intake, assessments, reintegration plans, school coordination, referrals, enrollment records, progress monitoring, evaluations, and aftercare records. Run it after `036_cicl_car_counseling.sql`.
+
+## 038 CICL/CAR Family Intervention
+
+`038_cicl_car_family_intervention.sql` adds the separate CICL/CAR Family Intervention non-monetary service, family participants, assessments, intervention plans, sessions, home visits, referrals, progress, evaluations, and aftercare records. Run it after `037_cicl_car_educational_reintegration.sql`.
