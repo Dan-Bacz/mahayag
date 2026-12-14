@@ -115,3 +115,7 @@ The migration does not drop tables, delete records, or modify the existing produ
 ## 031 CNSP Medical Referral
 
 `031_cnsp_medical_referral.sql` adds the CNSP Medical Referral health/social service, verified healthcare facilities, confidential referral assessment, referral letters, appointment tracking, outcomes, and follow-ups. It is separate from AICS Medical Assistance and contains no monetary fields. Run it after `030_cnsp_family_intervention.sql`.
+
+## 032 CNSP Protective Services
+
+`032_cnsp_protective_services.sql` adds the confidential CNSP Protective Services non-monetary service, optional reporting documents, protection assessments, intervention plans, interventions, referrals, monitoring, and closure records. Urgent reports may be submitted with limited information and are routed for confidential review. Run it after `031_cnsp_medical_referral.sql`.
