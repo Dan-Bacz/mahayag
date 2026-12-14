@@ -120,3 +120,18 @@ function mswd_notify_beneficiary_assistance_decision(array $application, string 
     if ($remarks !== '') $body .= '<p style="margin:0;color:#334155;font-size:14px;line-height:1.6"><strong>Remarks:</strong> ' . e($remarks) . '</p>';
     return mswd_send_email((string)$application['email'], 'MSWD assistance request update', mswd_email_template('Assistance request update', 'Hello ' . $name . ', your MSWD Mahayag service request has been updated.', $body, 'Open Beneficiary Portal', mswd_absolute_url('?route=beneficiary-login')));
 }
+
+function mswd_notify_beneficiary_assistance_officer_approved(array $application): bool
+{
+    $name = trim((string)$application['first_name'] . ' ' . (string)$application['last_name']);
+    $body = '<p style="margin:0 0 10px;color:#334155;font-size:14px;line-height:1.6">Your request for <strong>' . e((string)$application['service_name']) . '</strong> has been checked and endorsed by the assigned MSWD Officer.</p><p style="margin:0;color:#334155;font-size:14px;line-height:1.6">It is now under final Administrator review. We will notify you when the final decision is recorded.</p>';
+    return mswd_send_email((string)$application['email'], 'MSWD assistance request: under Administrator review', mswd_email_template('Officer review completed', 'Hello ' . $name . ', your assistance request has moved to the final review stage.', $body, 'Open Beneficiary Portal', mswd_absolute_url('?route=beneficiary-login')));
+}
+
+function mswd_notify_beneficiary_assistance_revision(array $application, string $remarks = ''): bool
+{
+    $name = trim((string)$application['first_name'] . ' ' . (string)$application['last_name']);
+    $body = '<p style="margin:0 0 10px;color:#334155;font-size:14px;line-height:1.6">Your request for <strong>' . e((string)$application['service_name']) . '</strong> needs additional documents or information before it can be endorsed.</p>';
+    if ($remarks !== '') $body .= '<p style="margin:0;color:#334155;font-size:14px;line-height:1.6"><strong>Officer notes:</strong> ' . e($remarks) . '</p>';
+    return mswd_send_email((string)$application['email'], 'Action needed: MSWD assistance request', mswd_email_template('Additional information needed', 'Hello ' . $name . ', your assigned MSWD officer returned your request for completion.', $body, 'Open Beneficiary Portal', mswd_absolute_url('?route=beneficiary-login')));
+}

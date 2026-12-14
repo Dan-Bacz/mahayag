@@ -1,4 +1,4 @@
-<?php $isBeneficiaryLogin = (($title ?? '') === 'Beneficiary Sign In'); $isBeneficiaryWorkspace = in_array(($title ?? ''), ['Beneficiary Portal','Request Assistance','Membership Profile'], true); ?>
+<?php $isBeneficiaryLogin = (($title ?? '') === 'Beneficiary Sign In'); $isBeneficiaryWorkspace = in_array(($title ?? ''), ['Beneficiary Portal','Apply Assistance','Membership Profile'], true); ?>
 <!doctype html>
 <html lang="en">
 <head>
@@ -35,7 +35,7 @@
         <span class="nav-section-label">OVERVIEW</span>
         <a class="nav-link <?=($route??'')==='beneficiary-portal'?'active':''?>" href="?route=beneficiary-portal"><span>⌂</span><span>Dashboard</span></a>
         <span class="nav-section-label">MY SERVICES</span>
-        <a class="nav-link <?=($route??'')==='beneficiary-assistance'?'active':''?>" href="?route=beneficiary-assistance"><span>＋</span><span>Request assistance</span></a>
+        <a class="nav-link <?=($route??'')==='beneficiary-assistance'?'active':''?>" href="?route=beneficiary-assistance"><span>＋</span><span>Apply Assistance</span></a>
         <a class="nav-link" href="?route=beneficiary-portal#beneficiary-services"><span>◈</span><span>Available services</span></a>
         <span class="nav-section-label">MY RECORDS</span>
         <a class="nav-link <?=($route??'')==='beneficiary-membership'?'active':''?>" href="?route=beneficiary-membership"><span>✓</span><span>Membership profile</span></a>

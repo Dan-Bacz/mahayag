@@ -44,12 +44,12 @@ if ($adminEntry) {
     $route = $_GET['route'] ?? (auth_user()?'dashboard':'landing');
 }
 if ($route === 'login' && auth_user() && $_SERVER['REQUEST_METHOD'] !== 'POST') redirect('?route=dashboard');
-$pdo=null; if($route!=='login' && $route!=='landing' || in_array($route,['register','beneficiary-register','beneficiary-login','beneficiary-apply','beneficiary-portal','beneficiary-membership','beneficiary-assistance','beneficiary-account-logout','beneficiary-applications','beneficiary-application-review','assistance-applications','assistance-approvals','officer-requests','category-assignments','notifications'],true) || $_SERVER['REQUEST_METHOD']==='POST') $pdo=require $projectRoot.'/config/database.php';
+$pdo=null; if($route!=='login' && $route!=='landing' || in_array($route,['register','beneficiary-register','beneficiary-login','beneficiary-apply','beneficiary-portal','beneficiary-membership','beneficiary-assistance','beneficiary-account-logout','beneficiary-applications','beneficiary-application-review','assistance-applications','assistance-application-review','assistance-approvals','officer-requests','category-assignments','notifications'],true) || $_SERVER['REQUEST_METHOD']==='POST') $pdo=require $projectRoot.'/config/database.php';
 if($route==='landing'){ $title='MSWD Mahayag'; include $projectRoot.'/app/Views/landing.php'; exit; }
 if(in_array($route,['register','officer-requests'],true)){require $projectRoot.'/app/Workflows/registration.php';}
 if(in_array($route,['beneficiaries','beneficiary-create','beneficiary-approvals','beneficiary-status','beneficiary-view','beneficiary-review','document-view'],true)){require $projectRoot.'/app/Workflows/beneficiary-registration.php';}
 if(in_array($route,['beneficiary-register','beneficiary-login','beneficiary-apply','beneficiary-portal','beneficiary-membership','beneficiary-assistance','beneficiary-account-logout','beneficiary-applications','beneficiary-application-review'],true)){require $projectRoot.'/app/Workflows/beneficiary-account.php';}
-if(in_array($route,['assistance-applications','assistance-approvals'],true)){require $projectRoot.'/app/Workflows/assistance-application.php';}
+if(in_array($route,['assistance-applications','assistance-application-review','assistance-approvals'],true)){require $projectRoot.'/app/Workflows/assistance-application.php';}
 if($route==='category-assignments'){require $projectRoot.'/app/Workflows/category-assignments.php';}
 if($route==='notifications'){require $projectRoot.'/app/Workflows/notifications.php';}
 if($route==='login' && $_SERVER['REQUEST_METHOD']==='POST'){require $projectRoot.'/app/Workflows/login.php';}

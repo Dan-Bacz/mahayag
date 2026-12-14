@@ -55,3 +55,7 @@ The migration does not drop tables, delete records, or modify the existing produ
 ## 014 normalize AICS beneficiary category
 
 `014_normalize_aics_beneficiary_category.sql` moves the development beneficiary and related workflow records to the official `Assistance to Individuals in Crisis Situation (AICS)` category, synchronizes active officer assignments, and deactivates the shortened legacy `AICS` duplicate. Run it after `013_beneficiary_assistance_workflow.sql`.
+
+## 015 AICS assistance intake requirements
+
+`015_aics_assistance_intake_requirements.sql` adds the AICS general intake fields, secure assistance proof-document linkage, payment details, and category-specific documentary requirements. Run it after `014_normalize_aics_beneficiary_category.sql`.
