@@ -155,3 +155,7 @@ The migration does not drop tables, delete records, or modify the existing produ
 ## 041 CICL/CAR Psychosocial Support
 
 `041_cicl_car_psychosocial_support.sql` adds the separate CICL/CAR Psychosocial Support social/developmental service, strengths and interests intake, psychosocial assessments, support plans, developmental activities, attendance, progress sessions, referrals, evaluations, and aftercare. It remains distinct from Counseling and Psychological Support and contains no monetary fields. Run it after `040_cicl_car_psychological_support.sql`.
+
+## 042 Move development beneficiary to Disaster-Affected Families/Individuals
+
+`042_change_lanzaderasjezamae_to_disaster_affected.sql` creates or reuses the exact `Disaster-Affected Families/Individuals` category and moves only `lanzaderasjezamae@gmail.com`, the linked registration request, and linked assistance applications. Run it after `041_cicl_car_psychosocial_support.sql`.
