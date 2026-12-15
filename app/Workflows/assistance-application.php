@@ -56,6 +56,7 @@ if ($route === 'assistance-application-review' && isset($_GET['id'])) {
     if($cnspApplication&&$cnspApplication['service_name']==='Family Intervention' && $cnspApplication['category_name']==='CICL/CAR'){require $projectRoot.'/app/Workflows/cicl-car-family-intervention-review.php';exit;}
     if($cnspApplication&&$cnspApplication['service_name']==='Legal Referral' && $cnspApplication['category_name']==='CICL/CAR'){require $projectRoot.'/app/Workflows/cicl-car-legal-referral-review.php';exit;}
     if($cnspApplication&&$cnspApplication['service_name']==='Psychological Support' && $cnspApplication['category_name']==='CICL/CAR'){require $projectRoot.'/app/Workflows/cicl-car-psychological-support-review.php';exit;}
+    if($cnspApplication&&$cnspApplication['service_name']==='Psychosocial Support' && $cnspApplication['category_name']==='CICL/CAR'){require $projectRoot.'/app/Workflows/cicl-car-psychosocial-support-review.php';exit;}
 }
 
 if ($route === 'assistance-application-review' && isset($_GET['id'])) {

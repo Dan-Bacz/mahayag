@@ -151,3 +151,7 @@ The migration does not drop tables, delete records, or modify the existing produ
 ## 040 CICL/CAR Psychological Support
 
 `040_cicl_car_psychological_support.sql` adds the separate CICL/CAR Psychological Support non-monetary service, confidential intake, psychosocial assessments, support plans, provider directory, appointments, administrative session records, separate professional notes, referrals, evaluations, and aftercare. Run it after `039_cicl_car_legal_referral.sql`.
+
+## 041 CICL/CAR Psychosocial Support
+
+`041_cicl_car_psychosocial_support.sql` adds the separate CICL/CAR Psychosocial Support social/developmental service, strengths and interests intake, psychosocial assessments, support plans, developmental activities, attendance, progress sessions, referrals, evaluations, and aftercare. It remains distinct from Counseling and Psychological Support and contains no monetary fields. Run it after `040_cicl_car_psychological_support.sql`.
