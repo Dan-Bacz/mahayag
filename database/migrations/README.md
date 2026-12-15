@@ -147,3 +147,7 @@ The migration does not drop tables, delete records, or modify the existing produ
 ## 039 CICL/CAR Legal Referral
 
 `039_cicl_car_legal_referral.sql` adds the separate CICL/CAR Legal Referral non-monetary service, confidential legal intake, assessments, provider referral records, letters, appointments, tracking, follow-ups, and outcomes. Run it after `038_cicl_car_family_intervention.sql`.
+
+## 040 CICL/CAR Psychological Support
+
+`040_cicl_car_psychological_support.sql` adds the separate CICL/CAR Psychological Support non-monetary service, confidential intake, psychosocial assessments, support plans, provider directory, appointments, administrative session records, separate professional notes, referrals, evaluations, and aftercare. Run it after `039_cicl_car_legal_referral.sql`.
