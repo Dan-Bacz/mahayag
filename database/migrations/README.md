@@ -159,3 +159,7 @@ The migration does not drop tables, delete records, or modify the existing produ
 ## 042 Move development beneficiary to Disaster-Affected Families/Individuals
 
 `042_change_lanzaderasjezamae_to_disaster_affected.sql` creates or reuses the exact `Disaster-Affected Families/Individuals` category and moves only `lanzaderasjezamae@gmail.com`, the linked registration request, and linked assistance applications. Run it after `041_cicl_car_psychosocial_support.sql`.
+
+## 043 Disaster Clothing and Hygiene Kit
+
+`043_disaster_clothing_hygiene_kit.sql` adds the strictly non-monetary Clothing and Hygiene Kit service, disaster incidents, household impact intake, clothing/hygiene item requests, officer assessment, inventory allocation, distribution, and acknowledgment records. Run it after `042_change_lanzaderasjezamae_to_disaster_affected.sql`.
