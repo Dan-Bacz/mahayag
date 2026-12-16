@@ -167,3 +167,7 @@ The migration does not drop tables, delete records, or modify the existing produ
 ## 044 Remove Clothing and Hygiene Kit service
 
 `044_remove_clothing_hygiene_kit_service.sql` keeps the functional singular Clothing and Hygiene Kit service active and deactivates only the duplicate legacy plural card, while preserving historical applications and review records. Run it after `043_disaster_clothing_hygiene_kit.sql`.
+
+## 045 Disaster Emergency Relief Assistance
+
+`045_disaster_emergency_relief_assistance.sql` adds the monetary Emergency Relief Assistance service under Disaster-Affected Families/Individuals, its disaster-specific extension record, and payroll, payout, and receipt tables. It reuses the existing configurable Cash Relief intake and officer/Administrator review flow. Run it after `044_remove_clothing_hygiene_kit_service.sql`.

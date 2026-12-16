@@ -1,7 +1,7 @@
 <?php
 declare(strict_types=1);
 $cashApplication=assistance_application_record($pdo,(int)($_GET['id']??0));
-if(!$cashApplication||$cashApplication['service_name']!=='Cash Relief Assistance'){http_response_code(404);exit('Cash Relief application not found.');}
+if(!$cashApplication||!in_array($cashApplication['service_name'],['Cash Relief Assistance','Emergency Relief Assistance'],true)){http_response_code(404);exit('Cash Relief application not found.');}
 if(!aics_medical_authorized($pdo,$cashApplication)){http_response_code(403);exit('You are not authorized to review this Cash Relief application.');}
 $isAdmin=has_role('Administrator');
 function aics_cash_change_status(PDO $pdo,array $application,string $next,?int $userId,?string $remarks=null): void{$pdo->prepare('UPDATE assistance_applications SET status=?,reviewed_by=?,reviewed_at=NOW(),approval_reason=? WHERE id=?')->execute([$next,$userId,$remarks?:null,(int)$application['id']]);$pdo->prepare('INSERT INTO assistance_application_history(application_id,old_status,new_status,changed_by,remarks) VALUES(?,?,?,?,?)')->execute([(int)$application['id'],$application['status'],$next,$userId,$remarks?:null]);audit($pdo,'aics_cash_relief_status_'.$next,$application['reference_no'],['remarks'=>$remarks]);}

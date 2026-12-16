@@ -106,7 +106,7 @@ if ($route === 'assistance-application-review' && isset($_GET['id'])) {
 
 if ($route === 'assistance-application-review' && isset($_GET['id'])) {
     $cashApplication=assistance_application_record($pdo,(int)$_GET['id']);
-    if($cashApplication&&$cashApplication['service_name']==='Cash Relief Assistance'){require $projectRoot.'/app/Workflows/aics-cash-relief-review.php';exit;}
+    if($cashApplication&&in_array($cashApplication['service_name'],['Cash Relief Assistance','Emergency Relief Assistance'],true)){require $projectRoot.'/app/Workflows/aics-cash-relief-review.php';exit;}
 }
 
 if ($route === 'assistance-application-review' && isset($_GET['id'])) {
