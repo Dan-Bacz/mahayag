@@ -1,4 +1,6 @@
 -- Disaster-Affected Families/Individuals Clothing and Hygiene Kit, non-monetary.
+-- Keep this migration safe to run independently when the category migration was skipped.
+INSERT IGNORE INTO beneficiary_categories(name,status) VALUES ('Disaster-Affected Families/Individuals','active');
 INSERT IGNORE INTO category_service_types(category_id,name,service_kind,status) SELECT id,'Clothing and Hygiene Kit','nonmonetary','active' FROM beneficiary_categories WHERE name='Disaster-Affected Families/Individuals' AND status='active';
 SET @ch_service_id=(SELECT s.id FROM category_service_types s JOIN beneficiary_categories c ON c.id=s.category_id WHERE c.name='Disaster-Affected Families/Individuals' AND s.name='Clothing and Hygiene Kit' LIMIT 1);
 INSERT IGNORE INTO category_service_requirements(service_type_id,name,is_required,status) SELECT @ch_service_id,r.name,0,'active' FROM (SELECT 'Valid Identification Document' name UNION ALL SELECT 'Barangay or Disaster Certification' UNION ALL SELECT 'Certificate of Indigency' UNION ALL SELECT 'Authorization Letter, if applicable' UNION ALL SELECT 'Other Disaster Supporting Document') r WHERE @ch_service_id IS NOT NULL;

@@ -163,3 +163,7 @@ The migration does not drop tables, delete records, or modify the existing produ
 ## 043 Disaster Clothing and Hygiene Kit
 
 `043_disaster_clothing_hygiene_kit.sql` adds the strictly non-monetary Clothing and Hygiene Kit service, disaster incidents, household impact intake, clothing/hygiene item requests, officer assessment, inventory allocation, distribution, and acknowledgment records. Run it after `042_change_lanzaderasjezamae_to_disaster_affected.sql`.
+
+## 044 Remove Clothing and Hygiene Kit service
+
+`044_remove_clothing_hygiene_kit_service.sql` keeps the functional singular Clothing and Hygiene Kit service active and deactivates only the duplicate legacy plural card, while preserving historical applications and review records. Run it after `043_disaster_clothing_hygiene_kit.sql`.
