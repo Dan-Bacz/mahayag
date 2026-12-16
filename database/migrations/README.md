@@ -171,3 +171,8 @@ The migration does not drop tables, delete records, or modify the existing produ
 ## 045 Disaster Emergency Relief Assistance
 
 `045_disaster_emergency_relief_assistance.sql` adds the monetary Emergency Relief Assistance service under Disaster-Affected Families/Individuals, its disaster-specific extension record, and payroll, payout, and receipt tables. It reuses the existing configurable Cash Relief intake and officer/Administrator review flow. Run it after `044_remove_clothing_hygiene_kit_service.sql`.
+
+## 046 Disaster Food Packs Assistance
+
+`046_disaster_food_packs_assistance.sql` repairs/activates the existing Disaster Food Packs catalog entry and adds its idempotent documentary requirements; routes it through the existing non-monetary AICS Food workflow. Run it after `045_disaster_emergency_relief_assistance.sql`.
+- `046_disaster_food_packs_assistance.sql` — repairs/activates the existing Disaster Food Packs catalog entry and adds its idempotent documentary requirements; routes it through the existing non-monetary AICS Food workflow.

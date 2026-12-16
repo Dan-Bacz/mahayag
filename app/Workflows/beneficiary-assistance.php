@@ -96,6 +96,7 @@ if($selectedService&&$selectedService['name']==='Funeral Assistance'){require $p
 if($selectedService&&$selectedService['name']==='Cash Relief Assistance'){require $projectRoot.'/app/Workflows/aics-cash-relief.php';exit;}
 if($selectedService&&$selectedService['name']==='Emergency Relief Assistance' && (string)($profile['category_name']??'')==='Disaster-Affected Families/Individuals'){require $projectRoot.'/app/Workflows/aics-cash-relief.php';exit;}
 if($selectedService&&$selectedService['name']==='Food Assistance'){require $projectRoot.'/app/Workflows/aics-food.php';exit;}
+if($selectedService&&$selectedService['name']==='Food Packs' && (string)($profile['category_name']??'')==='Disaster-Affected Families/Individuals'){require $projectRoot.'/app/Workflows/aics-food.php';exit;}
 if($selectedService&&$selectedService['name']==='Material Assistance'){require $projectRoot.'/app/Workflows/aics-material.php';exit;}
 if($selectedService&&$selectedService['name']==='Transportation Assistance'){require $projectRoot.'/app/Workflows/aics-transportation.php';exit;}
 if($selectedService&&$selectedService['name']==='Counseling' && (string)($profile['category_name']??'')!=='CICL/CAR'){require $projectRoot.'/app/Workflows/cnsp-counseling.php';exit;}

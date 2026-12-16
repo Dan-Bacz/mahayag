@@ -111,7 +111,7 @@ if ($route === 'assistance-application-review' && isset($_GET['id'])) {
 
 if ($route === 'assistance-application-review' && isset($_GET['id'])) {
     $foodApplication=assistance_application_record($pdo,(int)$_GET['id']);
-    if($foodApplication&&$foodApplication['service_name']==='Food Assistance'){require $projectRoot.'/app/Workflows/aics-food-review.php';exit;}
+    if($foodApplication&&in_array($foodApplication['service_name'],['Food Assistance','Food Packs'],true)){require $projectRoot.'/app/Workflows/aics-food-review.php';exit;}
 }
 if ($route === 'assistance-application-review' && isset($_GET['id'])) {
     $materialApplication=assistance_application_record($pdo,(int)$_GET['id']);
