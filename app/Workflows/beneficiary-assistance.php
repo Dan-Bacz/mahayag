@@ -90,7 +90,7 @@ ensure_beneficiary_aics_service_catalog($pdo,$profile);
 ensure_beneficiary_cnsp_service_catalog($pdo,$profile);
 ensure_beneficiary_cicl_car_service_catalog($pdo,$profile);
 ensure_beneficiary_disaster_service_catalog($pdo,$profile);
-$serviceQuery=$pdo->prepare("SELECT id,name,service_kind FROM category_service_types WHERE category_id=? AND status='active' ORDER BY name");$serviceQuery->execute([(int)$profile['category_id']]);$services=$serviceQuery->fetchAll();$selected=(int)($_GET['service_id']??$_POST['service_type_id']??0);$requirements=$selected?beneficiary_assistance_requirements_for($pdo,$selected):[];$selectedService=null;foreach($services as $s)if((int)$s['id']===$selected)$selectedService=$s;
+$serviceQuery=$pdo->prepare("SELECT id,name,service_kind FROM category_service_types WHERE category_id=? AND status='active' ORDER BY name");$serviceQuery->execute([(int)$profile['category_id']]);$services=$serviceQuery->fetchAll();$selected=(int)($_POST['service_type_id']??$_GET['service_id']??0);$requirements=$selected?beneficiary_assistance_requirements_for($pdo,$selected):[];$selectedService=null;foreach($services as $s)if((int)$s['id']===$selected)$selectedService=$s;if(!$selectedService){$selected=0;$requirements=[];}
 if($selectedService&&$selectedService['name']==='Medical Assistance'){require $projectRoot.'/app/Workflows/aics-medical.php';exit;}
 if($selectedService&&$selectedService['name']==='Funeral Assistance'){require $projectRoot.'/app/Workflows/aics-funeral.php';exit;}
 if($selectedService&&$selectedService['name']==='Cash Relief Assistance'){require $projectRoot.'/app/Workflows/aics-cash-relief.php';exit;}
