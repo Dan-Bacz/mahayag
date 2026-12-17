@@ -176,3 +176,7 @@ The migration does not drop tables, delete records, or modify the existing produ
 
 `046_disaster_food_packs_assistance.sql` repairs/activates the existing Disaster Food Packs catalog entry and adds its idempotent documentary requirements; routes it through the existing non-monetary AICS Food workflow. Run it after `045_disaster_emergency_relief_assistance.sql`.
 - `046_disaster_food_packs_assistance.sql` — repairs/activates the existing Disaster Food Packs catalog entry and adds its idempotent documentary requirements; routes it through the existing non-monetary AICS Food workflow.
+
+## 048 Senior Citizens category for the development beneficiary
+
+Run `048_change_lanzaderasjezamae_to_senior_citizens.sql` after `047_disaster_shelter.sql`. Following migration 042, it updates the category for `lanzaderasjezamae@gmail.com`, its linked registration requests and all linked assistance applications, including historical applications.

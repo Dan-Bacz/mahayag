@@ -1,3 +1,4 @@
+<p><a class="btn btn-primary" href="?route=assistance-applications&amp;devices=1">Assistive Devices · queue and inventory</a></p>
 <details class="card-panel"><summary>Walk-in Shelter Assistance</summary>
 <form method="get"><input type="hidden" name="route" value="assistance-applications">
 <label>Registered disaster beneficiary reference <input name="walkin" required></label>

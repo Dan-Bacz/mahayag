@@ -39,6 +39,7 @@ if ($route === 'beneficiary-status') {
 if ($route === 'document-view') {
     $documentId = (int)($_GET['id'] ?? 0);
     $s = $pdo->prepare('SELECT d.*,b.category_id FROM documents d LEFT JOIN beneficiaries b ON b.id=d.beneficiary_id WHERE d.id=? LIMIT 1'); $s->execute([$documentId]); $document=$s->fetch();
+    if (str_starts_with((string)($document['stored_name']??''),'device_')) {http_response_code(403);exit('Use the restricted device review page.');}
     if (!$document) { http_response_code(404); exit('Document not found.'); }
     if (!has_role('Administrator')) { $auth=$pdo->prepare('SELECT 1 FROM officer_category_assignments WHERE user_id=? AND category_id=? AND unassigned_at IS NULL'); $auth->execute([auth_user()['id'],(int)$document['category_id']]); if (!$auth->fetchColumn()) { http_response_code(403); exit('Not authorized.'); } }
     if (!empty($document['assistance_application_id']) && !has_role('Administrator')) {

@@ -66,6 +66,7 @@ try {
         $module['rows'] = $pdo->query("SELECT c.name category_name,(SELECT COUNT(*) FROM beneficiaries b WHERE b.category_id=c.id AND b.status='active') beneficiary_count,(SELECT COALESCE(SUM(ar.amount),0) FROM assistance_records ar JOIN beneficiaries b3 ON b3.id=ar.beneficiary_id WHERE b3.category_id=c.id AND ar.status='recorded') assistance_total,(SELECT COUNT(*) FROM category_service_types st WHERE st.category_id=c.id AND st.status='active') service_count FROM beneficiary_categories c ORDER BY c.name")->fetchAll();
         $module['links'] = [['label'=>'Export PDF','href'=>'?route='.$route.'&export=pdf'],['label'=>'Export Excel','href'=>'?route='.$route.'&export=xlsx'],['label'=>'View beneficiaries','href'=>'?route=beneficiaries'],['label'=>'View assistance records','href'=>'?route=assistance']];
         if($route==='accomplishment-reports'){
+            $module['links'][]=['label'=>'Senior Citizens · Assistive Devices','href'=>'?route=assistance-applications&devices=1&report=1'];
             $module['links'][]=['label'=>'Shelter Assistance','href'=>'?route=accomplishment-reports&shelter=1'];
             if(isset($_GET['shelter'])) require __DIR__.'/shelter-report.php';
         }

@@ -1,0 +1,816 @@
+{
+  "minimumAge": 60,
+  "followUpDays": 30,
+  "maximumUnits": 10,
+  "professionals": [],
+  "inventory": [],
+  "distribution": [],
+  "catalog": {
+    "Wheelchair": [
+      "Standard Wheelchair",
+      "Lightweight Wheelchair",
+      "Transport Wheelchair"
+    ],
+    "Walking": [
+      "Walking Cane",
+      "Quad Cane",
+      "Axillary Crutches",
+      "Forearm Crutches",
+      "Standard Walker",
+      "Wheeled Walker",
+      "Rollator Walker",
+      "Other Mobility Assistance Device"
+    ],
+    "Bathroom": [
+      "Commode Chair",
+      "Shower Chair",
+      "Bath Bench",
+      "Raised Toilet Seat",
+      "Grab Bar Assistance",
+      "Transfer Board",
+      "Reacher or Grabbing Aid",
+      "Adaptive Eating Utensils",
+      "Other Daily Living Assistance Device"
+    ],
+    "Visual": [
+      "Reading Glasses Assessment",
+      "Prescription Eyeglasses Referral",
+      "Magnifying Glass",
+      "White Cane",
+      "Low Vision Assistance Device",
+      "Other Visual Assistance Device"
+    ],
+    "Hearing": [
+      "Hearing Aid Assessment",
+      "Hearing Aid Referral",
+      "Hearing Assistance Device",
+      "Communication Board",
+      "Other Communication Assistance Device"
+    ],
+    "Positioning": [
+      "Pressure-Relieving Cushion",
+      "Pressure-Relieving Mattress",
+      "Adjustable Care Bed",
+      "Bedside Support Equipment",
+      "Other Professionally Recommended Care Device"
+    ],
+    "Specialized": [
+      "Orthopedic Support Assessment",
+      "Prosthetic Device Referral",
+      "Orthotic Device Referral",
+      "Specialized Mobility Device Assessment",
+      "Other Specialized Assistive Device"
+    ],
+    "Other": [
+      "Replacement of Existing Device",
+      "Repair or Maintenance Referral",
+      "Unsure / Need Professional Assessment",
+      "Others (Please Specify)"
+    ]
+  },
+  "sections": {
+    "Senior citizen": {
+      "Application type": [
+        "First-Time Assistive Device Request",
+        "Replacement of Existing Assistive Device",
+        "Additional Assistive Device Request",
+        "Repair or Maintenance Referral",
+        "Assistive Device Assessment Request",
+        "Application Through Authorized Representative"
+      ],
+      "Senior Citizen Full Name": "text",
+      "Date of Birth": "date",
+      "Sex": "text",
+      "Civil Status": "text",
+      "Contact Number": "text",
+      "Email Address (Optional)": "email",
+      "Permanent Residential Address": "text",
+      "Purok/Sitio": "text",
+      "Barangay": "text",
+      "Municipality": "text",
+      "Province": "text",
+      "Household Reference Number": "text",
+      "Name of Household Head": "text",
+      "Relationship to Household Head": "text",
+      "Current Living Arrangement": [
+        "Living Alone",
+        "Living with Spouse",
+        "Living with Children",
+        "Living with Relatives",
+        "Living with Caregiver",
+        "Living with Extended Family",
+        "Residential Care Facility",
+        "Others"
+      ],
+      "Existing MSWD Beneficiary Reference Number": "text"
+    },
+    "Registration": {
+      "Senior Citizen ID Number": "text",
+      "Office for Senior Citizens Affairs (OSCA) ID Number": "text",
+      "Date of Senior Citizen Registration": "date",
+      "Issuing Municipality or City": "text",
+      "Issuing Office": "text",
+      "Senior Citizen Association": "text",
+      "Barangay Senior Citizen Association": "text",
+      "Membership Status": [
+        "Registered",
+        "Pending Registration",
+        "Not Yet Registered",
+        "ID Lost or Damaged",
+        "For Verification"
+      ],
+      "Registered senior citizen": [
+        "Yes",
+        "No",
+        "Registration Pending",
+        "Unsure"
+      ],
+      "Registered PWD": [
+        "Yes",
+        "No",
+        "Pending Registration",
+        "Prefer Not to Answer"
+      ],
+      "PWD ID Number (Optional)": "text",
+      "Issuing Office (Optional)": "text",
+      "Relevant Functional Support Needs (Optional)": "text",
+      "Receiving social pension": [
+        "Yes",
+        "No",
+        "Pending Application",
+        "Unsure"
+      ]
+    },
+    "Representative": {
+      "Completed by": [
+        "Senior Citizen Personally",
+        "Spouse",
+        "Son",
+        "Daughter",
+        "Grandchild",
+        "Relative",
+        "Caregiver",
+        "Barangay Official",
+        "Authorized Representative",
+        "MSWD Officer-Assisted Application",
+        "Others"
+      ],
+      "Representative Full Name": "text",
+      "Relationship to Senior Citizen": "text",
+      "Contact Number": "text",
+      "Residential Address": "text",
+      "Reason for Representation": [
+        "Limited Mobility",
+        "Difficulty Traveling",
+        "Visual Difficulty",
+        "Hearing Difficulty",
+        "Difficulty Completing Online Forms",
+        "Homebound Senior Citizen",
+        "Currently Receiving Healthcare",
+        "Transportation Difficulty",
+        "Others"
+      ],
+      "Available to Accompany the Senior Citizen": [
+        "Yes",
+        "No",
+        "Unsure"
+      ],
+      "Available to Receive the Device": [
+        "Yes",
+        "No",
+        "Unsure"
+      ]
+    },
+    "Functional needs": {
+      "Mobility": [
+        "Able to Walk Independently",
+        "Able to Walk with Assistance",
+        "Able to Walk Using a Cane",
+        "Able to Walk Using a Walker",
+        "Currently Using a Wheelchair",
+        "Limited Walking Ability",
+        "Unable to Walk Independently",
+        "Difficulty Standing for Long Periods",
+        "Mostly Confined to Bed",
+        "Unsure / Needs Professional Assessment",
+        "Others"
+      ],
+      "Areas of difficulty": [
+        "Walking",
+        "Standing",
+        "Maintaining Balance",
+        "Sitting",
+        "Moving from Bed to Chair",
+        "Climbing Stairs",
+        "Using the Toilet",
+        "Bathing",
+        "Dressing",
+        "Eating and Drinking",
+        "Seeing",
+        "Hearing",
+        "Communicating",
+        "Performing Household Activities",
+        "Traveling Outside the Home",
+        "Other Daily Activities"
+      ],
+      "Duration": [
+        "Less Than One Month",
+        "1–3 Months",
+        "4–6 Months",
+        "7–12 Months",
+        "More Than One Year",
+        "Long-Term Condition",
+        "Unsure"
+      ],
+      "Assistance needed": [
+        "Independent",
+        "Occasional Assistance",
+        "Partial Assistance",
+        "Frequent Assistance",
+        "Full-Time Assistance",
+        "For Professional Assessment"
+      ],
+      "Has caregiver": [
+        "Yes",
+        "No",
+        "Occasionally"
+      ],
+      "Needs help traveling": [
+        "Yes",
+        "No",
+        "Unsure"
+      ],
+      "Functional difficulty": "textarea",
+      "Additional support": "textarea"
+    },
+    "Requested devices": {},
+    "Health coordination": {
+      "Consulted professional": [
+        "Yes",
+        "No",
+        "Unsure"
+      ],
+      "Healthcare Facility": "text",
+      "Healthcare Professional Name (Optional)": "text",
+      "Consultation Date": "date",
+      "Recommended Assistive Device": "text",
+      "Recommended Device Specification": "text",
+      "Follow-up Consultation Required": "text",
+      "Medical recommendation": [
+        "Yes",
+        "No",
+        "Pending Assessment",
+        "Unsure"
+      ],
+      "Medical certificate": [
+        "Yes",
+        "No",
+        "In Process"
+      ],
+      "Rehabilitation": [
+        "Yes",
+        "No",
+        "Unsure"
+      ],
+      "Additional assessment": [
+        "Medical Consultation",
+        "Physical Therapy Assessment",
+        "Occupational Therapy Assessment",
+        "Hearing Assessment",
+        "Eye Examination",
+        "Rehabilitation Assessment",
+        "Specialized Device Fitting",
+        "Unsure / Officer Recommendation"
+      ],
+      "Relevant information": "textarea"
+    },
+    "Existing device history": {
+      "Using a device": [
+        "Yes",
+        "No"
+      ],
+      "Existing Device Type": "text",
+      "Existing Device Description": "text",
+      "Date Acquired": "date",
+      "Source of Device": [
+        "MSWD",
+        "DSWD",
+        "Municipal Government",
+        "Provincial Government",
+        "OSCA",
+        "Healthcare Facility",
+        "Non-Government Organization",
+        "Private Donation",
+        "Personally Purchased",
+        "Others"
+      ],
+      "Current Device Condition": [
+        "Functional",
+        "Partially Functional",
+        "Damaged",
+        "No Longer Suitable",
+        "Requires Repair",
+        "Worn Out",
+        "Lost",
+        "Unavailable",
+        "For Assessment"
+      ],
+      "Existing Serial Number (If Available)": "text",
+      "Previous Assistance Reference Number (Optional)": "text",
+      "Received prior assistance": [
+        "Yes",
+        "No",
+        "Unsure"
+      ],
+      "Replacement reason": [
+        "Existing Device Damaged",
+        "Existing Device Worn Out",
+        "Existing Device Lost",
+        "Existing Device No Longer Suitable",
+        "Additional Functional Needs",
+        "Updated Professional Recommendation",
+        "Existing Device Requires Repair",
+        "Other Reason"
+      ]
+    },
+    "Household and caregiver": {
+      "Number of Household Members": "number",
+      "Primary Caregiver": "text",
+      "Relationship to Caregiver": "text",
+      "Caregiver Contact Number": "text",
+      "Caregiver Availability": [
+        "Full-Time",
+        "Part-Time",
+        "Occasionally Available",
+        "No Available Caregiver",
+        "Others"
+      ],
+      "Household Support Available": "text",
+      "Assistance Needed for Device Use": "text",
+      "Assistance Needed for Device Collection": "text",
+      "Home Accessibility Concerns": [
+        "Narrow Doorways",
+        "Stairs",
+        "Uneven Flooring",
+        "Limited Indoor Space",
+        "Difficult Bathroom Access",
+        "Difficult Outdoor Access",
+        "Limited Transportation Access",
+        "No Identified Accessibility Concerns",
+        "Needs Professional Assessment",
+        "Others"
+      ]
+    },
+    "Collection": {
+      "Preferred method": [
+        "Personal Collection at MSWD Office",
+        "Authorized Representative Collection",
+        "Barangay-Based Distribution",
+        "Scheduled Assistive Device Distribution",
+        "Home Delivery Request",
+        "Healthcare Facility Release",
+        "Officer Recommendation"
+      ],
+      "Preferred date": "date",
+      "Preferred time": "time",
+      "Preferred location": "text",
+      "Homebound": [
+        "Yes",
+        "No",
+        "Unsure"
+      ],
+      "Transportation coordination": [
+        "Yes",
+        "No",
+        "Unsure"
+      ],
+      "Collection assistance": [
+        "Yes",
+        "No",
+        "Unsure"
+      ],
+      "Representative needed": [
+        "Yes",
+        "No",
+        "Unsure"
+      ],
+      "Representative Full Name": "text",
+      "Relationship to Beneficiary": "text",
+      "Contact Number": "text",
+      "Reason for Representation": "text",
+      "Distribution instructions": "textarea"
+    },
+    "Supporting documents": {
+      "Unavailable documents": [
+        "Senior Citizen ID Lost or Damaged",
+        "Medical Recommendation Not Yet Available",
+        "Needs Assistance Obtaining Documents",
+        "For Officer Verification"
+      ]
+    },
+    "Review and submit": {
+      "I confirm that the information provided is accurate to the best of my knowledge.": "check",
+      "I confirm that the requested assistive device is intended for the identified senior citizen.": "check",
+      "I acknowledge the privacy notice regarding the processing of personal and relevant health information.": "check",
+      "I understand that the requested device is subject to MSWD assessment, professional recommendation when applicable, and available inventory.": "check",
+      "I understand that assistance will be provided through physical assistive devices or authorized referral services.": "check"
+    }
+  },
+  "request": {
+    "Intended Use": [
+      "Improve Mobility",
+      "Support Independent Walking",
+      "Improve Balance and Stability",
+      "Assist Daily Living Activities",
+      "Assist Personal Hygiene",
+      "Improve Visual Accessibility",
+      "Improve Hearing Accessibility",
+      "Improve Communication",
+      "Support Home-Based Care",
+      "Support Rehabilitation",
+      "Replace Damaged Device",
+      "Replace Lost Device",
+      "Other Functional Needs"
+    ],
+    "Reason for Request": "text",
+    "Existing Device Available": [
+      "Yes",
+      "No",
+      "Unsure"
+    ],
+    "Preferred Device Specification (If Known)": "text",
+    "Professional Recommendation Available": [
+      "Yes",
+      "No",
+      "Unsure"
+    ],
+    "Additional Requirements": "text",
+    "Remarks": "text"
+  },
+  "specific": {
+    "Wheelchair": {
+      "Current Wheelchair Available": "text",
+      "Main Purpose of Wheelchair": "text",
+      "Primary Place of Use": [
+        "Inside the Home",
+        "Outside the Home",
+        "Medical Appointments",
+        "Community Activities",
+        "Both Indoor and Outdoor Use"
+      ],
+      "Indoor or Outdoor Use": "text",
+      "Assistance Available from Caregiver": "text",
+      "Existing Professionally Recommended Wheelchair Type": "text",
+      "Existing Professionally Verified Size (If Available)": "text",
+      "Additional Accessibility Requirements": "text",
+      "Professional Fitting Required": "text"
+    },
+    "Walking": {
+      "Current Walking Assistance Used": "text",
+      "Difficulty Maintaining Balance": "text",
+      "Assistance Required When Walking": "text",
+      "Existing Professional Recommendation": "text",
+      "Previous Mobility Device Used": "text",
+      "Professional Fitting Required": "text",
+      "Additional Mobility Requirements": "text"
+    },
+    "Hearing": {
+      "Reported Hearing Difficulty": "text",
+      "Previous Hearing Assessment": "text",
+      "Existing Hearing Device": "text",
+      "Previous Hearing Device Provider": "text",
+      "Hearing Assessment Referral Required": "text",
+      "Professional Recommendation Available": "text"
+    },
+    "Visual": {
+      "Reported Vision Difficulty": "text",
+      "Currently Using Eyeglasses": "text",
+      "Previous Eye Examination": "text",
+      "Existing Vision Assistance Device": "text",
+      "Eye Examination Referral Required": "text",
+      "Professional Recommendation Available": "text"
+    },
+    "Bathroom": {
+      "Difficulty Accessing Bathroom": "text",
+      "Assistance Required During Daily Activities": "text",
+      "Available Caregiver": "text",
+      "Existing Bathroom Support Device": "text",
+      "Home Accessibility Assessment Required": "text",
+      "Additional Support Requirements": "text"
+    },
+    "Specialized": {
+      "Requested Specialized Device": "text",
+      "Existing Healthcare Provider Recommendation": "text",
+      "Recommended Professional or Institution": "text",
+      "Previous Assessment Date": "date",
+      "Specialized Assessment Required": "text",
+      "Additional Requirements": "text"
+    }
+  },
+  "actions": {
+    "Assess": {
+      "Assessment method": [
+        "Office Interview",
+        "Telephone Interview",
+        "Authorized Home Visit",
+        "Barangay Verification",
+        "OSCA Coordination",
+        "Healthcare Provider Coordination",
+        "Rehabilitation Professional Assessment",
+        "Document Review",
+        "Other Authorized Verification"
+      ],
+      "Priority": [
+        "Routine",
+        "Priority",
+        "High Priority",
+        "Urgent Support Needs"
+      ],
+      "Beneficiary Verification Status": "text",
+      "Senior Citizen Registration Verification": "text",
+      "Age Verification": "text",
+      "Residency Verification": "text",
+      "Functional Needs Assessment": "text",
+      "Mobility Support Assessment": "text",
+      "Daily Living Support Needs": "text",
+      "Existing Assistive Device Assessment": "text",
+      "Previous Assistance Verification": "text",
+      "Caregiver Support Assessment": "text",
+      "Home Accessibility Assessment": "text",
+      "Professional Recommendation Status": "text",
+      "Professional assessment required": [
+        "Yes",
+        "No"
+      ],
+      "Fitting required": [
+        "Yes",
+        "No"
+      ],
+      "Recommended Distribution Method": "text",
+      "Proposed Distribution Schedule": "text",
+      "Additional Referral Required": "text",
+      "Follow-up Monitoring Required": [
+        "Yes",
+        "No"
+      ],
+      "Officer Remarks": "text",
+      "Officer Recommendation": [
+        "Recommend Requested Device",
+        "Recommend Alternative Device Subject to Assessment",
+        "Recommend Replacement Device",
+        "Recommend Device Repair Referral",
+        "Recommend Professional Assessment",
+        "Recommend Specialized Device Referral",
+        "Recommend Waiting List",
+        "Recommend Disapproval with Justification"
+      ],
+      "Priority justification": "textarea",
+      "Eligibility and documentation verified, including accepted alternatives": "check",
+      "Document verification alternatives": "textarea",
+      "Original distribution reference": "text",
+      "Replacement justification": "textarea"
+    },
+    "Professional": {
+      "Professional Designation": "text",
+      "Healthcare Facility": "text",
+      "Professionally Verified Device Specification": "text",
+      "Verified Device Size": "text",
+      "Required Adjustments": "text",
+      "Additional Accessibility Requirements": "text",
+      "Fitting Required": [
+        "Yes",
+        "No"
+      ],
+      "Fitting Appointment Date": "date",
+      "Fitting Status": [
+        "Not Required for This Device",
+        "Pending Assessment",
+        "Scheduled",
+        "Under Assessment",
+        "Recommendation Available",
+        "Fitting Required",
+        "Alternative Device Required",
+        "Further Assessment Required"
+      ],
+      "Device Suitability Confirmation": [
+        "Suitable",
+        "Further assessment required",
+        "Unsuitable"
+      ],
+      "Professional Recommendation": "text",
+      "Follow-up Requirements": "text",
+      "Authorized Supporting Documents": "text"
+    },
+    "Decision": {
+      "Decision": [
+        "Approve Requested Device",
+        "Approve Recommended Device",
+        "Approve Partial Assistance",
+        "Approve Replacement Device",
+        "Approve Specialized Referral",
+        "Place on Waiting List",
+        "Return for Further Assessment",
+        "Disapprove Application"
+      ],
+      "Approved Release Method": [
+        "Personal Collection at MSWD Office",
+        "Authorized Representative Collection",
+        "Barangay-Based Distribution",
+        "Scheduled Assistive Device Distribution",
+        "Home Delivery Request",
+        "Healthcare Facility Release",
+        "Officer Recommendation"
+      ],
+      "Approved Distribution Location": "text",
+      "Approved Distribution Date": "date",
+      "Approved Distribution Time": "time",
+      "Follow-up Monitoring Requirement": [
+        "Yes",
+        "No"
+      ],
+      "Administrator Remarks": "textarea",
+      "Authorized release instructions": "textarea"
+    },
+    "Prepare": {
+      "Correct Device": "check",
+      "Correct Model": "check",
+      "Correct Specification": "check",
+      "Correct Size": "check",
+      "Confirmed Device Condition": "check",
+      "Required Accessories Available": "check",
+      "Relevant Instructions Available": "check",
+      "Professional Fitting Completed When Required": "check",
+      "Correct Beneficiary Allocation": "check",
+      "Condition and inspection verified by": "text"
+    },
+    "Schedule": {
+      "Method": [
+        "Personal Collection at MSWD Office",
+        "Authorized Representative Collection",
+        "Barangay-Based Distribution",
+        "Scheduled Assistive Device Distribution",
+        "Authorized home delivery",
+        "Healthcare Facility Release"
+      ],
+      "Location": "text",
+      "Appointment": "datetime-local",
+      "Instructions": "textarea"
+    },
+    "Release": {
+      "Recipient": [
+        "Senior citizen",
+        "Authorized representative"
+      ],
+      "Receiving Person": "text",
+      "Relationship to Beneficiary": "text",
+      "Identity checked": "check",
+      "Participant Name": "text",
+      "Caregiver present": [
+        "Yes",
+        "No",
+        "Unsure"
+      ],
+      "Orientation completed": "check",
+      "Usage guidance provided": "check",
+      "Maintenance explained": "check",
+      "Manufacturer instructions provided": "check",
+      "Signed acknowledgment obtained": "check",
+      "Remarks": "textarea",
+      "Asset or serial scan": "text",
+      "Reference check": "text",
+      "Device and specification checked": "check",
+      "Authority verification reference": "text"
+    },
+    "Monitor": {
+      "Monitoring Method": [
+        "Office Follow-up",
+        "Telephone Follow-up",
+        "Authorized Home Visit",
+        "Barangay Coordination",
+        "Healthcare Provider Coordination",
+        "Professional Device Assessment"
+      ],
+      "Current Device Condition": [
+        "Functional",
+        "Requires Adjustment",
+        "Requires Repair",
+        "Damaged",
+        "Lost",
+        "For Professional Inspection"
+      ],
+      "Current Device Usage": [
+        "Regularly Used",
+        "Occasionally Used",
+        "Not Yet Used",
+        "Temporarily Unable to Use",
+        "No Longer Suitable",
+        "Requires Professional Review"
+      ],
+      "Beneficiary Feedback": "text",
+      "Caregiver Feedback (If Applicable)": "text",
+      "Reported Device Suitability": "text",
+      "Reported Functional Benefits": [
+        "Improved Mobility",
+        "Improved Daily Living Participation",
+        "Improved Accessibility",
+        "Increased Independence",
+        "Improved Communication",
+        "Additional Support Required",
+        "Unable to Assess"
+      ],
+      "Device Adjustment Required": "text",
+      "Repair Required": "text",
+      "Replacement Assessment Required": "text",
+      "Additional Professional Assessment Required": "text",
+      "Additional Assistance Required": "text",
+      "Next Follow-up Date": "date",
+      "Officer Evaluation": "text",
+      "Remarks": "text"
+    },
+    "Repair": {
+      "Current Device Condition": "text",
+      "Reported Problem": "text",
+      "Date Problem Started": "date",
+      "Warranty Status (If Available)": "text",
+      "Requested Service": [
+        "Device Inspection",
+        "Repair Referral",
+        "Device Adjustment",
+        "Replacement Assessment",
+        "Professional Reassessment",
+        "Additional Device Assessment"
+      ],
+      "Inspection Schedule": "text",
+      "Professional Recommendation": "text",
+      "Officer Assessment": "text",
+      "Repair or Replacement Status": [
+        "Submitted",
+        "Pending Inspection",
+        "Under Assessment",
+        "Referred for Repair",
+        "Awaiting Replacement Approval",
+        "Awaiting Replacement Stock",
+        "Repair Completed",
+        "Closed"
+      ]
+    },
+    "Refer": {
+      "Receiving Institution": "text",
+      "Requested Service": [
+        "Medical Consultation",
+        "Physical Therapy",
+        "Occupational Therapy",
+        "Rehabilitation Services",
+        "Hearing Assessment",
+        "Eye Examination",
+        "Specialized Device Fitting",
+        "Orthopedic Assessment",
+        "Senior Citizen Home-Based Support",
+        "Other Authorized Social Services"
+      ],
+      "Authorized Referral Summary": "text",
+      "Appointment Date": "date",
+      "Referral Status": [
+        "Pending",
+        "Accepted",
+        "Scheduled",
+        "Completed",
+        "Returned"
+      ],
+      "Referral Outcome": "text",
+      "Follow-up Date": "date",
+      "Remarks": "text",
+      "Authorization to issue letter": "text"
+    },
+    "Appointment": {
+      "Appointment type": [
+        "Professional assessment",
+        "Personal fitting"
+      ],
+      "Appointment": "datetime-local",
+      "Location": "text",
+      "Instructions": "textarea"
+    },
+    "RepairDecision": {
+      "Decision": [
+        "Authorize inspection",
+        "Authorize repair",
+        "Refer for replacement application",
+        "Return for review",
+        "Decline"
+      ],
+      "Remarks": "textarea"
+    },
+    "Wait": {
+      "Waiting status": [
+        "Awaiting Stock",
+        "Pending Professional Assessment",
+        "Awaiting Suitable Device",
+        "Pending External Referral",
+        "Stock Available"
+      ]
+    }
+  },
+  "reserveOnApproval": true,
+  "requiredDocumentsByDevice": {}
+}

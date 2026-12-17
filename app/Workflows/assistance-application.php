@@ -2,6 +2,15 @@
 declare(strict_types=1);
 require_once $projectRoot . '/app/Services/EmailService.php';
 if (!auth_user()) redirect('?route=login');
+if($route==='assistance-applications' && isset($_GET['devices'])){
+    $portal=false;
+    require __DIR__.'/devices.php';
+}
+if($_SERVER['REQUEST_METHOD']==='POST' && in_array($route,['assistance-applications','assistance-approvals'],true)){
+    $guard=$pdo->prepare("SELECT 1 FROM assistance_applications a JOIN category_service_types s ON s.id=a.service_type_id JOIN beneficiary_categories c ON c.id=s.category_id WHERE a.id=? AND s.name='Assistive Devices' AND c.name='Senior Citizens'");
+    $guard->execute([(int)($_POST['application_id']??0)]);
+    if($guard->fetchColumn()){http_response_code(403);exit('Use the device review workflow.');}
+}
 if($route==='assistance-applications' && isset($_GET['walkin'])){
     $portal=false;
     require __DIR__.'/shelter.php';
@@ -49,6 +58,10 @@ function store_assistance_proofs(array $files, string $projectRoot, PDO $pdo, in
 
 if ($route === 'assistance-application-review' && isset($_GET['id'])) {
     $cnspApplication=assistance_application_record($pdo,(int)$_GET['id']);
+    if (($cnspApplication['service_name']??'')==='Assistive Devices' && $cnspApplication['category_name']==='Senior Citizens'){
+        $portal=false;
+        require __DIR__.'/devices.php';
+    }
     if (($cnspApplication['service_name']??'')==='Shelter Assistance' && $cnspApplication['category_name']==='Disaster-Affected Families/Individuals') {
         $portal=false;
         require __DIR__.'/shelter.php';

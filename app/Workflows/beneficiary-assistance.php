@@ -91,6 +91,10 @@ ensure_beneficiary_aics_service_catalog($pdo,$profile);
 ensure_beneficiary_cnsp_service_catalog($pdo,$profile);
 ensure_beneficiary_cicl_car_service_catalog($pdo,$profile);
 $serviceQuery=$pdo->prepare("SELECT id,name,service_kind FROM category_service_types WHERE category_id=? AND status='active' AND name <> 'Clothing and Hygiene Kits' ORDER BY name");$serviceQuery->execute([(int)$profile['category_id']]);$services=$serviceQuery->fetchAll();$selected=(int)($_POST['service_type_id']??$_GET['service_id']??0);$requirements=$selected?beneficiary_assistance_requirements_for($pdo,$selected):[];$selectedService=null;foreach($services as $s)if((int)$s['id']===$selected)$selectedService=$s;if(!$selectedService){$selected=0;$requirements=[];}
+if (($selectedService['name']??'')==='Assistive Devices' && $profile['category_name']==='Senior Citizens') {
+    $portal=true;
+    require __DIR__.'/devices.php';
+}
 if (($selectedService['name']??'')==='Shelter Assistance' && $profile['category_name']==='Disaster-Affected Families/Individuals') {
     $portal=true;
     require __DIR__.'/shelter.php';
