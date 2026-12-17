@@ -1,0 +1,590 @@
+{
+  "coordination": "",
+  "assessors": [],
+  "disbursers": [],
+  "classifications": [
+    "Totally Damaged",
+    "Partially Damaged",
+    "Minor Damage",
+    "Severely Damaged",
+    "Completely Destroyed by Fire",
+    "Flood-Damaged",
+    "Landslide-Damaged",
+    "Temporarily Inaccessible",
+    "Currently Uninhabitable",
+    "For Professional Assessment",
+    "Others"
+  ],
+  "options": {
+    "1": [
+      "Individual Shelter Assistance",
+      "Family/Household Shelter Assistance",
+      "Partially Damaged House Assistance",
+      "Totally Damaged House Assistance",
+      "Temporary Accommodation Assistance",
+      "Additional Shelter Assistance Request",
+      "Authorized Representative Application"
+    ],
+    "3": [
+      "Employed",
+      "Self-Employed",
+      "Unemployed",
+      "Seasonal Worker",
+      "Farmer",
+      "Fisherfolk",
+      "Daily Wage Earner",
+      "Temporarily Unable to Work",
+      "Retired",
+      "Others"
+    ],
+    "4": [
+      "Typhoon",
+      "Flood",
+      "Flash Flood",
+      "Landslide",
+      "Earthquake",
+      "Fire",
+      "Storm Surge",
+      "Strong Winds",
+      "Severe Weather Disturbance",
+      "Armed Conflict or Displacement",
+      "Other Emergency Situation",
+      "Others (Please Specify)"
+    ],
+    "5": [
+      "Incident Not Yet Listed",
+      "Other Disaster Incident"
+    ],
+    "7": [
+      "Yes",
+      "No",
+      "Unsure"
+    ],
+    "9": [
+      "Single-Detached House",
+      "Duplex House",
+      "Apartment",
+      "Rented House",
+      "Shared Residential House",
+      "Traditional Residential House",
+      "Temporary Residential Structure",
+      "Informal Housing Arrangement",
+      "Others"
+    ],
+    "10": [
+      "Owned by Applicant",
+      "Owned by Household Member",
+      "Rented",
+      "Rent-Free with Owner's Permission",
+      "Shared Family Property",
+      "Government-Provided Housing",
+      "Other Occupancy Arrangement",
+      "For Verification"
+    ],
+    "11": [
+      "Owned Land",
+      "Rented Land",
+      "Family-Owned Land",
+      "Occupied with Owner's Permission",
+      "Government-Owned Land",
+      "Other Occupancy Arrangement",
+      "Unknown",
+      "For Verification"
+    ],
+    "12": [
+      "Concrete",
+      "Semi-Concrete",
+      "Wood",
+      "Bamboo",
+      "Light Materials",
+      "Mixed Materials",
+      "Others",
+      "Unknown"
+    ],
+    "13": [
+      "Yes",
+      "No",
+      "Unsure"
+    ],
+    "14": [
+      "Totally Damaged",
+      "Partially Damaged",
+      "Minor Damage",
+      "Severely Damaged",
+      "Completely Destroyed by Fire",
+      "Flood-Damaged",
+      "Landslide-Damaged",
+      "Temporarily Inaccessible",
+      "Currently Uninhabitable",
+      "For Professional Assessment",
+      "Others"
+    ],
+    "15": [
+      "Roofing",
+      "Ceiling",
+      "Exterior Walls",
+      "Interior Walls",
+      "Flooring",
+      "Foundation",
+      "Structural Columns",
+      "Doors",
+      "Windows",
+      "Kitchen",
+      "Bedroom",
+      "Comfort Room",
+      "Water Supply Facilities",
+      "Sanitation Facilities",
+      "Electrical Facilities",
+      "Entire Residential Structure",
+      "Other Parts",
+      "Unknown"
+    ],
+    "16": [
+      "Minor",
+      "Moderate",
+      "Extensive",
+      "Complete Destruction",
+      "Unknown",
+      "For Technical Assessment"
+    ],
+    "17": [
+      "Yes",
+      "No",
+      "Partially Occupied"
+    ],
+    "18": [
+      "Yes",
+      "No",
+      "Scheduled for Assessment",
+      "Unsure"
+    ],
+    "20": [
+      "Confirmed Safe",
+      "Confirmed Unsafe",
+      "Restricted Occupancy",
+      "Awaiting Assessment",
+      "Unknown"
+    ],
+    "21": [
+      "Yes",
+      "No",
+      "Partially Displaced"
+    ],
+    "22": [
+      "Remaining at Original Residence",
+      "Staying at Evacuation Center",
+      "Temporarily Staying with Relatives",
+      "Temporarily Staying with Friends",
+      "Temporary Shelter",
+      "Temporary Resettlement Area",
+      "Renting Temporary Accommodation",
+      "Without Stable Accommodation",
+      "Others"
+    ],
+    "23": [
+      "Yes",
+      "No"
+    ],
+    "25": [
+      "Yes",
+      "No",
+      "Temporary Arrangement Only",
+      "Unsure"
+    ],
+    "26": [
+      "Yes",
+      "No",
+      "Unsure"
+    ],
+    "31": [
+      "Emergency House Repair Assistance",
+      "Partially Damaged House Financial Assistance",
+      "Totally Damaged House Financial Assistance",
+      "House Reconstruction Assistance",
+      "Roofing Repair Assistance",
+      "Wall and Flooring Repair Assistance",
+      "Temporary Accommodation Assistance",
+      "Emergency Rental Assistance",
+      "Housing Rehabilitation Assistance",
+      "Shelter Restoration Assistance",
+      "Financial Support for Construction Materials",
+      "Financial Support for Repair Labor",
+      "Relocation-Related Shelter Assistance",
+      "Other Emergency Shelter Needs",
+      "Unsure / Need Officer Assessment",
+      "Others (Please Specify)"
+    ],
+    "33": [
+      "Roofing Materials",
+      "General Construction Materials",
+      "Wall Repair Expenses",
+      "Flooring Repair Expenses",
+      "Door and Window Replacement",
+      "Structural Repair Expenses",
+      "Plumbing and Sanitation Restoration",
+      "Electrical Restoration Expenses",
+      "Labor Expenses",
+      "Transportation of Materials",
+      "Temporary Accommodation",
+      "Rental Expenses",
+      "Other Approved Shelter Expenses"
+    ],
+    "36": [
+      "Regular Employment",
+      "Self-Employment",
+      "Farming",
+      "Fishing",
+      "Small Business",
+      "Daily Wage Labor",
+      "Seasonal Employment",
+      "Pension",
+      "Family Support",
+      "Government Assistance",
+      "No Regular Income",
+      "Others"
+    ],
+    "37": [
+      "Unaffected",
+      "Reduced Income",
+      "Reduced Working Hours",
+      "Temporarily Unable to Work",
+      "Lost Employment",
+      "Business Temporarily Closed",
+      "Livelihood Affected by Disaster",
+      "Others"
+    ],
+    "40": [
+      "Household with Infants",
+      "Household with Young Children",
+      "Household with Senior Citizens",
+      "Household with Persons with Disabilities",
+      "Household with Pregnant Members",
+      "Household with Lactating Members",
+      "Solo Parent Household",
+      "Household with Members Requiring Additional Care",
+      "Household with No Current Income",
+      "Totally Damaged Residence",
+      "Currently Displaced Household",
+      "Household Without Alternative Accommodation",
+      "Household with Lost Livelihood",
+      "Household with Accessibility Requirements",
+      "Other Special Circumstances",
+      "None",
+      "Prefer to Discuss with an Officer"
+    ],
+    "42": [
+      "Yes",
+      "No",
+      "Unsure"
+    ],
+    "44": [
+      "MSWD",
+      "DSWD",
+      "Barangay LGU",
+      "Municipal LGU",
+      "Provincial Government",
+      "National Housing Agency",
+      "Philippine Red Cross",
+      "Non-Government Organization",
+      "Private Donor",
+      "Other Organization"
+    ],
+    "45": [
+      "Yes",
+      "No",
+      "Unsure"
+    ],
+    "47": [
+      "Clothing and Hygiene Kits",
+      "Emergency Relief Assistance",
+      "Food Packs",
+      "Other Relief Goods",
+      "Other Financial Assistance",
+      "None",
+      "Unsure"
+    ],
+    "48": [
+      "Yes",
+      "No",
+      "Partially Sufficient",
+      "Unsure"
+    ],
+    "49": [
+      "Insufficient Previous Assistance",
+      "Additional Verified Housing Damage",
+      "Continued Displacement",
+      "Incomplete House Repairs",
+      "Continued Temporary Accommodation Expenses",
+      "Additional Emergency Shelter Needs",
+      "Others"
+    ],
+    "51": [
+      "Yes",
+      "No",
+      "Unsure"
+    ],
+    "52": [
+      "MSWD Mahayag Office",
+      "Designated Municipal Payout Center",
+      "Barangay-Based Payout Center",
+      "Authorized Evacuation Center Payout",
+      "Subject to MSWD Schedule"
+    ],
+    "53": [
+      "Yes",
+      "No"
+    ],
+    "54": [
+      "Yes",
+      "No"
+    ],
+    "60": [
+      "I confirm that the information provided is accurate to the best of my knowledge.",
+      "I confirm that the requested assistance is intended to address disaster-related shelter and housing needs.",
+      "I acknowledge the privacy notice regarding the processing of personal, household, property, and financial information.",
+      "I understand that my application is subject to disaster verification, housing damage assessment, and MSWD approval.",
+      "I understand that the approved amount will be released through an authorized payroll-based cash payout."
+    ],
+    "63": [
+      "Office Interview",
+      "Barangay Verification",
+      "Disaster Master List Verification",
+      "Evacuation Center Verification",
+      "Authorized Field Assessment",
+      "Household Assessment",
+      "Technical Assessment Review",
+      "Document Review",
+      "Other Authorized Verification"
+    ],
+    "64": [
+      "Routine",
+      "Priority",
+      "High Priority",
+      "Urgent Shelter Needs"
+    ],
+    "65": [
+      "Recommend Full Requested Amount",
+      "Recommend Adjusted Amount",
+      "Recommend Partial Shelter Assistance",
+      "Recommend Temporary Accommodation Support",
+      "Recommend Additional Technical Assessment",
+      "Recommend Further Verification",
+      "Request Additional Information",
+      "Recommend Alternative Assistance",
+      "Recommend Disapproval with Justification"
+    ],
+    "67": [
+      "Pending Assessment",
+      "Scheduled",
+      "Under Assessment",
+      "Awaiting Technical Verification",
+      "Verified",
+      "Additional Information Required",
+      "Completed"
+    ],
+    "88": [
+      "Assistance Recently Received",
+      "Repair Planning",
+      "Materials Acquisition Reported",
+      "Repair Ongoing",
+      "Reconstruction Ongoing",
+      "Temporary Accommodation Secured",
+      "Repair Completed",
+      "Reconstruction Completed",
+      "Awaiting Technical Assessment",
+      "Additional Support Required",
+      "Unable to Verify"
+    ],
+    "89": [
+      "Office Follow-up",
+      "Telephone Follow-up",
+      "Barangay Coordination",
+      "Authorized Site Visit",
+      "Document Review",
+      "Authorized Technical Assessment",
+      "Other Authorized Verification"
+    ]
+  },
+  "sections": {
+    "Beneficiary information": {
+      "Application": 1,
+      "Full name": "text",
+      "Date of birth": "date",
+      "Sex": "text",
+      "Civil status": "text",
+      "Contact": "tel",
+      "Email": "email",
+      "Permanent address": "text",
+      "Purok": "text",
+      "Barangay": "text",
+      "Municipality": "text",
+      "Province": "text",
+      "Occupation": "text",
+      "Employment": 3,
+      "Household reference": "text",
+      "Household head": "text",
+      "Relationship": "text",
+      "Household size": "number"
+    },
+    "Disaster information": {
+      "Disaster type": 4,
+      "Other disaster": "text",
+      "Incident": "incident",
+      "Unlisted incident": "text",
+      "Disaster date": "date",
+      "Approximate time": "time",
+      "Disaster province": "text",
+      "Disaster municipality": "text",
+      "Disaster barangay": "text",
+      "Disaster purok": "text",
+      "Location details": "text",
+      "Impact": "area",
+      "Shelter needed since": "date",
+      "On master list": 7,
+      "Previous reference": "text",
+      "DAFAC": "text"
+    },
+    "Residential property": {
+      "Same as permanent address": "check",
+      "House number": "text",
+      "Street": "text",
+      "Property purok": "text",
+      "Property barangay": "text",
+      "Property municipality": "text",
+      "Property province": "text",
+      "Landmark": "text",
+      "Structure": 9,
+      "Ownership": 10,
+      "Land occupancy": 11,
+      "Registered owner": "text",
+      "Relationship to owner": "text",
+      "Years residing": "number",
+      "Floor area (m²)": "number",
+      "Floors": "number",
+      "Families sharing": "number",
+      "Previous residents": "number",
+      "Primary material": 12,
+      "Primary residence": 13
+    },
+    "Reported housing damage": {
+      "Condition": 14,
+      "Affected parts": -15,
+      "Extent": 16,
+      "Occupied": 17,
+      "Previously assessed": 18,
+      "Assessing Office": "text",
+      "Assessment Date": "date",
+      "Assessment Reference Number": "text",
+      "Official Damage Classification": "text",
+      "Available Assessment Report": "text",
+      "Occupancy per authorized personnel": 20,
+      "Damage estimate": "money",
+      "Repair estimate": "money",
+      "Damage description": "area",
+      "Other concerns": "area"
+    },
+    "Displacement": {
+      "Displaced": 21,
+      "Living arrangement": 22,
+      "Evacuation center": "text",
+      "Temporary address": "text",
+      "Displacement date": "date",
+      "Displaced members": "number",
+      "Paying rent": 23,
+      "Monthly rent": "money",
+      "Rental start": "date",
+      "Current rental expenses": "money",
+      "Estimated duration": "text",
+      "Alternative accommodation": 25,
+      "Immediate coordination": 26,
+      "Accommodation concerns": "area"
+    },
+    "Affected household members": {
+      "members": {
+        "Name": "text",
+        "Relationship": "text",
+        "Birthdate": "date",
+        "Sex": "text",
+        "Occupation": "text",
+        "Resident": "check",
+        "Affected": "check",
+        "Displaced": "check",
+        "PWD": "check",
+        "Dependent": "check",
+        "Earner": "check",
+        "Needs": "text"
+      }
+    },
+    "Shelter purposes": {
+      "Purposes": -31,
+      "Other purpose": "text"
+    },
+    "Repair expenses": {
+      "Estimates subject to assessment": "check",
+      "expenses": {
+        "Category": 33,
+        "Description": "text",
+        "Estimated": "money",
+        "Covered": "money",
+        "Remarks": "text"
+      }
+    },
+    "Financial information": {
+      "Income source": 36,
+      "Monthly income before": "money",
+      "Current monthly income": "money",
+      "Working members": "number",
+      "Livelihood": 37,
+      "Personal funds": "money",
+      "Expected family support": "money",
+      "Previous aid": "money",
+      "Financial concerns": "area"
+    },
+    "Requested assistance": {
+      "Amount subject to assessment": "check",
+      "Requested amount": "money",
+      "Financial purpose": "text",
+      "Intended use": "area",
+      "Needed by": "date",
+      "Reason": "area",
+      "Remarks": "area"
+    },
+    "Special needs": {
+      "Vulnerabilities": -40,
+      "Persons requiring support": "number",
+      "Immediate needs": "area",
+      "Accessibility": "text",
+      "Additional assistance": "text",
+      "Special remarks": "area"
+    },
+    "Previous assistance": {
+      "Previous shelter support": 42,
+      "Agency": 44,
+      "Assistance type": "text",
+      "Amount received": "money",
+      "Received date": "date",
+      "Prior purpose": "text",
+      "Reference": "text",
+      "Assistance status": "text",
+      "Materials received": 45,
+      "Supply details": "text",
+      "Other disaster support": -47,
+      "Sufficient": 48,
+      "Additional request reason": 49
+    },
+    "Payroll collection": {
+      "Personally claiming": 51,
+      "Preferred location": 52,
+      "Accessibility assistance": 53,
+      "Representative required": 54,
+      "Representative name": "text",
+      "Representative relationship": "text",
+      "Representative contact": "tel",
+      "Representative address": "text",
+      "Reason for representation": "area",
+      "Missing or lost documents": "area"
+    },
+    "Supporting documents": {},
+    "Review and declarations": {}
+  }
+}

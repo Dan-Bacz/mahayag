@@ -39,7 +39,7 @@ try {
         }
         $module['columns'] = ['File'=>'original_name','Category'=>'category','Type'=>'mime_type','Size'=>'file_size','Uploaded'=>'created_at'];
         if (has_role('Administrator')) $module['rows'] = $pdo->query('SELECT original_name,category,mime_type,file_size,created_at FROM documents ORDER BY id DESC LIMIT 100')->fetchAll();
-        else { $docs = $pdo->prepare('SELECT d.original_name,d.category,d.mime_type,d.file_size,d.created_at FROM documents d JOIN beneficiaries b ON b.id=d.beneficiary_id JOIN officer_category_assignments oa ON oa.category_id=b.category_id WHERE oa.user_id=? AND oa.unassigned_at IS NULL ORDER BY d.id DESC LIMIT 100'); $docs->execute([auth_user()['id']]); $module['rows'] = $docs->fetchAll(); }
+        else { $docs = $pdo->prepare('SELECT d.original_name,d.category,d.mime_type,d.file_size,d.created_at FROM documents d JOIN beneficiaries b ON b.id=d.beneficiary_id JOIN officer_category_assignments oa ON oa.category_id=b.category_id WHERE oa.user_id=? AND oa.unassigned_at IS NULL AND NOT EXISTS (SELECT 1 FROM disaster_shelter_applications sh WHERE sh.application_id=d.assistance_application_id AND sh.officer_id<>oa.user_id) ORDER BY d.id DESC LIMIT 100'); $docs->execute([auth_user()['id']]); $module['rows'] = $docs->fetchAll(); }
     } elseif ($route === 'staff') {
         $module['subtitle'] = 'Staff accounts and operational assignment overview.';
         $module['metrics'] = ['Active staff'=>(int)$pdo->query("SELECT COUNT(*) FROM staff WHERE employment_status='active'")->fetchColumn(), 'Active users'=>(int)$pdo->query("SELECT COUNT(*) FROM users WHERE status='active'")->fetchColumn()];
@@ -65,6 +65,10 @@ try {
         $module['columns'] = ['Category'=>'category_name','Beneficiaries'=>'beneficiary_count','Assistance'=>'assistance_total','Services'=>'service_count'];
         $module['rows'] = $pdo->query("SELECT c.name category_name,(SELECT COUNT(*) FROM beneficiaries b WHERE b.category_id=c.id AND b.status='active') beneficiary_count,(SELECT COALESCE(SUM(ar.amount),0) FROM assistance_records ar JOIN beneficiaries b3 ON b3.id=ar.beneficiary_id WHERE b3.category_id=c.id AND ar.status='recorded') assistance_total,(SELECT COUNT(*) FROM category_service_types st WHERE st.category_id=c.id AND st.status='active') service_count FROM beneficiary_categories c ORDER BY c.name")->fetchAll();
         $module['links'] = [['label'=>'Export PDF','href'=>'?route='.$route.'&export=pdf'],['label'=>'Export Excel','href'=>'?route='.$route.'&export=xlsx'],['label'=>'View beneficiaries','href'=>'?route=beneficiaries'],['label'=>'View assistance records','href'=>'?route=assistance']];
+        if($route==='accomplishment-reports'){
+            $module['links'][]=['label'=>'Shelter Assistance','href'=>'?route=accomplishment-reports&shelter=1'];
+            if(isset($_GET['shelter'])) require __DIR__.'/shelter-report.php';
+        }
         $export = $_GET['export'] ?? '';
         if (in_array($export, ['pdf','xlsx'], true)) {
             $headers = array_keys($module['columns']);

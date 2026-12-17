@@ -41,6 +41,15 @@ if ($route === 'document-view') {
     $s = $pdo->prepare('SELECT d.*,b.category_id FROM documents d LEFT JOIN beneficiaries b ON b.id=d.beneficiary_id WHERE d.id=? LIMIT 1'); $s->execute([$documentId]); $document=$s->fetch();
     if (!$document) { http_response_code(404); exit('Document not found.'); }
     if (!has_role('Administrator')) { $auth=$pdo->prepare('SELECT 1 FROM officer_category_assignments WHERE user_id=? AND category_id=? AND unassigned_at IS NULL'); $auth->execute([auth_user()['id'],(int)$document['category_id']]); if (!$auth->fetchColumn()) { http_response_code(403); exit('Not authorized.'); } }
+    if (!empty($document['assistance_application_id']) && !has_role('Administrator')) {
+        $shelterAccess=$pdo->prepare('SELECT officer_id FROM disaster_shelter_applications WHERE application_id=?');
+        $shelterAccess->execute([$document['assistance_application_id']]);
+        $assignedShelterOfficer=$shelterAccess->fetchColumn();
+        if ($assignedShelterOfficer && (int)$assignedShelterOfficer!==(int)auth_user()['id']) {
+            http_response_code(403);
+            exit('Not authorized.');
+        }
+    }
     $privatePath=realpath($projectRoot.'/storage/documents/'.basename($document['stored_name'])); $privateRoot=realpath($projectRoot.'/storage/documents');
     if (!$privatePath || !$privateRoot || !str_starts_with($privatePath,$privateRoot.DIRECTORY_SEPARATOR) || !is_file($privatePath)) { http_response_code(404); exit('Stored document not found.'); }
     header('Content-Type: '.$document['mime_type']); header('Content-Disposition: inline; filename="'.str_replace(['"',"\r","\n"],'_',basename($document['original_name'])).'"'); header('X-Content-Type-Options: nosniff'); readfile($privatePath); exit;

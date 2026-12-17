@@ -1,0 +1,13 @@
+.shelter{max-width:1160px;margin:1rem auto;padding:clamp(1rem,3vw,2rem);background:white;color:#183653;border-radius:16px}
+.shelter progress{width:100%;accent-color:#1562ad}
+.shelter h3,.shelter legend{font-size:1.15rem;font-weight:700;color:#124f91;margin:1.2rem 0}
+.shgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:1rem}
+.shelter .wide{grid-column:1/-1}
+.shelter .choice,.shelter details,.shelter pre{border:1px solid #d7e5f4;padding:1rem;border-radius:10px;white-space:normal;overflow-wrap:anywhere}
+.shelter pre{white-space:pre-wrap;background:#f4f9ff}
+.shelter td label{font-size:0}
+.shelter td input:not([type=checkbox]),.shelter td select{min-width:140px;font-size:.94rem}
+.shelter summary{font-weight:600;color:#145da2}
+.shelter .step,.shelter details[open]{animation:shReveal .2s ease-out}
+.shelter [hidden]{display:none!important}
+@keyframes shReveal{from{opacity:.45;transform:translateY(4px)}}

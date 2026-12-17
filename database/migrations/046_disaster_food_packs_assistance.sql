@@ -11,7 +11,7 @@ WHERE c.name='Disaster-Affected Families/Individuals' AND st.name='Food Packs';
 
 INSERT IGNORE INTO category_service_types(category_id,name,service_kind,status)
 SELECT c.id,'Food Packs','nonmonetary','active'
-FROM beneficiary_categories c
+FROM beneficiary_categories
 WHERE c.name='Disaster-Affected Families/Individuals' AND c.status='active';
 
 INSERT IGNORE INTO category_service_requirements(service_type_id,name,is_required,status)
